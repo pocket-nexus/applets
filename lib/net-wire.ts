@@ -29,8 +29,9 @@ export const Answer = { head: 1, body: 2, end: 3 } as const;
 
 /** Requests the host's http node runs at once: two on the 3DS's Pocket Link
  *  (engine/host-services/link_http.h) and two in the Tab5 firmware
- *  (pocket_http_esp). The worker holds the rest until one ends, so a refused
- *  start means the node cannot reach the network, not that it is busy. */
+ *  (pocket_http_esp). The worker holds the rest until one ends, and waits
+ *  where the host has not yet freed the ended one's place, so a refused start
+ *  means the node cannot reach the network, not that it is busy. */
 export const NODE_REQUESTS = 2;
 
 /** ResourceStatus (PocketJS contracts/spec/worker.ts). */
