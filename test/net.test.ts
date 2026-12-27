@@ -1,15 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // test/net.test.ts — the applets' network on its own: the worker
 // entry (ui/net-worker.ts) on PocketJS's worker runtime with a host whose
-// http node is scripted here, and the glyph atlas split into requests that
-// fit one descriptor and merged back (lib/glyphs.ts), and a store document
-// saved in parts that fit (lib/store.ts). The sims run the UI side
+// http node is scripted here, and a store document saved in parts that fit
+// one descriptor (lib/store.ts). The sims run the UI side
 // (lib/net.ts) against test/net-fake.ts.
 
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { bindWorker, FactKind, ResourceStatus, type HostFact, type WorkerHost } from "@pocketjs/framework/worker";
-import { atlasFont, packAtlas, tofuCell, TOFU_CODEPOINT, type GlyphCell } from "./glyph-atlas.ts";
-import { atlasBodies, GLYPH_ATLAS_URL, GLYPH_TEXT, mergeAtlases } from "../lib/glyphs.ts";
 import { companionService, DESCRIPTOR_BYTES, requestBytes } from "../lib/net.ts";
 import { loadDocument, saveDocument, type StoreRequests } from "../lib/store.ts";
 import { resolveWorkerChannels } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/worker.ts";
@@ -166,36 +163,6 @@ describe("the applets' worker", () => {
     ]);
     expect(Uint8Array.from(records.filter((r) => r.kind === Answer.body).flatMap((r) => [...r.payload]))).toEqual(body);
     await turn([fact({ kind: FactKind.complete, handle, request: 100 + handle })]);
-  });
-});
-
-describe("glyph atlases in requests that fit", () => {
-  test("every atlas body's request fits one descriptor, with room for an app queue's own", () => {
-    const codepoints = Array.from({ length: 900 }, (_, i) => 0x4e00 + i);
-    const bodies = atlasBodies(GLYPH_TEXT, codepoints);
-    expect(bodies.length).toBeGreaterThan(2);
-    const sent = bodies.flatMap((body) => [...(JSON.parse(body) as { text: string }).text].map((ch) => ch.codePointAt(0)!));
-    expect(sent).toEqual(codepoints);
-    for (const body of bodies) {
-      const bytes = requestBytes(GLYPH_ATLAS_URL, { method: "POST", headers: { "content-type": "application/json" }, body, timeoutMs: 20_000, maxBytes: 256 * 1024 });
-      expect(bytes).toBeLessThanOrEqual(DESCRIPTOR_BYTES - 64);
-    }
-    expect(atlasBodies(GLYPH_TEXT, [])).toEqual([JSON.stringify({ px: 13, bold: false, slot: 21, density: 1, text: "" })]);
-  });
-
-  test("the parts merge into the atlas one request for all of them would have answered", () => {
-    const font = atlasFont(13);
-    const cell = (cp: number): GlyphCell => ({ advance: 6 + (cp % 7), xoff: cp % 2, coverage: new Uint8Array(font.cellW * font.cellH).fill(cp & 0xff) });
-    const ascii = Array.from({ length: 95 }, (_, i) => 0x20 + i);
-    const atlas = (cps: number[]) => packAtlas(new Map([...ascii, ...cps].map((cp) => [cp, cell(cp)])), font, 21, false);
-    const a = [0x4e2d, 0x6587, 0x1f600];
-    const b = [0x65e5, 0x672c, 0x4e2d];
-    const merged = mergeAtlases([atlas(a), atlas(b)]);
-    expect(merged).toEqual(atlas([...a, ...b.filter((cp) => !a.includes(cp))]));
-    expect(mergeAtlases([atlas(a)])).toEqual(atlas(a));
-    expect(mergeAtlases([atlas(a), packAtlas(new Map([[0x41, cell(0x41)]]), atlasFont(16), 21, false)])).toBeNull();
-    expect(TOFU_CODEPOINT).toBe(0xfffd);
-    expect(tofuCell(font).coverage.length).toBe(font.cellW * font.cellH);
   });
 });
 

@@ -9,8 +9,7 @@
     "version": 1,
     "summary": "Your Discord servers and messages.",
     "services": [
-      "discord",
-      "glyphs"
+      "discord"
     ]
   },
   "engine": {

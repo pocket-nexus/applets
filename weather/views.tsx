@@ -17,7 +17,7 @@ import { barButtonWidth, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_W, appletTouch } from "../ui/screen.ts";
 import { tableContent, type Cell, type Section } from "../ui/table.tsx";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { yourComputer } from "../ui/companion.ts";
 import type { Day, Forecast, Hour, Place, Units } from "./api.ts";
@@ -198,7 +198,7 @@ function Centered(props: { title: string; detail: string; spinner?: boolean; but
 
 /** "Tokyo, Japan" or "Austin, Texas, United States". */
 export function placeDetail(place: Place): string {
-  return toAscii([place.region, place.country].filter((part) => part).join(", "));
+  return drawable([place.region, place.country].filter((part) => part).join(", "));
 }
 
 // ---- the places page ------------------------------------------------------------------
@@ -225,7 +225,7 @@ export function placesPage(env: WeatherEnv, stack: NavStack, layer: LayerContext
         header: "Places",
         cells: places.map((place): Cell => ({
           id: `place.${place.id}`,
-          label: toAscii(place.name),
+          label: drawable(place.name),
           detail: placeDetail(place),
           value: reading(place),
           ...(editing
@@ -327,7 +327,7 @@ function Current(props: { forecast: Forecast; units: Units; place: Place }) {
   return (
     <>
       <View class="absolute left-0 top-0 bg-gradient-to-b from-[#3b82f6] to-[#60a5fa]" style={{ width: W, height: CURRENT_H }} />
-      <Text class="absolute left-[12] top-[8] text-sm text-[#dbeafe] font-bold" style={{ width: W - 24 }}>{placeDetail(props.place) || toAscii(props.place.name)}</Text>
+      <Text class="absolute left-[12] top-[8] text-sm text-[#dbeafe] font-bold" style={{ width: W - 24 }}>{placeDetail(props.place) || drawable(props.place.name)}</Text>
       <Text class="absolute left-[12] top-[22] text-4xl text-white font-bold">{degrees(current().temperature, props.units)}</Text>
       <SkyGlyph sky={skyOf(current().code)} x={W - 12 - 56} y={14} size={56} />
       <Text class="absolute top-[62] text-sm text-white font-bold" style={{ insetL: 12, width: W - 24 }}>{conditionText(current().code)}</Text>
@@ -439,7 +439,7 @@ export function forecastPage(env: WeatherEnv, _stack: NavStack, _layer: LayerCon
     },
   };
   return {
-    title: () => toAscii(place()?.name ?? "Forecast"),
+    title: () => drawable(place()?.name ?? "Forecast"),
     backLabel: "Forecast",
     bare: "white",
     right: reloadButton(reload),
@@ -474,7 +474,7 @@ export function searchPage(env: WeatherEnv, stack: NavStack, layer: LayerContext
   const fieldText = () => {
     const typing = env.draft();
     const text = typing ?? model.search().query;
-    return text ? ellipsize(toAscii(text), FONT.sm, W - 40) : typing !== null ? "|" : "City or town";
+    return text ? ellipsize(drawable(text), FONT.sm, W - 40) : typing !== null ? "|" : "City or town";
   };
   const rowY = (index: number) => FIELD_H + index * RESULT_H;
   const content: PageContent = {
@@ -487,7 +487,7 @@ export function searchPage(env: WeatherEnv, stack: NavStack, layer: LayerContext
             <View class="absolute left-0 h-[48]" style={{ insetT: rowY(index()), width: W }}>
               <View class={lit(`result.${place.id}`) ? "absolute inset-0 bg-gradient-to-b from-[#5a8de0] to-[#2f6ad0]" : "hidden"} />
               <View class="absolute left-[12] right-0 bottom-0 h-[1] bg-[#e0e0e0]" />
-              <Text class={lit(`result.${place.id}`) ? "absolute left-[12] top-[8] text-sm text-white font-bold" : "absolute left-[12] top-[8] text-sm text-[#111111] font-bold"} style={{ width: W - 24 }}>{ellipsize(toAscii(place.name), FONT.smBold, W - 24)}</Text>
+              <Text class={lit(`result.${place.id}`) ? "absolute left-[12] top-[8] text-sm text-white font-bold" : "absolute left-[12] top-[8] text-sm text-[#111111] font-bold"} style={{ width: W - 24 }}>{ellipsize(drawable(place.name), FONT.smBold, W - 24)}</Text>
               <Text class={lit(`result.${place.id}`) ? "absolute left-[12] top-[27] text-xs text-[#d6e6ff]" : "absolute left-[12] top-[27] text-xs text-[#8a9099]"} style={{ width: W - 24 }}>{ellipsize(placeDetail(place), FONT.xs, W - 24)}</Text>
             </View>
           )}
@@ -497,9 +497,9 @@ export function searchPage(env: WeatherEnv, stack: NavStack, layer: LayerContext
             {model.search().status === "error"
               ? <Centered title={model.search().error!.title} detail={model.search().error!.detail} press={press} />
               : model.search().status === "loading"
-                ? <Centered title="Searching" detail={`Asking Open-Meteo for "${toAscii(model.search().query)}".`} spinner press={press} />
+                ? <Centered title="Searching" detail={`Asking Open-Meteo for "${drawable(model.search().query)}".`} spinner press={press} />
                 : model.search().status === "ready"
-                  ? <Centered title="No Places" detail={`Nothing matched "${toAscii(model.search().query)}".`} press={press} />
+                  ? <Centered title="No Places" detail={`Nothing matched "${drawable(model.search().query)}".`} press={press} />
                   : <Centered title="Find a Place" detail={appletTouch() ? "Tap the field and type a city." : "Press the square button and type a city."} press={press} />}
           </View>
         </Show>

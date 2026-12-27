@@ -34,7 +34,6 @@ import { accountPage, albumPage, artistPage, devicesPage, libraryPage, likedPage
 import { Pill, type Env } from "./parts.tsx";
 import { bottomBar, miniHeight, MiniPlayer, miniTargets, playerPage, PremiumNote, SpeakerNote, speakerTargets } from "./player.tsx";
 import { loadingPage, signInPage } from "./signin.tsx";
-import { createFaces } from "./text.ts";
 import { BAR, C, SETUP } from "./theme.ts";
 
 const ALL_BUTTONS = 0xffff;
@@ -51,7 +50,6 @@ export default function Spotify() {
   const W = SCREEN_W;
   const client = keep("client", () => createSpotifyClient());
   const model = keep("model", () => createSpotifyModel(client));
-  const faces = createFaces(client);
   const press = createPress();
   // Without touch the d-pad focus shows from the start.
   const [keys, setKeys] = createSignal(!appletTouch());
@@ -85,7 +83,6 @@ export default function Spotify() {
     model,
     client,
     covers: client.covers,
-    faces,
     press,
     keys,
     useKeys: () => setKeys(true),

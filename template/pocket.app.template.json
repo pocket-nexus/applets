@@ -9,8 +9,7 @@
     "summary": "__SUMMARY__",
     "services": [
       "store",
-      "images",
-      "glyphs"
+      "images"
     ],
     "hosts": []
   },

@@ -103,5 +103,5 @@ On the Tab5, which has no buttons, the taps are the same and a **Reload**
 button in the bar stands in for X.
 
 A like or repost shows at once and is undone with a notice when X refuses it.
-Text in any script draws through glyphs the companion renders (the glyphs
-service); the system keyboard types Latin letters.
+Text in any script is drawn from the device's own font; the system keyboard
+types Latin letters.

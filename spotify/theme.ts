@@ -22,8 +22,6 @@ export const C = {
   placeholder: "#2e2e2e",
   /** A failure's words. */
   red: "#f15e6c",
-  /** A skeleton bar in place of text whose glyphs are on their way. */
-  skeleton: "#333333",
   shade: "#000000b3",
   white: "#ffffff",
   black: "#000000",
@@ -61,7 +59,7 @@ export const S = {
   gap: 8,
 } as const;
 
-/** Baked font slots (ui/text.ts FONT) and the glyph atlases' (lib/glyphs.ts). */
+/** Font slots (ui/text.ts FONT). */
 export const F = {
   small: 0,
   body: 1,
@@ -70,6 +68,4 @@ export const F = {
   h3: 9,
   h2: 10,
   h1: 11,
-  rich: 21,
-  richBold: 22,
 } as const;

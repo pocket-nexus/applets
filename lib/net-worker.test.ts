@@ -68,7 +68,9 @@ const send = (id: number, timeoutMs: number) => {
 const ends = () => new Map(answers.map(decodeAnswer).filter((answer) => answer.kind === Answer.end).map((answer) => [answer.id, decodeEnd(answer.payload)]));
 
 test("a request that finds the node full waits for the ended one's place", async () => {
-  await import("./net-worker.ts");
+  // A copy of its own: another test's process may hold the module already, bound to its host.
+  const worker = "./net-worker.ts?standin";
+  await import(worker);
   for (let id = 1; id <= 5; id++) send(id, 5000);
   await new Promise((resolve) => setTimeout(resolve, 400));
   expect(refused).toBeGreaterThan(0);

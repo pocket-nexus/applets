@@ -8,7 +8,7 @@
 // and drops the markup. Pure: test/hn-html.test.ts runs it under Bun.
 
 // Code points, not literals: every string literal in the bundle is baked into
-// every glyph atlas, and these characters are folded to ASCII before drawing.
+// every glyph atlas, and these characters are drawn from the device's font.
 const NAMED: Record<string, number> = {
   amp: 0x26, lt: 0x3c, gt: 0x3e, quot: 0x22, apos: 0x27, nbsp: 0xa0,
   mdash: 0x2014, ndash: 0x2013, hellip: 0x2026, lsquo: 0x2018, rsquo: 0x2019,

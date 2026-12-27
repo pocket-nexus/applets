@@ -10,8 +10,7 @@
     "summary": "Your Spotify library, search and player, with this device as a Spotify Connect speaker.",
     "services": [
       "spotify",
-      "images",
-      "glyphs"
+      "images"
     ],
     "hosts": [
       "i.scdn.co",

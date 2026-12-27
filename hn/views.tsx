@@ -16,7 +16,7 @@ import { BTN } from "@pocketjs/framework/input";
 import { barButtonWidth, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_W } from "../ui/screen.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import { createSlotPool, paintText, type SlotPool } from "../ui/slots.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { SegmentFill } from "../ui/segments.tsx";
@@ -126,7 +126,7 @@ const NO_TITLE = [""];
 function titleLines(item: Item): string[] {
   let lines = titleCache.get(item.id);
   if (!lines) {
-    lines = wrap(toAscii(item.title ?? (item.deleted ? "[deleted]" : "Untitled")), FONT.smBold, TITLE_W, 2);
+    lines = wrap(drawable(item.title ?? (item.deleted ? "[deleted]" : "Untitled")), FONT.smBold, TITLE_W, 2);
     titleCache.set(item.id, lines);
   }
   return lines;
@@ -134,10 +134,10 @@ function titleLines(item: Item): string[] {
 
 export function storyMeta(item: Item, now: number): string {
   const parts = [`${item.score ?? 0} ${item.score === 1 ? "point" : "points"}`];
-  if (item.by) parts.push(toAscii(item.by));
+  if (item.by) parts.push(drawable(item.by));
   if (item.time) parts.push(ageText(item.time, now));
   const domain = domainOf(item.url);
-  if (domain) parts.push(toAscii(domain));
+  if (domain) parts.push(drawable(domain));
   return parts.join("  ");
 }
 
@@ -451,12 +451,12 @@ export interface CommentRow {
 
 const bodyCache = new Map<number, { item: Item; width: number; lines: string[] }>();
 
-/** A comment's whole text as plain ASCII lines `width` wide, wrapped once
+/** A comment's whole text as lines `width` wide, wrapped once
  *  per item: wrapping a long comment costs milliseconds on an Old 3DS. */
 export function commentLines(item: Item, width: number): string[] {
   const cached = bodyCache.get(item.id);
   if (cached && cached.item === item && cached.width === width) return cached.lines;
-  const text = item.deleted ? "[deleted]" : item.dead ? "[flagged]" : toAscii(htmlToText(item.text ?? ""));
+  const text = item.deleted ? "[deleted]" : item.dead ? "[flagged]" : drawable(htmlToText(item.text ?? ""));
   const lines = wrap(text, FONT.sm, width);
   if (bodyCache.size > 600) bodyCache.clear();
   bodyCache.set(item.id, { item, width, lines });
@@ -482,14 +482,14 @@ const headerCache = new Map<number, { item: Item; now: number; header: StoryHead
 export function storyHeader(story: Item, now: number): StoryHeader {
   const cached = headerCache.get(story.id);
   if (cached && cached.item === story && cached.now === now) return cached.header;
-  const title = wrap(toAscii(story.title ?? (story.deleted ? "[deleted]" : "Untitled")), FONT.baseBold, HEADER_W);
-  const site = story.url ? toAscii(domainOf(story.url)) : "";
+  const title = wrap(drawable(story.title ?? (story.deleted ? "[deleted]" : "Untitled")), FONT.baseBold, HEADER_W);
+  const site = story.url ? drawable(domainOf(story.url)) : "";
   const parts = [`${story.score ?? 0} ${story.score === 1 ? "point" : "points"}`];
-  if (story.by) parts.push(`by ${toAscii(story.by)}`);
+  if (story.by) parts.push(`by ${drawable(story.by)}`);
   if (story.time) parts.push(ageText(story.time, now));
   const count = story.descendants ?? 0;
   parts.push(`${count} ${count === 1 ? "comment" : "comments"}`);
-  const text = story.text ? wrap(toAscii(htmlToText(story.text)), FONT.sm, HEADER_W) : [];
+  const text = story.text ? wrap(drawable(htmlToText(story.text)), FONT.sm, HEADER_W) : [];
   let y = 8 + title.length * HEADER_TITLE_LINE + 2;
   const siteY = y;
   if (site) y += 15;
@@ -543,7 +543,7 @@ function threadRows(env: HnEnv): { header: StoryHeader | null; rows: CommentRow[
       x,
       y,
       h,
-      author: toAscii(comment.item.by ?? "[deleted]"),
+      author: drawable(comment.item.by ?? "[deleted]"),
       age: comment.item.time ? ageText(comment.item.time, now) : "",
       body: collapsed ? lines[0]! : lines.join("\n"),
       op: !!story?.by && comment.item.by === story.by,

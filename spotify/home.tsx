@@ -36,7 +36,7 @@ export const TABS: readonly { id: Tab; label: string }[] = [
 const AVATAR = 22;
 const TABS_X = 10 + AVATAR + 8;
 const PILL_H = 24;
-/** Each tab's left edge and width, measured once the faces are in. */
+/** Each tab's left edge and width, measured once. */
 function tabPlaces(): { x: number; w: number }[] {
   let x = TABS_X;
   return TABS.map((tab) => {
@@ -287,8 +287,7 @@ export function homePage(env: Env, layer: LayerContext): PageSpec {
 
   const Grid = () => {
     const titles = createMemo(() => {
-      env.faces.revision();
-      return cards().map((item) => fit(env.faces, item.title, F.smallBold, cardW - CARD_H - 16, 1));
+      return cards().map((item) => fit(item.title, F.smallBold, cardW - CARD_H - 16, 1));
     });
     return (
       <For each={cards()}>
@@ -311,10 +310,9 @@ export function homePage(env: Env, layer: LayerContext): PageSpec {
       if (x !== at) jump(strip, "translateX", (at = x));
     });
     const texts = createMemo(() => {
-      env.faces.revision();
       return props.shelf.items.map((item) => ({
-        title: fit(env.faces, item.title, F.smallBold, TILE, 1),
-        subtitle: fit(env.faces, item.kind === "artist" ? "Artist" : item.subtitle, F.small, TILE, 1),
+        title: fit(item.title, F.smallBold, TILE, 1),
+        subtitle: fit(item.kind === "artist" ? "Artist" : item.subtitle, F.small, TILE, 1),
       }));
     });
     return (

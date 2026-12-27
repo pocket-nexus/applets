@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // kit/app.tsx — an applet in the design system. `createApp` gives you the
-// page stack, touch and keys, alerts, a compose sheet, faces for any script,
-// avatars and cached queries; `listPage` and `linesPage` are the two kinds of
+// page stack, touch and keys, alerts, a compose sheet, avatars and cached
+// queries; `listPage` and `linesPage` are the two kinds of
 // page. An app is a table of page builders:
 //
 //   export default createApp({
@@ -14,6 +14,7 @@ import { ClassicSpinner } from "@pocketjs/framework/classic";
 import { after } from "@pocketjs/framework/clock";
 import { Image, Text, View } from "@pocketjs/framework/components";
 import { BTN } from "@pocketjs/framework/input";
+import { createGesture } from "@pocketjs/framework/gesture";
 import { onButtonPress } from "@pocketjs/framework/lifecycle";
 import { createOsk, Osk, oskHeight } from "@pocketjs/framework/osk";
 import { barButtonWidth, NAV_H, setFlatBackIcon, type NavButton } from "../ui/bar.tsx";
@@ -30,7 +31,6 @@ import { linesContent, type SourceLine } from "./lines.tsx";
 import { listContent } from "./list.tsx";
 import { createQueries, type Queries } from "./query.ts";
 import { createRows, type Row, type Rows } from "./rows.ts";
-import { createFaces, type Faces } from "./text.ts";
 import { S, T } from "./theme.ts";
 
 export interface Confirm {
@@ -61,7 +61,6 @@ export interface App {
   stack: NavStack;
   press: Press;
   keys: Accessor<boolean>;
-  faces: Faces;
   images: Images;
   queries: Queries;
   rows: Rows;
@@ -89,7 +88,6 @@ export function createApp(options: AppOptions): () => JSX.Element {
     const press = createPress();
     const [keys, setKeys] = createSignal(!appletTouch());
     const kept = keep<Kept>("kit", () => ({ images: createImages(), queries: createQueries(QUERIES_KEPT) }));
-    const faces = createFaces();
     const [confirmation, setConfirmation] = createSignal<Confirm | null>(null);
     const [sheet, setSheet] = createSignal<Compose | null>(null);
     const [draft, setDraft] = createSignal("");
@@ -138,10 +136,9 @@ export function createApp(options: AppOptions): () => JSX.Element {
       stack: null as unknown as NavStack,
       press,
       keys,
-      faces,
       images: kept.images,
       queries: kept.queries,
-      rows: createRows(faces, SCREEN_W),
+      rows: createRows(SCREEN_W),
       confirm: (alert) => setConfirmation(alert),
       compose(next) {
         setDraft(next.initial ?? "");
@@ -208,6 +205,26 @@ export function createApp(options: AppOptions): () => JSX.Element {
       },
       active: () => !stack.busy() && (keyboardElsewhere() || !osk.isOpen()),
       onTouch: () => setKeys(false),
+    });
+
+    // The open keyboard blocks the page's gestures. The sheet's bar belongs to
+    // the keyboard's session, so its two buttons take a gesture of their own.
+    let barTarget: Target | null = null;
+    const barTargetAt = (x: number) => sheetTargets().find((target) => target.y === 0 && x >= target.x && x < target.x + target.w) ?? null;
+    createGesture({
+      surface: appletSurfaceId(),
+      region: { rect: () => (sheet() && osk.isOpen() && !keyboardElsewhere() ? { x: 0, y: 0, w: SCREEN_W, h: NAV_H } : null) },
+      allowWhenBlocked: true,
+      onDown(contact) {
+        barTarget = barTargetAt(contact.x);
+        if (barTarget) press.down(barTarget.id);
+      },
+      onTap(contact) {
+        press.release();
+        if (barTarget && barTargetAt(contact.x)?.id === barTarget.id) barTarget.run?.();
+      },
+      onPanStart: () => press.clear(),
+      onCancel: () => press.clear(),
     });
 
     onButtonPress(0xffff, (pressed) => {
@@ -317,10 +334,7 @@ const asTitle = (title: Accessor<string> | string): Accessor<string> => (typeof 
 /** A page that is one scrolling list of rows, under the kit's bar and over its tabs. */
 export function listPage(app: App, layer: LayerContext, options: ListPageOptions): PageSpec {
   const inset = options.tabs ? S.tabH : 0;
-  const rows = createMemo(() => {
-    app.faces.revision();
-    return options.rows(app.rows);
-  });
+  const rows = createMemo(() => options.rows(app.rows));
   const tabs = options.tabs;
   const tabW = tabs ? SCREEN_W / tabs.items.length : 0;
   return {
@@ -361,7 +375,7 @@ export function linesPage(app: App, layer: LayerContext, options: { title: Acces
     tint: "flat",
     right: options.right,
     activateLabel: () => "",
-    content: linesContent({ lines: options.lines, layer, faces: app.faces, width: SCREEN_W, view: viewHeight() }),
+    content: linesContent({ lines: options.lines, layer, width: SCREEN_W, view: viewHeight() }),
   };
 }
 

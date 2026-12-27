@@ -12,7 +12,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { IMG_FLAG_LINEAR, PSM } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
+import { IMG_FLAG_LINEAR, TEX_FORMAT } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
 import { encodeImageEntry } from "../vendor/pocket-shell/vendor/pocketjs/framework/compiler/pak.ts";
 import type { Console3ds } from "../vendor/pocket-shell/runtime/sim/console-3ds.ts";
 import { encodePNG } from "../vendor/pocket-shell/vendor/pocketjs/tools/png.ts";
@@ -54,7 +54,7 @@ function tile(z: number, x: number, y: number): Uint8Array {
       rgba[o] = hue[0]! * k; rgba[o + 1] = hue[1]! * k; rgba[o + 2] = hue[2]! * k; rgba[o + 3] = 255;
     }
   }
-  const entry = encodeImageEntry({ width: 256, height: 256, rgba }, PSM.PSM_5650, IMG_FLAG_LINEAR);
+  const entry = encodeImageEntry({ width: 256, height: 256, rgba }, TEX_FORMAT.BGR565, IMG_FLAG_LINEAR);
   tiles.set(key, entry);
   return entry;
 }

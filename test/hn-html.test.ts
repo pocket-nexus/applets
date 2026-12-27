@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // test/hn-html.test.ts — Hacker News text handling: comment HTML to plain
-// text (hn/html.ts) and the ASCII folding every runtime string passes
-// before it reaches the 3DS's baked glyph atlases (ui/text.ts).
+// text (hn/html.ts) and the ASCII folding every run-time string passes
+// on a host without a system font, as this test's (ui/text.ts).
 
 import { describe, expect, test } from "bun:test";
 import { ageLong, ageText, decodeEntities, domainOf, htmlToText } from "../hn/html.ts";
-import { toAscii } from "../ui/text.ts";
+import { drawable } from "../ui/text.ts";
 
 describe("htmlToText", () => {
   test("paragraphs become blank-line breaks; <p> is never closed in HN bodies", () => {
@@ -35,20 +35,20 @@ describe("htmlToText", () => {
   });
 });
 
-describe("toAscii", () => {
+describe("drawable", () => {
   test("typographic punctuation folds to ASCII", () => {
-    expect(toAscii("“Quoted” — it’s … – done")).toBe('"Quoted" - it\'s ... - done');
+    expect(drawable("“Quoted” — it’s … – done")).toBe('"Quoted" - it\'s ... - done');
   });
 
   test("accented Latin loses its accents; ligatures spell out", () => {
-    expect(toAscii("Café naïve Ångström Straße æsir")).toBe("Cafe naive Angstrom Strasse aesir");
+    expect(drawable("Café naïve Ångström Straße æsir")).toBe("Cafe naive Angstrom Strasse aesir");
   });
 
   test("anything else becomes a word break, and nothing when nothing is left; emoji variation selectors drop", () => {
-    expect(toAscii("東京 ❤️")).toBe("");
-    expect(toAscii("evan的MacBook Pro")).toBe("evan MacBook Pro");
-    expect(toAscii("Show HN: 東京 maps")).toBe("Show HN: maps");
-    expect(toAscii("tab\there\nline")).toBe("tab here\nline");
+    expect(drawable("東京 ❤️")).toBe("");
+    expect(drawable("evan的MacBook Pro")).toBe("evan MacBook Pro");
+    expect(drawable("Show HN: 東京 maps")).toBe("Show HN: maps");
+    expect(drawable("tab\there\nline")).toBe("tab here\nline");
   });
 });
 

@@ -83,5 +83,5 @@ On the Tab5, which has no buttons, a **Reload** button in the bar of the
 server and channel lists stands in for Y.
 
 New messages appear while a channel is open; leaving it stops the updates.
-Names and text in any script draw through glyphs the companion renders (the
-glyphs service); the system keyboard types Latin letters.
+Names and text in any script are drawn from the device's own font; the system
+keyboard types Latin letters.

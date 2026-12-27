@@ -10,9 +10,8 @@
 //   rows.message({ title, detail, action })                    empty, failed, signed out
 //
 // `h` and every place come from here; `y` is filled in by the list.
-import { barsFor, type Bar } from "../ui/skeleton.tsx";
 import { ICONS, type IconSrc } from "./icons.ts";
-import { fit, textWidth, type Faces, type Fitted } from "./text.ts";
+import { fit, textWidth } from "./text.ts";
 import { F, pillColors, S, T } from "./theme.ts";
 
 interface Base {
@@ -22,8 +21,6 @@ interface Base {
   /** What a tap on the row does. */
   id?: string;
   run?: () => void;
-  /** Skeleton bars for its texts whose glyphs are on their way. */
-  bars: Bar[];
 }
 
 export interface Pill {
@@ -37,14 +34,12 @@ export interface Pill {
 export interface CellRow extends Base {
   kind: "cell";
   eyebrow: string;
-  eyebrowSlot: number;
   title: string;
   titleSlot: number;
   titleColor: string;
   titleY: number;
   titleLeading: number;
   detail: string;
-  detailSlot: number;
   detailColor: string;
   detailY: number;
   textX: number;
@@ -173,16 +168,9 @@ export interface Rows {
 
 const ITEM_H: Record<Tone, number> = { chip: S.chipH, chipOn: S.chipH, button: S.buttonH, primary: S.buttonH, danger: S.buttonH, stat: 20 };
 
-/** The glyph faces' em (lib/glyphs.ts GLYPH_TEXT and GLYPH_BOLD px). */
-const SKELETON_EM = 13;
-
-/** Bars for a fitted text drawn from (x, y), when its glyphs are on their way. */
-const barsOf = (fitted: Fitted | null, x: number, y: number, leading: number): Bar[] =>
-  fitted?.skeleton ? barsFor(fitted.skeleton, x, y, leading, SKELETON_EM) : [];
-
-export function createRows(faces: Faces, width: number): Rows {
+export function createRows(width: number): Rows {
   const blank = (key: string): TextRow => ({
-    kind: "text", key, y: 0, h: 0, bars: [], text: "", slot: F.body, color: T.text, leading: 20, x: S.pad, top: 0, block: false, bar: false, rule: false, band: false, bullet: "", bulletX: 0,
+    kind: "text", key, y: 0, h: 0, text: "", slot: F.body, color: T.text, leading: 20, x: S.pad, top: 0, block: false, bar: false, rule: false, band: false, bullet: "", bulletX: 0,
   });
   const api: Rows = {
     width,
@@ -194,22 +182,22 @@ export function createRows(faces: Faces, width: number): Rows {
       const room = width - textX - S.pad - (chevron ? 16 : 0);
       const titleSlot = o.big ? F.h2 : F.title;
       const titleLeading = o.big ? 24 : 18;
-      const eyebrow = o.eyebrow ? fit(faces, o.eyebrow, F.small, room - (trailing ? textWidth(faces, trailing, F.small) + 8 : 0), 1) : null;
-      const titleRoom = eyebrow || !trailing ? room : room - textWidth(faces, trailing, F.small) - 8;
-      const title = fit(faces, o.title, titleSlot, titleRoom, o.titleLines ?? 2);
-      const detail = o.detail ? fit(faces, o.detail, F.small, room, o.detailLines ?? 2) : null;
+      const eyebrow = o.eyebrow ? fit(o.eyebrow, F.small, room - (trailing ? textWidth(trailing, F.small) + 8 : 0), 1) : null;
+      const titleRoom = eyebrow || !trailing ? room : room - textWidth(trailing, F.small) - 8;
+      const title = fit(o.title, titleSlot, titleRoom, o.titleLines ?? 2);
+      const detail = o.detail ? fit(o.detail, F.small, room, o.detailLines ?? 2) : null;
       let y = S.rowPad;
       if (eyebrow) y += 16;
       const titleY = y;
-      y += title.lines.length * titleLeading;
+      y += title.length * titleLeading;
       const detailY = y + (detail ? 1 : 0);
-      if (detail) y += 1 + detail.lines.length * 16;
+      if (detail) y += 1 + detail.length * 16;
       const pillsY = y + 5;
       const pills: Pill[] = [];
       let pillX = textX;
       for (const pill of o.pills ?? []) {
-        const label = fit(faces, pill.text, F.small, 160, 1).lines[0] ?? "";
-        const w = Math.ceil(textWidth(faces, label, F.small)) + 14;
+        const label = fit(pill.text, F.small, 160, 1)[0] ?? "";
+        const w = Math.ceil(textWidth(label, F.small)) + 14;
         if (pillX + w > width - S.pad || pills.length === 4) break;
         const colors = pillColors(pill.color);
         pills.push({ text: label, x: pillX, w, bg: colors.bg, fg: colors.fg });
@@ -217,36 +205,34 @@ export function createRows(faces: Faces, width: number): Rows {
       }
       if (pills.length) y += 5 + 20;
       const h = Math.max(y + S.rowPad, size ? size + S.rowPad * 2 : 0, 40);
-      const bars = [...barsOf(eyebrow, textX, S.rowPad, 16), ...barsOf(title, textX, titleY, titleLeading), ...barsOf(detail, textX, detailY, 16)];
       return {
-        kind: "cell", key: o.key, y: 0, h, id: o.run ? `row.${o.key}` : undefined, run: o.run, bars,
-        eyebrow: eyebrow?.lines[0] ?? "", eyebrowSlot: eyebrow?.slot ?? F.small,
-        title: title.lines.join("\n"), titleSlot: title.slot, titleColor: T.text, titleY, titleLeading,
-        detail: detail?.lines.join("\n") ?? "", detailSlot: detail?.slot ?? F.small, detailColor: T.muted, detailY,
+        kind: "cell", key: o.key, y: 0, h, id: o.run ? `row.${o.key}` : undefined, run: o.run,
+        eyebrow: eyebrow?.[0] ?? "",
+        title: title.join("\n"), titleSlot, titleColor: T.text, titleY, titleLeading,
+        detail: detail?.join("\n") ?? "", detailColor: T.muted, detailY,
         textX, trailing, trailingColor: T.muted, icon: o.icon ?? "", avatar: o.avatar ?? "", avatarSize: size, pills, pillsY, chevron, unread: o.unread === true,
       };
     },
     section(label, key = `section.${label}`) {
-      const fitted = fit(faces, label, F.smallBold, width - S.pad * 2, 1);
-      return { ...blank(key), h: 30, text: fitted.lines[0] ?? "", slot: fitted.slot, color: T.muted, leading: 16, top: 9, band: true, bars: barsOf(fitted, S.pad, 9, 16) };
+      const fitted = fit(label, F.smallBold, width - S.pad * 2, 1);
+      return { ...blank(key), h: 30, text: fitted[0] ?? "", slot: F.smallBold, color: T.muted, leading: 16, top: 9, band: true };
     },
     text(value, style = "body", key = `text.${style}.${value.slice(0, 24)}`, options = {}) {
       const s = STYLES[style];
       const indent = options.indent ?? 0;
       const inset = style === "code" ? 10 : style === "quote" ? 12 : 0;
       const x = S.pad + indent + inset;
-      const fitted = fit(faces, value, s.slot, width - x - S.pad - inset / 2);
+      const fitted = fit(value, s.slot, width - x - S.pad - inset / 2);
       const out: Row[] = [];
-      for (let at = 0, part = 0; at < Math.max(1, fitted.lines.length); at += LINES_PER_ROW, part++) {
-        const lines = fitted.lines.slice(at, at + LINES_PER_ROW);
+      for (let at = 0, part = 0; at < Math.max(1, fitted.length); at += LINES_PER_ROW, part++) {
+        const lines = fitted.slice(at, at + LINES_PER_ROW);
         const first = at === 0;
-        const last = at + LINES_PER_ROW >= fitted.lines.length;
+        const last = at + LINES_PER_ROW >= fitted.length;
         const top = first ? s.top : 0;
         out.push({
           ...blank(`${key}.${part}`),
-          bars: fitted.skeleton ? barsFor(fitted.skeleton.slice(at, at + LINES_PER_ROW), x, top, s.leading, SKELETON_EM) : [],
           h: top + lines.length * s.leading + (last ? s.bottom : 0),
-          text: lines.join("\n"), slot: fitted.slot, color: s.color, leading: s.leading, x, top,
+          text: lines.join("\n"), slot: s.slot, color: s.color, leading: s.leading, x, top,
           block: style === "code", bar: style === "quote", rule: (style === "h1" || style === "h2") && last,
           bullet: first ? options.bullet ?? "" : "", bulletX: x - (options.bullet && options.bullet.length > 1 ? 24 : 14),
         });
@@ -263,15 +249,15 @@ export function createRows(faces: Faces, width: number): Rows {
         if (!items.length) return;
         const h = Math.max(...items.map((item) => item.h));
         for (const item of items) item.y = 7 + (h - item.h) / 2;
-        out.push({ kind: "strip", key: `${key}.${out.length}`, y: 0, h: h + 14, items, bars: [] });
+        out.push({ kind: "strip", key: `${key}.${out.length}`, y: 0, h: h + 14, items });
         items = [];
         x = S.pad;
       };
       options.forEach((o, index) => {
         const tone = o.tone ?? "button";
         const stat = tone === "stat";
-        const label = fit(faces, o.label, stat ? F.small : F.smallBold, available - 40, 1).lines[0] ?? "";
-        const natural = Math.ceil(textWidth(faces, label, stat ? F.small : F.smallBold)) + (o.icon ? 20 : 0) + (stat ? 2 : 22);
+        const label = fit(o.label, stat ? F.small : F.smallBold, available - 40, 1)[0] ?? "";
+        const natural = Math.ceil(textWidth(label, stat ? F.small : F.smallBold)) + (o.icon ? 20 : 0) + (stat ? 2 : 22);
         const w = even ? evenW : natural;
         if (items.length === 4 || (items.length && x + w > S.pad + available)) flush();
         items.push({ id: o.id ?? `${key}.${index}`, label, x, w, h: ITEM_H[tone], y: 0, icon: o.icon ?? "", tone, run: o.run });

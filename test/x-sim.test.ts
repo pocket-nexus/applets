@@ -17,7 +17,7 @@ import { bootWithNet, type NetConsole } from "./net-fake.ts";
 import { encodePNG } from "../vendor/pocket-shell/vendor/pocketjs/tools/png.ts";
 import { buildGuest } from "./build.ts";
 import { CJK_NAME, X_SERVICE, xRoutes, type XCalls } from "./x-fixture.ts";
-import { PORTRAIT, TAB5, tab5Shot } from "./tab5.ts";
+import { PORTRAIT, systemFont, TAB5, tab5Shot } from "./tab5.ts";
 
 const OUT = mkdtempSync(join(tmpdir(), "pocket-x-"));
 let GUEST = join(OUT, "guest", "x-main");
@@ -37,10 +37,10 @@ afterAll(() => {
 
 function boot(options: Partial<Console3dsOptions> & { signedOut?: boolean; calls?: XCalls } = {}): Promise<NetConsole> {
   const { signedOut, calls, ...rest } = options;
-  return bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "x-main", link: null, wifi: null, camera: false, ...rest }, xRoutes({ signedOut, calls }));
+  return bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "x-main", link: null, wifi: null, camera: false, systemFont: systemFont(), ...rest }, xRoutes({ signedOut, calls }));
 }
 
-const newCalls = (): XCalls => ({ actions: [], replies: [], glyphs: [] });
+const newCalls = (): XCalls => ({ actions: [], replies: [] });
 
 function shot(x: Console3ds, name: string): void {
   if (!SHOTS) return;
@@ -121,23 +121,23 @@ describe("the timeline", () => {
 });
 
 describe("text in any script", () => {
-  test("Chinese names and posts draw from atlases the Mac renders, not as ?", async () => {
-    const calls = newCalls();
-    const x = await boot({ calls });
+  test("Chinese names and posts are drawn as they are from the host's font", async () => {
+    const x = await boot();
     await x.run(80);
-    const regular = calls.glyphs.find((call) => call.slot === 21);
-    const bold = calls.glyphs.find((call) => call.slot === 22);
-    expect(regular).toMatchObject({ px: 13, bold: false });
-    expect(regular!.text).toContain("你");
-    expect(bold).toMatchObject({ px: 13, bold: true });
-    expect(bold!.text).toContain("中");
-    // The atlases ride the app's queue: never more than two requests at once.
-    expect(peakInflight(x)).toBeLessThanOrEqual(2);
     await scrollTo(x, CJK_NAME);
     const all = x.texts("auxiliary").join(" | ");
     expect(all).toContain(CJK_NAME);
     expect(all).toContain("你好世界");
+    // Text is laid out here: only posts and pictures are asked for.
+    expect(started(x).every((url) => url.startsWith(X_SERVICE))).toBe(true);
     shot(x, "cjk");
+  });
+
+  test("a host without one is given what ASCII can say of them", async () => {
+    const x = await boot({ systemFont: undefined });
+    await x.run(80);
+    await scrollTo(x, "Hello from the 3DS.");
+    expect(x.texts("auxiliary").join("")).not.toMatch(/[^\x00-\x7f\u2026\u00b7]/);
   });
 });
 

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // spotify/api.ts — the device's `spotify` service (spotify/contract.ts) and
-// the `images` and `glyphs` services, over lib/net.ts.
+// the `images` service, over lib/net.ts.
 //
 // Every request goes to https://companion.pocket/<service>/…, which
 // omarchy-pocketd answers on the device itself. The worker's http node runs
 // two requests at a time, so they share one queue here, in order of what a
-// reader waits on: player commands first, then pages, then glyph atlases,
-// then cover art (the most recently drawn first). At most COVERS_WAITING
+// reader waits on: player commands first, then pages, then cover art (the
+// most recently drawn first). At most COVERS_WAITING
 // covers wait: past it the one drawn longest ago is dropped, and asked for
 // again when a page draws it again. A cover arrives as an IMG entry from the
 // images service and becomes a texture; the least recently drawn are freed
@@ -19,7 +19,6 @@ import { createSignal } from "solid-js";
 import { getOps } from "@pocketjs/framework/host";
 import { platform } from "@pocketjs/framework/platform";
 import { companionService, fetch, NET_MAX_RESPONSE_BYTES, NetError, type NetResponse } from "../lib/net.ts";
-import { GLYPH_ATLAS_URL } from "../lib/glyphs.ts";
 import type { AlbumPage, ArtistPage, Device, Failure, Home, Page, Player, PlaylistPage, PlayRequest, Queue, Status } from "./contract.ts";
 import { searchPath, withNext } from "./format.ts";
 
@@ -55,7 +54,7 @@ export class SpotifyError extends Error {
 const REASONS: readonly Reason[] = ["signin", "premium", "nodevice", "rate", "restricted", "conflict", "other"];
 
 /** The order requests leave the queue in. */
-const Lane = { command: 0, page: 1, glyphs: 2, cover: 3 } as const;
+const Lane = { command: 0, page: 1, cover: 2 } as const;
 type Lane = (typeof Lane)[keyof typeof Lane];
 
 interface Task {
@@ -106,8 +105,6 @@ export interface SpotifyClient {
   repeat(mode: Player["repeat"]): Promise<Player>;
   transfer(deviceId: string, play?: boolean): Promise<Player>;
   like(uri: string, liked: boolean): Promise<{ liked: boolean }>;
-  /** A glyph atlas for `face`, in this queue (lib/glyphs.ts GlyphSend). */
-  atlas(face: "text" | "bold", body: string): Promise<Uint8Array>;
   covers: Covers;
   /** Requests running now. */
   inflight(): number;
@@ -246,9 +243,6 @@ export function createSpotifyClient(): SpotifyClient {
     repeat: (mode) => post<Player>("/repeat", { mode }),
     transfer: (deviceId, play) => post<Player>("/transfer", play === undefined ? { deviceId } : { deviceId, play }),
     like: (uri, liked) => post<{ liked: boolean }>("/like", { uri, liked }),
-    // The glyphs service reads the face from the body; the query names it
-    // too, so sample data can answer each face with its own atlas.
-    atlas: async (face, body) => (await request(`${GLYPH_ATLAS_URL}?face=${face}`, Lane.glyphs, { body, timeoutMs: 20_000, maxBytes: NET_MAX_RESPONSE_BYTES })).bytes(),
     covers,
     inflight: () => running,
     onFailure: (listener) => void listeners.push(listener),

@@ -19,7 +19,7 @@ import { NAV_H, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_H, SCREEN_W } from "../ui/screen.ts";
 import { tableContent, type Cell, type Section } from "../ui/table.tsx";
-import { FONT, measure, toAscii } from "../ui/text.ts";
+import { FONT, measure, drawable } from "../ui/text.ts";
 import type { Press } from "../ui/touch.ts";
 import { caretXY } from "./doc.ts";
 import type { NotesModel } from "./model.ts";
@@ -69,15 +69,15 @@ export function listPage(env: NotesEnv, stack: NavStack, layer: LayerContext): P
     const notes = model.notes();
     const rows: Cell[] = notes.map((note) => ({
       id: `note.${note.id}`,
-      label: toAscii(note.title) || UNTITLED,
-      detail: [savedText(note.modified, now), toAscii(note.preview)].filter((part) => part !== "").join("  "),
+      label: drawable(note.title) || UNTITLED,
+      detail: [savedText(note.modified, now), drawable(note.preview)].filter((part) => part !== "").join("  "),
       accessory: editing() ? undefined : "chevron",
       button: editing()
         ? {
             id: `note.${note.id}.delete`,
             label: "Delete",
             tone: "red",
-            run: () => env.confirm("Delete Note", `"${toAscii(note.title) || UNTITLED}" will be deleted from this console.`, "Delete", () => model.remove(note.id)),
+            run: () => env.confirm("Delete Note", `"${drawable(note.title) || UNTITLED}" will be deleted from this console.`, "Delete", () => model.remove(note.id)),
           }
         : undefined,
       run: editing() ? undefined : () => openNote(note.id),
@@ -231,7 +231,7 @@ function keyboardEditing(env: NotesEnv, stack: NavStack): (event: TextEvent) => 
   };
 }
 
-const editorTitle = (model: NotesModel) => () => toAscii(model.title()) || UNTITLED;
+const editorTitle = (model: NotesModel) => () => drawable(model.title()) || UNTITLED;
 
 /** The note filling the surface: a keyboard types into it; Type docks the
  *  on-screen one. */

@@ -33,7 +33,7 @@ import type { NodeMirror } from "@pocketjs/framework/renderer";
 import { NAV_H } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_H, SCREEN_W, appletSurfaceId, appletTouch } from "../ui/screen.ts";
-import { ellipsize, FONT, measure, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, measure, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target, TargetDrag } from "../ui/touch.ts";
 import { TILE, tileKey, type MapsClient, type Place } from "./api.ts";
 import { metresPerPx, toWorld, type MapsModel } from "./model.ts";
@@ -417,7 +417,7 @@ export function mapPage(env: MapsEnv, _stack: NavStack): PageSpec {
   const fieldText = () => {
     const typing = env.draft();
     const text = typing ?? model.query();
-    return text ? ellipsize(toAscii(text), FONT.sm, FIELD_W - 44) : typing !== null ? "|" : "Search places";
+    return text ? ellipsize(drawable(text), FONT.sm, FIELD_W - 44) : typing !== null ? "|" : "Search places";
   };
   const busy = () => model.locating() || model.results().status === "loading";
 
@@ -467,7 +467,7 @@ export function mapPage(env: MapsEnv, _stack: NavStack): PageSpec {
         <Text class="absolute text-2xs text-[#333333]" style={{ insetL: W - attributionW + 5, insetT: SCREEN_H - 14 }}>{ATTRIBUTION}</Text>
         <Show when={model.notice()}>
           <View class="absolute w-[280] h-[28] rounded-[14] bg-[#1f2937e8]" style={{ insetL: (W - 280) / 2, insetT: SCREEN_H - 72 }} />
-          <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 65 }}>{ellipsize(toAscii(model.notice()), FONT.xs, 260)}</Text>
+          <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 65 }}>{ellipsize(drawable(model.notice()), FONT.xs, 260)}</Text>
         </Show>
       </>
     ),
@@ -535,7 +535,7 @@ export function resultsPage(env: MapsEnv, stack: NavStack, layer: LayerContext):
     model.results().items.map((place, index) => ({
       key: `place.${index}`,
       place,
-      name: wrap(toAscii(place.name), FONT.sm, W - 24, 2).join("\n"),
+      name: wrap(drawable(place.name), FONT.sm, W - 24, 2).join("\n"),
       y: index * ROW_H,
     })),
   );
@@ -562,9 +562,9 @@ export function resultsPage(env: MapsEnv, stack: NavStack, layer: LayerContext):
           {model.results().status === "error"
             ? <Centered title="Could not search" detail={model.results().error} />
             : model.results().status === "loading"
-              ? <Centered title="Searching" detail={`Asking OpenStreetMap for "${toAscii(model.query())}".`} spinner />
+              ? <Centered title="Searching" detail={`Asking OpenStreetMap for "${drawable(model.query())}".`} spinner />
               : model.results().status === "ready"
-                ? <Centered title="No Places" detail={`Nothing matched "${toAscii(model.query())}".`} />
+                ? <Centered title="No Places" detail={`Nothing matched "${drawable(model.query())}".`} />
                 : <Centered title="Search Places" detail={appletTouch() ? "Tap the field on the map and type a place." : "Press the square button on the map and type a place."} />}
         </Show>
       </>

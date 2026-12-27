@@ -9,8 +9,7 @@
 // draft and closes it.
 //
 // The X session lives on the linked Mac (Pocket Hub's x service); the
-// console asks it for pages over @pocketjs/framework/net. Text in any script
-// draws from glyph atlases the Mac renders (lib/glyphs.ts).
+// console asks it for pages over @pocketjs/framework/net.
 
 import { createSignal, For, Show } from "solid-js";
 import { AppletSurface } from "@pocket-shell/runtime/applet";
@@ -19,11 +18,10 @@ import { createGesture } from "@pocketjs/framework/gesture";
 import { onButtonPress, onFrame } from "@pocketjs/framework/lifecycle";
 import { companionNow } from "../lib/net.ts";
 import { createOsk, Osk, oskHeight } from "@pocketjs/framework/osk";
-import { createGlyphs, GLYPH_BOLD, GLYPH_TEXT } from "../lib/glyphs.ts";
 import { keep } from "../ui/keep.ts";
 import { createNavStack } from "../ui/nav.tsx";
 import { SCREEN_H, SCREEN_W, appletTouch, appletSurfaceId } from "../ui/screen.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { drawable, ellipsize, FONT, wrap } from "../ui/text.ts";
 import { createPress, createTouchRouter } from "../ui/touch.ts";
 import type { Post } from "./api.ts";
 import { createXModel } from "./model.ts";
@@ -34,7 +32,7 @@ const ALL_BUTTONS = 0xffff;
 const COMPOSE_BAR = 32;
 /** X's limit on a post. */
 const MAX_POST = 280;
-/** Frames the lists rest before glyph atlases are asked for and loaded. */
+/** Frames a list stays still before it counts as resting. */
 const SETTLE_FRAMES = 6;
 
 export default function X() {
@@ -48,8 +46,7 @@ export default function X() {
   // Ages need minutes, not frames: the clock signal changes once a minute.
   const [now, setNow] = createSignal(Math.floor(companionNow() / 60000) * 60000);
   let frames = 0;
-  // The frame a list last moved (env.moved): glyph atlases are asked for and
-  // loaded once the lists have rested SETTLE_FRAMES frames (lib/glyphs.ts when).
+  // The frame a list last moved (env.moved).
   let movedAt = -SETTLE_FRAMES;
   onFrame(() => {
     if (++frames % 60 === 0) setNow(Math.floor(companionNow() / 60000) * 60000);
@@ -96,8 +93,6 @@ export default function X() {
     keys,
     now,
     opening: { id: "" },
-    text: createGlyphs(GLYPH_TEXT, model.client.atlas, { when: resting }),
-    bold: createGlyphs(GLYPH_BOLD, model.client.atlas, { when: resting }),
     reply,
     moved: () => (movedAt = frames),
     resting,
@@ -167,7 +162,7 @@ export default function X() {
         {stack.view()}
         <Show when={model.notice() && !replying()}>
           <View class="absolute w-[280] h-[28] rounded-[14] bg-[#0f1419e8]" style={{ insetL: (W - 280) / 2, insetT: SCREEN_H - 40 }} />
-          <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 33 }}>{ellipsize(toAscii(model.notice()), FONT.xs, 260)}</Text>
+          <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 33 }}>{ellipsize(drawable(model.notice()), FONT.xs, 260)}</Text>
         </Show>
         <Show when={replying()}>
           {(post) => (
@@ -176,7 +171,7 @@ export default function X() {
               <View class="absolute left-0 top-0 h-[32] bg-[#0f1419]" style={{ width: W }} />
               <Text class={press.is("compose.cancel") ? "absolute left-[10] top-[9] text-sm text-[#ffffff]" : "absolute left-[10] top-[9] text-sm text-[#8b98a5]"}>Cancel</Text>
               <Text class="absolute left-[80] top-[9] text-sm text-white font-bold text-center" style={{ width: W - 160 }}>
-                {ellipsize(`Reply to @${toAscii(post().handle)}`, FONT.smBold, W - 160)}
+                {ellipsize(`Reply to @${drawable(post().handle)}`, FONT.smBold, W - 160)}
               </Text>
               <View class={draft().trim() && !sending() ? "absolute top-[4] w-[64] h-[24] rounded-[12] bg-[#1d9bf0]" : "absolute top-[4] w-[64] h-[24] rounded-[12] bg-[#536471]"} style={{ insetL: W - 72 }} />
               <Text class="absolute top-[9] w-[64] text-xs text-white font-bold text-center" style={{ insetL: W - 72 }}>{sending() ? "..." : "Reply"}</Text>
@@ -190,7 +185,7 @@ export default function X() {
               <Text class="absolute w-[60] text-2xs text-[#8b98a5] text-right" style={{ insetL: W - 70, insetT: KEYBOARD_TOP - 16 }}>{`${[...draft()].length}/${MAX_POST}`}</Text>
               <Show when={sendError()}>
                 <Text class="absolute left-[14] text-2xs text-[#f4212e]" style={{ insetT: KEYBOARD_TOP - 16, width: W - 90 }}>
-                  {ellipsize(toAscii(sendError()), FONT.xxs, W - 90)}
+                  {ellipsize(drawable(sendError()), FONT.xxs, W - 90)}
                 </Text>
               </Show>
               <View class="absolute left-0" style={{ insetT: KEYBOARD_TOP, width: W, height: SCREEN_H - KEYBOARD_TOP }}>

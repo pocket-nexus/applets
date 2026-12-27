@@ -9,7 +9,7 @@ const ROOT = resolve(import.meta.dir, "..");
 const dirs: string[] = [];
 afterAll(() => dirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
-function applet(files: Record<string, string>, applet: object = { services: ["store", "images", "glyphs"], hosts: [], summary: "Shows the tides." }) {
+function applet(files: Record<string, string>, applet: object = { services: ["store", "images"], hosts: [], summary: "Shows the tides." }) {
   const dir = mkdtempSync(join(tmpdir(), "applet-check-"));
   dirs.push(dir);
   writeFileSync(join(dir, "pocket.app.json"), JSON.stringify({ applet }));
@@ -36,8 +36,8 @@ describe("pocket-applet check", () => {
     expect(found[0]).toContain("listPage");
   });
 
-  test("../ui and the three modules of ../lib for applets drawn with it are refused", () => {
-    for (const module of ["../ui/nav.tsx", "../lib/glyphs.ts", "../lib/setup.tsx", "../lib/qr.tsx"]) {
+  test("../ui and the two modules of ../lib for applets drawn with it are refused", () => {
+    for (const module of ["../ui/nav.tsx", "../lib/setup.tsx", "../lib/qr.tsx"]) {
       expect([module, errors(applet({ "a.ts": `import {} from "${module}";\n` })).join()]).toEqual([module, expect.stringContaining("use ../kit")]);
     }
     for (const module of ["../ui/window.tsx", "../ui/keep.ts", "../lib/net.ts", "../lib/store.ts"]) {

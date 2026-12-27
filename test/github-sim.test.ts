@@ -14,7 +14,7 @@ import type { Console3ds } from "../vendor/pocket-shell/runtime/sim/console-3ds.
 import { encodePNG } from "../vendor/pocket-shell/vendor/pocketjs/tools/png.ts";
 import { buildGuest } from "./build.ts";
 import { bootWithNet, type NetConsole, type NetRequest, type NetRoutes } from "./net-fake.ts";
-import { TAB5 } from "./tab5.ts";
+import { systemFont, TAB5 } from "./tab5.ts";
 
 const OUT = mkdtempSync(join(tmpdir(), "pocket-github-"));
 const SHOTS = process.env.POCKET_GITHUB_SHOTS;
@@ -54,6 +54,7 @@ function routes(options: { signedIn: boolean; failing?: RegExp }): { net: NetRou
     if (path === "/user") return options.signedIn ? json(ME) : json({ message: "Bad credentials" }, 401);
     if (path === "/notifications") return json([NOTE]);
     if (path === "/search/issues") return json({ items: [ISSUE] });
+    if (path === "/search/repositories") return json({ items: [{ ...REPO, full_name: "fxsjy/jieba", description: "结巴中文分词" }] });
     if (path === "/user/repos") return json([REPO]);
     if (path === "/repos/ada/engine") return json(REPO);
     if (path === "/repos/ada/engine/readme") return { status: 200, headers: { "content-type": "text/plain" }, body: "# Engine\n\nIt computes.\n\n- a list\n- 日本語のテキスト\n" };
@@ -70,7 +71,7 @@ function routes(options: { signedIn: boolean; failing?: RegExp }): { net: NetRou
 
 async function boot(options: { signedIn: boolean; failing?: RegExp }): Promise<{ app: NetConsole; asked: string[] }> {
   const { net, asked } = routes(options);
-  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "github-main", link: null, wifi: null, camera: false, auxiliary: TAB5 }, net);
+  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "github-main", link: null, wifi: null, camera: false, auxiliary: TAB5, systemFont: systemFont() }, net);
   await app.run(60);
   return { app, asked };
 }
@@ -124,6 +125,26 @@ describe("GitHub on the Tab5", () => {
     expect(has(app, "Browse")).toBe(true);
     expect(asked).toContain("GET api.github.com/repos/ada/engine");
     shot(app, "repo");
+  });
+
+  test("a search is sent and cancelled with the sheet's buttons while the keyboard is open", async () => {
+    const { app, asked } = await boot({ signedIn: false });
+    await app.tapText("Search");
+    await app.run(40);
+    await app.tapText("Type");
+    await app.run(40);
+    await app.tapText("j");
+    await app.tap(592 - 30, 18);
+    await app.run(60);
+    expect(asked).toContain("GET api.github.com/search/repositories");
+    expect(has(app, "结巴中文分词")).toBe(true);
+    shot(app, "search");
+    await app.tapText("Type");
+    await app.run(40);
+    expect(texts(app)).toContain("Cancel");
+    await app.tapText("Cancel");
+    await app.run(40);
+    expect(texts(app)).not.toContain("Cancel");
   });
 
   test("a failed request says so and tries again", async () => {

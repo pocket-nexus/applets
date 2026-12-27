@@ -14,7 +14,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BTN, IMG_FLAG_LINEAR, PSM } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
+import { BTN, IMG_FLAG_LINEAR, TEX_FORMAT } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
 import { encodeImageEntry } from "../vendor/pocket-shell/vendor/pocketjs/framework/compiler/pak.ts";
 import type { Console3ds } from "../vendor/pocket-shell/runtime/sim/console-3ds.ts";
 import { bootWithNet, type NetConsole, type NetRequest, type NetRoute } from "./net-fake.ts";
@@ -64,7 +64,7 @@ function videos(prefix: string) {
 
 const THUMB = encodeImageEntry(
   { width: 128, height: 64, rgba: new Uint8Array(128 * 64 * 4).map((_, i) => (i % 4 === 3 ? 255 : (i * 7) % 256)) },
-  PSM.PSM_5650,
+  TEX_FORMAT.BGR565,
   IMG_FLAG_LINEAR,
 );
 

@@ -4,18 +4,13 @@
 // worker (test/net-fake.ts), in the JSON shape PocketJS tools/companion/services/x.ts
 // answers. Every name and post is invented for the fixture.
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import opentype from "opentype.js";
-import { bakeSlot } from "../vendor/pocket-shell/vendor/pocketjs/framework/compiler/bake-font.ts";
 import { encodeImageEntry } from "../vendor/pocket-shell/vendor/pocketjs/framework/compiler/pak.ts";
-import { PSM } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
+import { TEX_FORMAT } from "../vendor/pocket-shell/vendor/pocketjs/contracts/spec/spec.ts";
 import type { NetAnswer, NetRoute } from "./net-fake.ts";
 import type { Post } from "../x/api.ts";
 
 export const X_SERVICE = "https://companion.pocket/x";
-export const GLYPH_SERVICE = "https://companion.pocket/glyphs/atlas";
-/** A post in Chinese, from characters the fixture's CJK font holds. */
+/** A post in Chinese. */
 export const CJK_NAME = "中文 日本";
 export const CJK_TEXT = "你好世界！今天上了一个中文的本。Hello from the 3DS.";
 /** The console sim's default boot epoch. */
@@ -67,33 +62,15 @@ export function xPosts(page: 1 | 2): Post[] {
   ];
 }
 
-const FONTS = join(import.meta.dir, "../vendor/pocket-shell/vendor/pocketjs/assets/fonts");
-const face = (file: string) => opentype.parse(readFileSync(join(FONTS, file)).buffer as ArrayBuffer);
-let fonts: { regular: opentype.Font; bold: opentype.Font; cjk: opentype.Font } | null = null;
-
-/** The companion's glyphs service, baked like the build bakes: Inter for
- *  Latin with the Noto CJK demo subset behind it (no CoreText in a test). */
-export function glyphRoute(calls: { px: number; bold: boolean; slot: number; text: string }[] = []): NetRoute {
-  return (request) => {
-    const body = JSON.parse(new TextDecoder().decode(request.body)) as { px: number; bold: boolean; slot: number; text: string };
-    calls.push(body);
-    fonts ??= { regular: face("Inter-Regular.ttf"), bold: face("Inter-Bold.ttf"), cjk: face("NotoSansCJK-Demo.otf") };
-    const chars = [...new Set([...Array.from({ length: 95 }, (_, i) => 0x20 + i), ...[...body.text].map((ch) => ch.codePointAt(0)!)])];
-    const atlas = bakeSlot(body.bold ? fonts.bold : fonts.regular, body.slot, body.px, body.bold, chars, 1, [fonts.cjk]);
-    return { status: 200, headers: { "content-type": "application/x-pocket-font" }, body: atlas.bytes, delayTicks: 2 };
-  };
-}
-
 function avatarEntry(): Uint8Array {
   const rgba = new Uint8Array(32 * 32 * 4).map((_, i) => (i % 4 === 3 ? 255 : i % 4 === 2 ? 220 : 60));
-  return encodeImageEntry({ width: 32, height: 32, rgba }, PSM.PSM_5650);
+  return encodeImageEntry({ width: 32, height: 32, rgba }, TEX_FORMAT.BGR565);
 }
 
 /** The actions the console asked the Mac for, as "like 1000". */
 export interface XCalls {
   actions: string[];
   replies: { id: string; text: string }[];
-  glyphs: { px: number; bold: boolean; slot: number; text: string }[];
 }
 
 /** Liking this post fails, as when X refuses an action. */
@@ -119,7 +96,6 @@ export function xRoutes(options: { signedOut?: boolean; calls?: XCalls } = {}): 
       cursor: null,
     }),
     [`${X_SERVICE}/post/1040`]: json({ post: post(40, { text: "Agreed, and a glyph cache is a texture atlas too." }), before: [first[2]], replies: [], cursor: null }),
-    [GLYPH_SERVICE]: glyphRoute(options.calls?.glyphs),
     [`${X_SERVICE}/reply`]: (request) => {
       options.calls?.replies.push(JSON.parse(new TextDecoder().decode(request.body)) as { id: string; text: string });
       return json({ ok: true });

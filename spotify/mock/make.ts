@@ -1,19 +1,14 @@
 #!/usr/bin/env bun
 // SPDX-License-Identifier: GPL-3.0-or-later
 // bun spotify/mock/make.ts — writes the Spotify applet's sample data:
-// mock/mock.json, the service's answers in mock/answers/, cover art drawn by
-// ImageMagick (`magick`) in mock/covers/, and two glyph atlases of printable
-// ASCII in mock/glyphs/ (PocketJS's baker, Inter), which the store's player
-// grows with every other script's glyphs as text needs them.
+// mock/mock.json, the service's answers in mock/answers/ and cover art drawn
+// by ImageMagick (`magick`) in mock/covers/.
 //
 // Every artist, album, track, playlist and person here is made up, and the
 // covers are gradients and shapes. The answers follow spotify/contract.ts.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import opentype from "opentype.js";
-import { bakeSlot } from "../../vendor/pocket-shell/vendor/pocketjs/framework/compiler/bake-font.ts";
 import { COMPANION_ORIGIN } from "../../lib/net.ts";
-import { GLYPH_BOLD, GLYPH_TEXT } from "../../lib/glyphs.ts";
 import type { AlbumPage, ArtistPage, Device, Home, Item, Page, Player, PlaylistPage, Queue, Ref, Status } from "../contract.ts";
 import type { SetupState } from "../../ui/setup-state.ts";
 
@@ -330,17 +325,6 @@ answer("GET", "/queue", "queue.json", QUEUE);
 answer("POST", "/pause", "player-paused.json", { ...PLAYER, playing: false });
 for (const command of ["resume", "next", "previous", "seek", "volume", "shuffle", "repeat", "transfer", "play"]) routes.push({ method: "POST", url: `${SERVICE}/${command}`, file: "answers/player.json" });
 answer("POST", "/like", "like.json", { liked: true });
-
-// ---- glyph atlases: printable ASCII; the player draws the rest ---------------------
-
-mkdirSync(join(DIR, "glyphs"), { recursive: true });
-const FONTS = resolve(DIR, "../../vendor/pocket-shell/vendor/pocketjs/assets/fonts");
-const font = (file: string) => opentype.parse(readFileSync(join(FONTS, file)).buffer as ArrayBuffer);
-const ascii = Array.from({ length: 95 }, (_, i) => 0x20 + i);
-for (const [face, file, spec] of [["text", "Inter-Regular.ttf", GLYPH_TEXT], ["bold", "Inter-Bold.ttf", GLYPH_BOLD]] as const) {
-  writeFileSync(join(DIR, "glyphs", `${face}.font`), bakeSlot(font(file), spec.slot, spec.px, spec.bold, ascii, 2).bytes);
-  routes.push({ method: "POST", url: `${COMPANION_ORIGIN}/glyphs/atlas?face=${face}`, file: `glyphs/${face}.font`, headers: { "content-type": "application/x-pocket-font" } });
-}
 
 // ---- covers: gradients and shapes -----------------------------------------------------
 

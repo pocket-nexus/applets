@@ -4,7 +4,6 @@
 // channel's pages, the live poll, sending and pictures. Every name and
 // message is invented for the fixture.
 
-import { GLYPH_SERVICE, glyphRoute } from "./x-fixture.ts";
 import type { NetAnswer, NetRequest, NetRoute } from "./net-fake.ts";
 
 export const DISCORD = "https://companion.pocket/discord";
@@ -37,8 +36,6 @@ export interface DiscordFixture {
   /** Messages the next poll of #general returns. */
   push(content: string, author?: number): void;
   posted: { channel: string; content: string }[];
-  /** Atlases the app asked the glyphs service for. */
-  glyphs: { px: number; bold: boolean; slot: number; text: string }[];
   polls: number;
 }
 
@@ -89,7 +86,6 @@ export function discordFixture(options: { setup?: boolean; history?: number } = 
       pending.push(message(content, author));
     },
     posted: [],
-    glyphs: [],
     polls: 0,
   };
   const json = (status: number, value: unknown, delayTicks = 1): NetAnswer => ({ status, headers: { "content-type": "application/json" }, body: JSON.stringify(value), delayTicks });
@@ -136,9 +132,8 @@ export function discordFixture(options: { setup?: boolean; history?: number } = 
     }
     return json(404, { error: `no route ${path}` });
   };
-  const glyphs = glyphRoute(fixture.glyphs);
   fixture.routes = new Proxy({} as Record<string, NetRoute>, {
-    get: (_, key) => (typeof key === "string" && key.startsWith(DISCORD) ? handle : key === GLYPH_SERVICE ? glyphs : undefined),
+    get: (_, key) => (typeof key === "string" && key.startsWith(DISCORD) ? handle : undefined),
   });
   return fixture;
 }
