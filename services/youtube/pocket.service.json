@@ -1,0 +1,8 @@
+{
+  "service": 1,
+  "id": "dev.pocket-nexus.youtube",
+  "version": "1.0.0",
+  "entry": "service.ts",
+  "http": "youtube",
+  "idleSeconds": 21600
+}

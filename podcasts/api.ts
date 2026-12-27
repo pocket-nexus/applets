@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// podcasts/api.ts — the companion's podcasts service
-// (tools/companion/services/podcasts.ts in PocketJS) and its store service
-// (services/store.ts) over lib/net.ts.
+// podcasts/api.ts — the podcasts service (services/podcasts) for searches, feeds
+// and playback, artwork from the images service (services/images), and the
+// library in the store service, over ../lib/net.ts.
 //
-// Every request goes to https://companion.pocket/podcasts/... or
-// https://companion.pocket/store/..., which the device's companion answers
-// (ui/companion.ts). The NET module admits two requests at a time, so
-// searches, feeds, playback, the library and artwork share one queue; the
-// first four go ahead of artwork. Artwork arrives as an IMG entry (a square RGB565
-// picture, 128 for a row or 256 for a page) and becomes a texture here; the
+// The NET module admits two requests at a time, so they share one queue, and
+// artwork goes last. Artwork arrives as an IMG entry (a square BGR565 picture,
+// 128 for a row or 256 for a page) and becomes a texture here; the
 // newest ART_TEXTURES stay uploaded and older ones are freed.
 
 import { createSignal } from "solid-js";
@@ -19,7 +16,7 @@ import { tethered, theComputer } from "../ui/companion.ts";
 
 export const MAX_INFLIGHT = 2;
 export const ART_TEXTURES = 40;
-/** The artwork sizes the service renders. */
+/** The artwork sizes asked for. */
 export const ART_ROW = 128;
 export const ART_LARGE = 256;
 export type ArtSize = typeof ART_ROW | typeof ART_LARGE;
@@ -69,7 +66,7 @@ export interface Library {
   positions: Record<string, number>;
 }
 
-/** A failed request: the NET code, or "service" for an error the daemon sent. */
+/** A failed request: the NET code, or "service" for an error a service sent. */
 export class PodcastError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
@@ -209,7 +206,7 @@ export function createPodcastClient(): PodcastClient {
       const key = `${size}:${url}`;
       if (!url || asked.has(key)) return;
       asked.add(key);
-      request(companionService("podcasts", `/art?url=${encodeURIComponent(url)}&size=${size}`), false, 30_000, 8 + size * size * 2 + 64).then(
+      request(companionService("images", `/fetch?url=${encodeURIComponent(url.replace(/^http:/, "https:"))}&w=${size}&h=${size}`), false, 30_000, 8 + size * size * 2 + 64).then(
         async (response) => {
           const handle = getOps().uploadImgEntry?.(await response.bytes()) ?? -1;
           if (handle < 0) return;

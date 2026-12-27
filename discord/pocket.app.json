@@ -3,13 +3,17 @@
   "pocket": 2,
   "id": "dev.pocket-nexus.discord",
   "title": "Discord",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "icon": "./icon.png",
   "applet": {
     "version": 1,
     "summary": "Your Discord servers and messages.",
     "services": [
-      "discord"
+      "discord",
+      "images"
+    ],
+    "hosts": [
+      "cdn.discordapp.com"
     ]
   },
   "engine": {

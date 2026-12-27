@@ -35,7 +35,7 @@ export const ICON_SIDE = 128;
 export const RESERVED_ID = /^dev\.pocket-nexus\./;
 export const RESERVED_HANDLE = /^(pocket-?nexus|omarchy|official|admin|store)/;
 /** The services an app from the store may ask for: they hold nobody's
- *  credentials and fetch no URL an app names. x, discord and homeassistant act
+ *  credentials and act for nobody. x, discord and spotify act
  *  as the device's owner; podcasts and youtube fetch for it, which would pass
  *  around the hosts it declares. */
 export const OPEN_SERVICES = ["store", "glyphs", "maps", "images"] as const;

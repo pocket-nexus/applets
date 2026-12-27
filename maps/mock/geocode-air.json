@@ -1,9 +1,7 @@
-{
- "items": [
+[
   {
-   "name": "Lumen Island Airfield, Runway Road",
-   "lat": 44.06409,
-   "lon": -31.3287
+    "display_name": "Lumen Island Airfield, Runway Road",
+    "lat": "44.06409",
+    "lon": "-31.3287"
   }
- ]
-}
+]

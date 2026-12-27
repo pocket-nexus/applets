@@ -86,7 +86,7 @@
       "file": "search-any.json"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=Pixfe3Dvcf5",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FPixfe3Dvcf5%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -94,7 +94,7 @@
       "file": "thumbs/Pixfe3Dvcf5.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=Bb0NxG-endU",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FBb0NxG-endU%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -102,7 +102,7 @@
       "file": "thumbs/Bb0NxG-endU.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=rCQKZbruBBm",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FrCQKZbruBBm%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -110,7 +110,7 @@
       "file": "thumbs/rCQKZbruBBm.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=C7xLd90zODt",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FC7xLd90zODt%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -118,7 +118,7 @@
       "file": "thumbs/C7xLd90zODt.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=6lRD_QvvzkM",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F6lRD_QvvzkM%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -126,7 +126,7 @@
       "file": "thumbs/6lRD_QvvzkM.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=ocV0gR7LGil",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FocV0gR7LGil%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -134,7 +134,7 @@
       "file": "thumbs/ocV0gR7LGil.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=YGLk8nqPD8r",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FYGLk8nqPD8r%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -142,7 +142,7 @@
       "file": "thumbs/YGLk8nqPD8r.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=4dmsTmBtrOk",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F4dmsTmBtrOk%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -150,7 +150,7 @@
       "file": "thumbs/4dmsTmBtrOk.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=7peLArhsBpq",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F7peLArhsBpq%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -158,7 +158,7 @@
       "file": "thumbs/7peLArhsBpq.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=KXhllbzPqlD",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FKXhllbzPqlD%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -166,7 +166,7 @@
       "file": "thumbs/KXhllbzPqlD.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=cIQivQ-Bo-W",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FcIQivQ-Bo-W%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -174,7 +174,7 @@
       "file": "thumbs/cIQivQ-Bo-W.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=TB84jDijbOg",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FTB84jDijbOg%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -182,7 +182,7 @@
       "file": "thumbs/TB84jDijbOg.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=IYPgdCzJW8H",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FIYPgdCzJW8H%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -190,7 +190,7 @@
       "file": "thumbs/IYPgdCzJW8H.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=8xBzJEyWmvN",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F8xBzJEyWmvN%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -198,7 +198,7 @@
       "file": "thumbs/8xBzJEyWmvN.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=KwY1JQMK4BY",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FKwY1JQMK4BY%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -206,7 +206,7 @@
       "file": "thumbs/KwY1JQMK4BY.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=11DJ4Z2Z5MA",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F11DJ4Z2Z5MA%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -214,7 +214,7 @@
       "file": "thumbs/11DJ4Z2Z5MA.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=BlFPXrrFucK",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FBlFPXrrFucK%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -222,7 +222,7 @@
       "file": "thumbs/BlFPXrrFucK.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=vonJnvXOcmx",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FvonJnvXOcmx%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -230,7 +230,7 @@
       "file": "thumbs/vonJnvXOcmx.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=C4sjeEpirhZ",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FC4sjeEpirhZ%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -238,7 +238,7 @@
       "file": "thumbs/C4sjeEpirhZ.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=jlErZihV_Gr",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FjlErZihV_Gr%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -246,7 +246,7 @@
       "file": "thumbs/jlErZihV_Gr.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=0POOupKSFx0",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F0POOupKSFx0%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -254,7 +254,7 @@
       "file": "thumbs/0POOupKSFx0.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=JCI6SU9WPij",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FJCI6SU9WPij%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -262,7 +262,7 @@
       "file": "thumbs/JCI6SU9WPij.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=hM_MahKYikp",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FhM_MahKYikp%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -270,7 +270,7 @@
       "file": "thumbs/hM_MahKYikp.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=ouVWi9kYVla",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FouVWi9kYVla%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -278,7 +278,7 @@
       "file": "thumbs/ouVWi9kYVla.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=0l79-3d4Ux4",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F0l79-3d4Ux4%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -286,7 +286,7 @@
       "file": "thumbs/0l79-3d4Ux4.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=fEuQ6fhLZvV",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FfEuQ6fhLZvV%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -294,7 +294,7 @@
       "file": "thumbs/fEuQ6fhLZvV.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=z9k_Yit_taE",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2Fz9k_Yit_taE%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -302,7 +302,7 @@
       "file": "thumbs/z9k_Yit_taE.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=9keCBW7txF6",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F9keCBW7txF6%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -310,7 +310,7 @@
       "file": "thumbs/9keCBW7txF6.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=jXulvxTlwJt",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FjXulvxTlwJt%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -318,7 +318,7 @@
       "file": "thumbs/jXulvxTlwJt.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=Wus6q7LUH5O",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FWus6q7LUH5O%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -326,7 +326,7 @@
       "file": "thumbs/Wus6q7LUH5O.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=btmsi38tlD5",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2Fbtmsi38tlD5%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -334,7 +334,7 @@
       "file": "thumbs/btmsi38tlD5.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=ZAFFwS6axBD",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FZAFFwS6axBD%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -342,7 +342,7 @@
       "file": "thumbs/ZAFFwS6axBD.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=QbRBiyYInim",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FQbRBiyYInim%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -350,7 +350,7 @@
       "file": "thumbs/QbRBiyYInim.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=Hl7jyl8vlU5",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FHl7jyl8vlU5%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -358,7 +358,7 @@
       "file": "thumbs/Hl7jyl8vlU5.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=0zE8hBVBdWN",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F0zE8hBVBdWN%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -366,7 +366,7 @@
       "file": "thumbs/0zE8hBVBdWN.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=1LtTPzKSnPY",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F1LtTPzKSnPY%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -374,7 +374,7 @@
       "file": "thumbs/1LtTPzKSnPY.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=TUzFqteWPsv",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FTUzFqteWPsv%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -382,7 +382,7 @@
       "file": "thumbs/TUzFqteWPsv.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=k92g3_zbZFT",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2Fk92g3_zbZFT%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -390,7 +390,7 @@
       "file": "thumbs/k92g3_zbZFT.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=mVyMENz2L_6",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FmVyMENz2L_6%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -398,7 +398,7 @@
       "file": "thumbs/mVyMENz2L_6.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=vzVBzd7luyn",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FvzVBzd7luyn%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -406,7 +406,7 @@
       "file": "thumbs/vzVBzd7luyn.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=2NZbC-csYIQ",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F2NZbC-csYIQ%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -414,7 +414,7 @@
       "file": "thumbs/2NZbC-csYIQ.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=-f4VU1drEIg",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F-f4VU1drEIg%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -422,7 +422,7 @@
       "file": "thumbs/-f4VU1drEIg.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=RSX27KvNBPy",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FRSX27KvNBPy%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -430,7 +430,7 @@
       "file": "thumbs/RSX27KvNBPy.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=1wRthybMIJn",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F1wRthybMIJn%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -438,7 +438,7 @@
       "file": "thumbs/1wRthybMIJn.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=nLspmpRtXwv",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FnLspmpRtXwv%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -446,7 +446,7 @@
       "file": "thumbs/nLspmpRtXwv.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=egMfba_yjcb",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FegMfba_yjcb%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -454,7 +454,7 @@
       "file": "thumbs/egMfba_yjcb.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=pKoBHPmwvpk",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FpKoBHPmwvpk%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -462,7 +462,7 @@
       "file": "thumbs/pKoBHPmwvpk.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=ZhKLTCT2kdm",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FZhKLTCT2kdm%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -470,7 +470,7 @@
       "file": "thumbs/ZhKLTCT2kdm.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=LtF7A5kTCJu",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FLtF7A5kTCJu%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -478,7 +478,7 @@
       "file": "thumbs/LtF7A5kTCJu.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=3MUWa7hPJtb",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F3MUWa7hPJtb%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -486,7 +486,7 @@
       "file": "thumbs/3MUWa7hPJtb.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=TYh_r2vDJ5_",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FTYh_r2vDJ5_%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -494,7 +494,7 @@
       "file": "thumbs/TYh_r2vDJ5_.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=c5pzB7Bag-8",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2Fc5pzB7Bag-8%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -502,7 +502,7 @@
       "file": "thumbs/c5pzB7Bag-8.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=pwPM3tRMUsd",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FpwPM3tRMUsd%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -510,7 +510,7 @@
       "file": "thumbs/pwPM3tRMUsd.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=Fsm0nqcRaMj",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FFsm0nqcRaMj%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -518,7 +518,7 @@
       "file": "thumbs/Fsm0nqcRaMj.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=6bfyANuOVcX",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2F6bfyANuOVcX%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -526,7 +526,7 @@
       "file": "thumbs/6bfyANuOVcX.img"
     },
     {
-      "url": "https://companion.pocket/youtube/thumb?id=lpYb_YrxAdA",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FlpYb_YrxAdA%2Fmqdefault.jpg&w=128&h=64",
       "delay": 90,
       "headers": {
         "content-type": "application/x-pocket-img"

@@ -1,9 +1,7 @@
-{
- "items": [
+[
   {
-   "name": "Museum of the Sea, Quay Street, Old Town",
-   "lat": 44.05351,
-   "lon": -31.34807
+    "display_name": "Museum of the Sea, Quay Street, Old Town",
+    "lat": "44.05351",
+    "lon": "-31.34807"
   }
- ]
-}
+]

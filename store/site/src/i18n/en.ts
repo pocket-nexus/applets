@@ -160,7 +160,6 @@ export default {
       images: "Fetches images",
       x: "Acts as your X account",
       discord: "Acts as your Discord account",
-      homeassistant: "Acts on your Home Assistant",
       github: "Acts as your GitHub account",
       youtube: "Fetches video for you",
       podcasts: "Fetches feeds and audio for you",

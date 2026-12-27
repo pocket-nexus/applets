@@ -19,5 +19,5 @@
       "@pocketjs/framework/*": ["./vendor/pocket-shell/vendor/pocketjs/framework/src/*"]
     }
   },
-  "include": ["appstore", "camera", "discord", "github", "hn", "homeassistant", "maps", "notes", "photos", "podcasts", "spotify", "weather", "x", "youtube", "kit", "lib", "ui", "tools", "test"]
+  "include": ["appstore", "camera", "discord", "github", "hn", "maps", "notes", "photos", "podcasts", "services", "spotify", "weather", "x", "youtube", "kit", "lib", "ui", "tools", "test"]
 }

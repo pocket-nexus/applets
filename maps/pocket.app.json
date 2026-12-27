@@ -3,14 +3,19 @@
   "pocket": 2,
   "id": "dev.pocket-nexus.maps",
   "title": "Maps",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "icon": "./icon.png",
   "applet": {
     "version": 1,
     "summary": "OpenStreetMap you can pinch and search.",
     "services": [
-      "maps",
+      "images",
       "store"
+    ],
+    "hosts": [
+      "tile.openstreetmap.org",
+      "nominatim.openstreetmap.org",
+      "get.geojs.io"
     ]
   },
   "engine": {

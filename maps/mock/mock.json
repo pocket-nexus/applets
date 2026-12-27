@@ -8,7 +8,7 @@
   },
   "routes": [
     {
-      "url": "https://companion.pocket/maps/tile?z=4&x=6&y=5",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F4%2F6%2F5.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -16,7 +16,7 @@
       "file": "tiles/4-6-5.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=5&x=13&y=11",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F5%2F13%2F11.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -24,7 +24,7 @@
       "file": "tiles/5-13-11.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=6&x=26&y=23",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F6%2F26%2F23.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -32,7 +32,7 @@
       "file": "tiles/6-26-23.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=7&x=52&y=46",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F7%2F52%2F46.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -40,7 +40,7 @@
       "file": "tiles/7-52-46.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=8&x=105&y=93",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F8%2F105%2F93.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -48,7 +48,7 @@
       "file": "tiles/8-105-93.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=9&x=211&y=186",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F9%2F211%2F186.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -56,7 +56,7 @@
       "file": "tiles/9-211-186.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=10&x=422&y=372",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F10%2F422%2F372.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -64,7 +64,7 @@
       "file": "tiles/10-422-372.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=11&x=845&y=744",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F11%2F845%2F744.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -72,7 +72,7 @@
       "file": "tiles/11-845-744.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=12&x=1691&y=1488",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F12%2F1691%2F1488.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -80,7 +80,7 @@
       "file": "tiles/12-1691-1488.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=13&x=3382&y=2976",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F13%2F3382%2F2976.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -88,7 +88,7 @@
       "file": "tiles/13-3382-2976.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=13&x=3383&y=2976",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F13%2F3383%2F2976.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -96,7 +96,7 @@
       "file": "tiles/13-3383-2976.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=13&x=3382&y=2977",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F13%2F3382%2F2977.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -104,7 +104,7 @@
       "file": "tiles/13-3382-2977.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=13&x=3383&y=2977",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F13%2F3383%2F2977.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -112,7 +112,7 @@
       "file": "tiles/13-3383-2977.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6764&y=5952",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6764%2F5952.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -120,7 +120,7 @@
       "file": "tiles/14-6764-5952.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6765&y=5952",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6765%2F5952.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -128,7 +128,7 @@
       "file": "tiles/14-6765-5952.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6766&y=5952",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6766%2F5952.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -136,7 +136,7 @@
       "file": "tiles/14-6766-5952.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6764&y=5953",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6764%2F5953.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -144,7 +144,7 @@
       "file": "tiles/14-6764-5953.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6765&y=5953",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6765%2F5953.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -152,7 +152,7 @@
       "file": "tiles/14-6765-5953.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6766&y=5953",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6766%2F5953.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -160,7 +160,7 @@
       "file": "tiles/14-6766-5953.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6764&y=5954",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6764%2F5954.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -168,7 +168,7 @@
       "file": "tiles/14-6764-5954.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6765&y=5954",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6765%2F5954.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -176,7 +176,7 @@
       "file": "tiles/14-6765-5954.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=14&x=6766&y=5954",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F14%2F6766%2F5954.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -184,7 +184,7 @@
       "file": "tiles/14-6766-5954.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13528&y=11905",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13528%2F11905.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -192,7 +192,7 @@
       "file": "tiles/15-13528-11905.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13529&y=11905",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13529%2F11905.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -200,7 +200,7 @@
       "file": "tiles/15-13529-11905.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13530&y=11905",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13530%2F11905.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -208,7 +208,7 @@
       "file": "tiles/15-13530-11905.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13531&y=11905",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13531%2F11905.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -216,7 +216,7 @@
       "file": "tiles/15-13531-11905.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13533&y=11905",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13533%2F11905.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -224,7 +224,7 @@
       "file": "tiles/15-13533-11905.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13528&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13528%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -232,7 +232,7 @@
       "file": "tiles/15-13528-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13529&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13529%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -240,7 +240,7 @@
       "file": "tiles/15-13529-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13530&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13530%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -248,7 +248,7 @@
       "file": "tiles/15-13530-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13531&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13531%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -256,7 +256,7 @@
       "file": "tiles/15-13531-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13532&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13532%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -264,7 +264,7 @@
       "file": "tiles/15-13532-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13533&y=11906",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13533%2F11906.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -272,7 +272,7 @@
       "file": "tiles/15-13533-11906.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13528&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13528%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -280,7 +280,7 @@
       "file": "tiles/15-13528-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13529&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13529%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -288,7 +288,7 @@
       "file": "tiles/15-13529-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13530&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13530%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -296,7 +296,7 @@
       "file": "tiles/15-13530-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13531&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13531%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -304,7 +304,7 @@
       "file": "tiles/15-13531-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13532&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13532%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -312,7 +312,7 @@
       "file": "tiles/15-13532-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13533&y=11907",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13533%2F11907.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -320,7 +320,7 @@
       "file": "tiles/15-13533-11907.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13528&y=11908",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13528%2F11908.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -328,7 +328,7 @@
       "file": "tiles/15-13528-11908.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13529&y=11908",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13529%2F11908.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -336,7 +336,7 @@
       "file": "tiles/15-13529-11908.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13530&y=11908",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13530%2F11908.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -344,7 +344,7 @@
       "file": "tiles/15-13530-11908.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13531&y=11908",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13531%2F11908.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -352,7 +352,7 @@
       "file": "tiles/15-13531-11908.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13532&y=11908",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13532%2F11908.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -360,7 +360,7 @@
       "file": "tiles/15-13532-11908.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13529&y=11909",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13529%2F11909.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -368,7 +368,7 @@
       "file": "tiles/15-13529-11909.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13530&y=11909",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13530%2F11909.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -376,7 +376,7 @@
       "file": "tiles/15-13530-11909.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=15&x=13531&y=11909",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F15%2F13531%2F11909.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -384,7 +384,7 @@
       "file": "tiles/15-13531-11909.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -392,7 +392,7 @@
       "file": "tiles/16-27057-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -400,7 +400,7 @@
       "file": "tiles/16-27058-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -408,7 +408,7 @@
       "file": "tiles/16-27059-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -416,7 +416,7 @@
       "file": "tiles/16-27060-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -424,7 +424,7 @@
       "file": "tiles/16-27061-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -432,7 +432,7 @@
       "file": "tiles/16-27062-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -440,7 +440,7 @@
       "file": "tiles/16-27063-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27066&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27066%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -448,7 +448,7 @@
       "file": "tiles/16-27066-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27067&y=23811",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27067%2F23811.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -456,7 +456,7 @@
       "file": "tiles/16-27067-23811.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27056&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27056%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -464,7 +464,7 @@
       "file": "tiles/16-27056-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -472,7 +472,7 @@
       "file": "tiles/16-27057-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -480,7 +480,7 @@
       "file": "tiles/16-27058-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -488,7 +488,7 @@
       "file": "tiles/16-27059-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -496,7 +496,7 @@
       "file": "tiles/16-27060-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -504,7 +504,7 @@
       "file": "tiles/16-27061-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -512,7 +512,7 @@
       "file": "tiles/16-27062-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -520,7 +520,7 @@
       "file": "tiles/16-27063-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27064&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27064%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -528,7 +528,7 @@
       "file": "tiles/16-27064-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27065&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27065%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -536,7 +536,7 @@
       "file": "tiles/16-27065-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27066&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27066%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -544,7 +544,7 @@
       "file": "tiles/16-27066-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27067&y=23812",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27067%2F23812.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -552,7 +552,7 @@
       "file": "tiles/16-27067-23812.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27056&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27056%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -560,7 +560,7 @@
       "file": "tiles/16-27056-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -568,7 +568,7 @@
       "file": "tiles/16-27057-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -576,7 +576,7 @@
       "file": "tiles/16-27058-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -584,7 +584,7 @@
       "file": "tiles/16-27059-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -592,7 +592,7 @@
       "file": "tiles/16-27060-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -600,7 +600,7 @@
       "file": "tiles/16-27061-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -608,7 +608,7 @@
       "file": "tiles/16-27062-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -616,7 +616,7 @@
       "file": "tiles/16-27063-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27064&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27064%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -624,7 +624,7 @@
       "file": "tiles/16-27064-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27065&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27065%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -632,7 +632,7 @@
       "file": "tiles/16-27065-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27066&y=23813",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27066%2F23813.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -640,7 +640,7 @@
       "file": "tiles/16-27066-23813.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27056&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27056%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -648,7 +648,7 @@
       "file": "tiles/16-27056-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -656,7 +656,7 @@
       "file": "tiles/16-27057-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -664,7 +664,7 @@
       "file": "tiles/16-27058-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -672,7 +672,7 @@
       "file": "tiles/16-27059-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -680,7 +680,7 @@
       "file": "tiles/16-27060-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -688,7 +688,7 @@
       "file": "tiles/16-27061-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -696,7 +696,7 @@
       "file": "tiles/16-27062-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -704,7 +704,7 @@
       "file": "tiles/16-27063-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27064&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27064%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -712,7 +712,7 @@
       "file": "tiles/16-27064-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27065&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27065%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -720,7 +720,7 @@
       "file": "tiles/16-27065-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27066&y=23814",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27066%2F23814.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -728,7 +728,7 @@
       "file": "tiles/16-27066-23814.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27056&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27056%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -736,7 +736,7 @@
       "file": "tiles/16-27056-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -744,7 +744,7 @@
       "file": "tiles/16-27057-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -752,7 +752,7 @@
       "file": "tiles/16-27058-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -760,7 +760,7 @@
       "file": "tiles/16-27059-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -768,7 +768,7 @@
       "file": "tiles/16-27060-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -776,7 +776,7 @@
       "file": "tiles/16-27061-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -784,7 +784,7 @@
       "file": "tiles/16-27062-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -792,7 +792,7 @@
       "file": "tiles/16-27063-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27064&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27064%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -800,7 +800,7 @@
       "file": "tiles/16-27064-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27065&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27065%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -808,7 +808,7 @@
       "file": "tiles/16-27065-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27066&y=23815",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27066%2F23815.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -816,7 +816,7 @@
       "file": "tiles/16-27066-23815.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27056&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27056%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -824,7 +824,7 @@
       "file": "tiles/16-27056-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -832,7 +832,7 @@
       "file": "tiles/16-27057-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -840,7 +840,7 @@
       "file": "tiles/16-27058-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -848,7 +848,7 @@
       "file": "tiles/16-27059-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -856,7 +856,7 @@
       "file": "tiles/16-27060-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -864,7 +864,7 @@
       "file": "tiles/16-27061-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -872,7 +872,7 @@
       "file": "tiles/16-27062-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -880,7 +880,7 @@
       "file": "tiles/16-27063-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27064&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27064%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -888,7 +888,7 @@
       "file": "tiles/16-27064-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27065&y=23816",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27065%2F23816.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -896,7 +896,7 @@
       "file": "tiles/16-27065-23816.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27057&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27057%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -904,7 +904,7 @@
       "file": "tiles/16-27057-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27058&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27058%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -912,7 +912,7 @@
       "file": "tiles/16-27058-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -920,7 +920,7 @@
       "file": "tiles/16-27059-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -928,7 +928,7 @@
       "file": "tiles/16-27060-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27061&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27061%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -936,7 +936,7 @@
       "file": "tiles/16-27061-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -944,7 +944,7 @@
       "file": "tiles/16-27062-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23817",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23817.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -952,7 +952,7 @@
       "file": "tiles/16-27063-23817.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27059&y=23818",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27059%2F23818.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -960,7 +960,7 @@
       "file": "tiles/16-27059-23818.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27060&y=23818",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27060%2F23818.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -968,7 +968,7 @@
       "file": "tiles/16-27060-23818.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27062&y=23818",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27062%2F23818.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -976,7 +976,7 @@
       "file": "tiles/16-27062-23818.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=16&x=27063&y=23818",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F16%2F27063%2F23818.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -984,7 +984,7 @@
       "file": "tiles/16-27063-23818.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5411*&y=4762*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5411*%2F4762*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -992,7 +992,7 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5412*&y=4762*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5412*%2F4762*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -1000,7 +1000,7 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5413*&y=4762*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5413*%2F4762*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -1008,7 +1008,7 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5411*&y=4763*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5411*%2F4763*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -1016,7 +1016,7 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5412*&y=4763*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5412*%2F4763*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -1024,7 +1024,7 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/tile?z=17&x=5413*&y=4763*",
+      "url": "https://companion.pocket/images/fetch?url=https%3A%2F%2Ftile.openstreetmap.org%2F17%2F5413*%2F4763*.png&w=256&h=256",
       "delay": 70,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -1032,471 +1032,471 @@
       "file": "tiles/town-block.img"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=cafe*",
+      "url": "https://nominatim.openstreetmap.org/search?q=cafe*",
       "delay": 400,
       "file": "geocode-cafe.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Cafe*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cafe*",
       "delay": 400,
       "file": "geocode-cafe.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=coffee*",
+      "url": "https://nominatim.openstreetmap.org/search?q=coffee*",
       "delay": 400,
       "file": "geocode-cafe.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Coffee*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Coffee*",
       "delay": 400,
       "file": "geocode-cafe.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=harbor*",
+      "url": "https://nominatim.openstreetmap.org/search?q=harbor*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Harbor*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Harbor*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=harbour*",
+      "url": "https://nominatim.openstreetmap.org/search?q=harbour*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Harbour*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Harbour*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=port*",
+      "url": "https://nominatim.openstreetmap.org/search?q=port*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Port*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Port*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=quay*",
+      "url": "https://nominatim.openstreetmap.org/search?q=quay*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Quay*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Quay*",
       "delay": 400,
       "file": "geocode-harbor.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=market*",
+      "url": "https://nominatim.openstreetmap.org/search?q=market*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Market*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Market*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=shop*",
+      "url": "https://nominatim.openstreetmap.org/search?q=shop*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Shop*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Shop*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=bakery*",
+      "url": "https://nominatim.openstreetmap.org/search?q=bakery*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Bakery*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bakery*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=bread*",
+      "url": "https://nominatim.openstreetmap.org/search?q=bread*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Bread*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bread*",
       "delay": 400,
       "file": "geocode-market.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=ferry*",
+      "url": "https://nominatim.openstreetmap.org/search?q=ferry*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Ferry*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Ferry*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=boat*",
+      "url": "https://nominatim.openstreetmap.org/search?q=boat*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Boat*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Boat*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=pier*",
+      "url": "https://nominatim.openstreetmap.org/search?q=pier*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Pier*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Pier*",
       "delay": 400,
       "file": "geocode-ferry.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=light*",
+      "url": "https://nominatim.openstreetmap.org/search?q=light*",
       "delay": 400,
       "file": "geocode-light.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Light*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Light*",
       "delay": 400,
       "file": "geocode-light.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=gull*",
+      "url": "https://nominatim.openstreetmap.org/search?q=gull*",
       "delay": 400,
       "file": "geocode-light.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Gull*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Gull*",
       "delay": 400,
       "file": "geocode-light.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=park*",
+      "url": "https://nominatim.openstreetmap.org/search?q=park*",
       "delay": 400,
       "file": "geocode-park.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Park*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Park*",
       "delay": 400,
       "file": "geocode-park.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=garden*",
+      "url": "https://nominatim.openstreetmap.org/search?q=garden*",
       "delay": 400,
       "file": "geocode-park.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Garden*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Garden*",
       "delay": 400,
       "file": "geocode-park.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=forest*",
+      "url": "https://nominatim.openstreetmap.org/search?q=forest*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Forest*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Forest*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=hill*",
+      "url": "https://nominatim.openstreetmap.org/search?q=hill*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Hill*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hill*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=walk*",
+      "url": "https://nominatim.openstreetmap.org/search?q=walk*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Walk*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Walk*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=hike*",
+      "url": "https://nominatim.openstreetmap.org/search?q=hike*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Hike*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hike*",
       "delay": 400,
       "file": "geocode-forest.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=air*",
+      "url": "https://nominatim.openstreetmap.org/search?q=air*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Air*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Air*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=fly*",
+      "url": "https://nominatim.openstreetmap.org/search?q=fly*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Fly*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Fly*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=runway*",
+      "url": "https://nominatim.openstreetmap.org/search?q=runway*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Runway*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Runway*",
       "delay": 400,
       "file": "geocode-air.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=beach*",
+      "url": "https://nominatim.openstreetmap.org/search?q=beach*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Beach*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Beach*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=sand*",
+      "url": "https://nominatim.openstreetmap.org/search?q=sand*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Sand*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sand*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=swim*",
+      "url": "https://nominatim.openstreetmap.org/search?q=swim*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Swim*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Swim*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=cove*",
+      "url": "https://nominatim.openstreetmap.org/search?q=cove*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Cove*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cove*",
       "delay": 400,
       "file": "geocode-beach.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=library*",
+      "url": "https://nominatim.openstreetmap.org/search?q=library*",
       "delay": 400,
       "file": "geocode-library.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Library*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Library*",
       "delay": 400,
       "file": "geocode-library.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=book*",
+      "url": "https://nominatim.openstreetmap.org/search?q=book*",
       "delay": 400,
       "file": "geocode-library.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Book*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Book*",
       "delay": 400,
       "file": "geocode-library.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=museum*",
+      "url": "https://nominatim.openstreetmap.org/search?q=museum*",
       "delay": 400,
       "file": "geocode-museum.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Museum*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Museum*",
       "delay": 400,
       "file": "geocode-museum.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=station*",
+      "url": "https://nominatim.openstreetmap.org/search?q=station*",
       "delay": 400,
       "file": "geocode-station.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Station*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Station*",
       "delay": 400,
       "file": "geocode-station.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=bus*",
+      "url": "https://nominatim.openstreetmap.org/search?q=bus*",
       "delay": 400,
       "file": "geocode-station.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Bus*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bus*",
       "delay": 400,
       "file": "geocode-station.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=school*",
+      "url": "https://nominatim.openstreetmap.org/search?q=school*",
       "delay": 400,
       "file": "geocode-school.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=School*",
+      "url": "https://nominatim.openstreetmap.org/search?q=School*",
       "delay": 400,
       "file": "geocode-school.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=hospital*",
+      "url": "https://nominatim.openstreetmap.org/search?q=hospital*",
       "delay": 400,
       "file": "geocode-hospital.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Hospital*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hospital*",
       "delay": 400,
       "file": "geocode-hospital.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=doctor*",
+      "url": "https://nominatim.openstreetmap.org/search?q=doctor*",
       "delay": 400,
       "file": "geocode-hospital.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Doctor*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Doctor*",
       "delay": 400,
       "file": "geocode-hospital.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=hotel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=hotel*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Hotel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hotel*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=hostel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=hostel*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Hostel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hostel*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=sleep*",
+      "url": "https://nominatim.openstreetmap.org/search?q=sleep*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Sleep*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sleep*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=stay*",
+      "url": "https://nominatim.openstreetmap.org/search?q=stay*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Stay*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Stay*",
       "delay": 400,
       "file": "geocode-hotel.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=bridge*",
+      "url": "https://nominatim.openstreetmap.org/search?q=bridge*",
       "delay": 400,
       "file": "geocode-bridge.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Bridge*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bridge*",
       "delay": 400,
       "file": "geocode-bridge.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=river*",
+      "url": "https://nominatim.openstreetmap.org/search?q=river*",
       "delay": 400,
       "file": "geocode-bridge.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=River*",
+      "url": "https://nominatim.openstreetmap.org/search?q=River*",
       "delay": 400,
       "file": "geocode-bridge.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=church*",
+      "url": "https://nominatim.openstreetmap.org/search?q=church*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Church*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Church*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=chapel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=chapel*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Chapel*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Chapel*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=cemetery*",
+      "url": "https://nominatim.openstreetmap.org/search?q=cemetery*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=Cemetery*",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cemetery*",
       "delay": 400,
       "file": "geocode-church.json"
     },
     {
-      "url": "https://companion.pocket/maps/geocode?q=*",
+      "url": "https://nominatim.openstreetmap.org/search?q=*",
       "delay": 400,
       "file": "geocode-any.json"
     },
     {
-      "url": "https://companion.pocket/maps/locate",
+      "url": "https://get.geojs.io/v1/ip/geo.json",
       "delay": 500,
       "json": {
-        "lat": 44.05803,
-        "lon": -31.34745,
+        "latitude": "44.05803",
+        "longitude": "-31.34745",
         "city": "Port Lumen"
       }
     },
     {
-      "url": "https://companion.pocket/maps/tile?*",
+      "url": "https://companion.pocket/images/fetch?*",
       "delay": 40,
       "headers": {
         "content-type": "application/x-pocket-img"

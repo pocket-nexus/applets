@@ -27,7 +27,6 @@ let GUEST = join(OUT, "guest", "youtube-main");
 const SHOTS = process.env.POCKET_YOUTUBE_SHOTS;
 const GLOBALS = ["ui", "__pak", "__simHz", "frame", "link", "wifi", "camera", "net", "__pocketWorkerChannels", "media", "__pocketApp", "__pocketYoutube"] as const;
 const saved = new Map(GLOBALS.map((key) => [key, (globalThis as Record<string, unknown>)[key]]));
-const SERVICE = "https://companion.pocket/youtube";
 
 beforeAll(async () => {
   GUEST = await buildGuest("youtube", OUT);
@@ -87,7 +86,7 @@ function service(): Service {
         return json({ items: videos(url.searchParams.get("topic") ?? "tech") });
       case "/search":
         return json({ items: videos(`q${(url.searchParams.get("q") ?? "").replace(/\W/g, "")}`) });
-      case "/thumb":
+      case "/images/fetch":
         return { status: 200, headers: { "content-type": "application/x-pocket-img" }, body: THUMB };
       case "/play": {
         plays.push(url.searchParams);
@@ -110,7 +109,7 @@ function service(): Service {
     }
   };
   const routes = new Proxy({} as Record<string, NetRoute>, {
-    get: (_, key) => (typeof key === "string" && key.startsWith(SERVICE) ? answer : undefined),
+    get: (_, key) => (typeof key === "string" && key.startsWith("https://companion.pocket/") ? answer : undefined),
   });
   return { routes, requests, plays };
 }
@@ -182,7 +181,7 @@ describe("the list", () => {
     expect(texts).toContain("Building a handheld from\nspare parts (tech)");
     expect(texts).toContain("Channel 1");
     expect(texts).toContain("1:00");
-    expect(svc.requests.filter((r) => r.startsWith("/thumb")).length).toBeGreaterThanOrEqual(3);
+    expect(svc.requests.filter((r) => r.startsWith("/images/fetch")).length).toBeGreaterThanOrEqual(3);
     expect(peakInflight(app)).toBeLessThanOrEqual(2);
     expect(app.texts("primary").join("")).toBe("");
     shot(app, "list");

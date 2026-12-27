@@ -6,7 +6,6 @@
 
 import type { NetAnswer, NetRequest, NetRoute } from "./net-fake.ts";
 
-export const DISCORD = "https://companion.pocket/discord";
 
 export interface FixtureMessage {
   id: string;
@@ -92,8 +91,8 @@ export function discordFixture(options: { setup?: boolean; history?: number } = 
   const handle = (request: NetRequest): NetAnswer => {
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/discord/, "");
-    if (path.startsWith("/avatar/") || path.startsWith("/icon/")) return { status: 200, body: picture() };
-    if (!fixture.setup) return json(409, { error: "Discord is not set up on the Mac.", setup: "bun tools/companion.ts service discord token <bot-token>" });
+    if (path === "/images/fetch") return { status: 200, body: picture() };
+    if (!fixture.setup) return json(409, { error: "Discord is not set up.", setup: "Create a bot in the Discord developer portal, invite it to your servers, then save its token as ~/Library/Application Support/nexus.pocket.hub/service-data/dev.pocket-nexus.discord/token" });
     if (path === "/guilds") {
       return json(200, { guilds: [{ id: "100", name: "Pocket Lab", icon: "i1" }, { id: "101", name: "Retro Handhelds", icon: null }, { id: "102", name: "中文 日本", icon: null }] });
     }
@@ -133,7 +132,7 @@ export function discordFixture(options: { setup?: boolean; history?: number } = 
     return json(404, { error: `no route ${path}` });
   };
   fixture.routes = new Proxy({} as Record<string, NetRoute>, {
-    get: (_, key) => (typeof key === "string" && key.startsWith(DISCORD) ? handle : undefined),
+    get: (_, key) => (typeof key === "string" && key.startsWith("https://companion.pocket/") ? handle : undefined),
   });
   return fixture;
 }

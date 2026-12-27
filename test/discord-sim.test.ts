@@ -68,7 +68,7 @@ describe("discord", () => {
     const app = await boot(fixture);
     const texts = app.texts("auxiliary").join(" ");
     expect(texts).toContain("Set up Discord on your computer");
-    expect(texts).toContain("service discord token");
+    expect(texts).toContain("save its token as");
     shot(app, "setup");
     fixture.setup = true;
     await app.tapText("Try Again");
@@ -81,7 +81,7 @@ describe("discord", () => {
     const app = await boot(fixture);
     expect(app.texts("auxiliary")).toEqual(expect.arrayContaining(["Servers", "Pocket Lab", "Retro Handhelds"]));
     expect(app.texts("primary").filter((text) => text.trim())).toEqual([]);
-    expect(started(app).some((url) => url.endsWith("/icon/100/i1"))).toBe(true);
+    expect(started(app).some((url) => url.includes("%2Ficons%2F100%2Fi1.png"))).toBe(true);
     shot(app, "servers");
     await app.tapText("Pocket Lab");
     await app.run(40);
@@ -111,7 +111,7 @@ describe("discord", () => {
     expect(texts).toContain("#general");
     expect(texts).toContain("pocketbot");
     expect(texts.some((text) => text.startsWith("@Alice Has anyone tried"))).toBe(true);
-    expect(started(app).some((url) => url.includes("/avatar/303/b0"))).toBe(true);
+    expect(started(app).some((url) => url.includes("%2Favatars%2F303%2Fb0.png"))).toBe(true);
     shot(app, "chat");
   });
 

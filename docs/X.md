@@ -1,5 +1,9 @@
 # X on the 3DS and the Tab5
 
+**The x service is not published, so Pocket Hub cannot run the X applet for a
+3DS or a Tab5 today.** What follows describes the companion the service was
+written for, and holds for Omarchy Pocket, whose own builds carry it.
+
 The X applet (`x/`) reads the Following and For You timelines and
 post threads, and likes, reposts and replies. It reaches X through
 **Pocket Hub** on the Mac: the applet fetches `https://companion.pocket/x/…`, and

@@ -160,7 +160,7 @@ function Picture(props: { x: number; y: number; refs: PictureRefs }) {
       <View ref={(node: NodeMirror) => (props.refs.disc = node)} class="absolute w-[28] h-[28] rounded-[14] opacity-0 bg-[#5865f2] flex-col justify-center items-center" style={{ insetL: props.x + 2, insetT: props.y + 2 }}>
         <Text ref={(node: NodeMirror) => (props.refs.letter = node)} class="text-sm text-white font-bold">{" "}</Text>
       </View>
-      <Image ref={(node: NodeMirror) => (props.refs.image = node)} class="absolute w-[32] h-[32] opacity-0" style={{ insetL: props.x, insetT: props.y }} />
+      <Image ref={(node: NodeMirror) => (props.refs.image = node)} class="absolute w-[28] h-[28] opacity-0" style={{ insetL: props.x + 2, insetT: props.y + 2 }} />
     </>
   );
 }
