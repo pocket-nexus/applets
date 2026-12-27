@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // test/maps-sim.test.ts — Maps in the simulator on the Tab5's
-// 592x360 surface: the companion's maps and store services are routes of the
-// applet's worker (test/net-fake.ts; every https://companion.pocket/maps/...
-// and /store/... URL), a tile is a 256x256 RGB565 IMG entry. Zooming with the
+// 592x360 surface: the images and store services, Nominatim and GeoJS are
+// routes of the applet's worker (test/net-fake.ts), a tile is a 256x256 BGR565
+// IMG entry. Zooming with the
 // buttons and with two fingers must keep the app running and the tiles
 // drawn, however fast the levels change.
 //
@@ -74,19 +74,21 @@ function service(): Service {
         return json({ value: { lat: 35.6895, lon: 139.6917, zoom: 11 } });
       case "/store/set":
         return json({ ok: true });
-      case "/maps/locate":
-        return json({ lat: 35.6895, lon: 139.6917, city: "Tokyo" });
-      case "/maps/geocode":
-        return json({ items: [] });
-      case "/maps/tile":
-        asked.push(`${url.searchParams.get("z")}/${url.searchParams.get("x")}/${url.searchParams.get("y")}`);
-        return { status: 200, headers: { "content-type": "application/x-pocket-img" }, body: tile(Number(url.searchParams.get("z")), Number(url.searchParams.get("x")), Number(url.searchParams.get("y"))) };
+      case "/v1/ip/geo.json":
+        return json({ latitude: "35.6895", longitude: "139.6917", city: "Tokyo" });
+      case "/search":
+        return json([]);
+      case "/images/fetch": {
+        const [z, x, y] = /^https:\/\/tile\.openstreetmap\.org\/(\d+)\/(\d+)\/(\d+)\.png$/.exec(url.searchParams.get("url") ?? "")!.slice(1).map(Number) as [number, number, number];
+        asked.push(`${z}/${x}/${y}`);
+        return { status: 200, headers: { "content-type": "application/x-pocket-img" }, body: tile(z, x, y) };
+      }
       default:
         return { status: 404, body: "{}" };
     }
   };
   const routes = new Proxy({} as NetRoutes, {
-    get: (_, key) => (typeof key === "string" && key.startsWith("https://companion.pocket/") ? answer : undefined),
+    get: (_, key) => (typeof key === "string" && key.startsWith("https://") ? answer : undefined),
   });
   return { routes, asked };
 }

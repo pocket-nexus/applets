@@ -466,7 +466,7 @@
       "file": "feeds/bedtime-atlas.json"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Flantern-hours.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Flantern-hours.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -474,7 +474,7 @@
       "file": "art/lantern-hours-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Flantern-hours.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Flantern-hours.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -482,7 +482,7 @@
       "file": "art/lantern-hours-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fsmall-machines.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fsmall-machines.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -490,7 +490,7 @@
       "file": "art/small-machines-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fsmall-machines.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fsmall-machines.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -498,7 +498,7 @@
       "file": "art/small-machines-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fharbor-town-stories.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fharbor-town-stories.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -506,7 +506,7 @@
       "file": "art/harbor-town-stories-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fharbor-town-stories.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fharbor-town-stories.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -514,7 +514,7 @@
       "file": "art/harbor-town-stories-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Ffield-notes-garden.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Ffield-notes-garden.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -522,7 +522,7 @@
       "file": "art/field-notes-garden-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Ffield-notes-garden.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Ffield-notes-garden.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -530,7 +530,7 @@
       "file": "art/field-notes-garden-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fslow-cooking.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fslow-cooking.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -538,7 +538,7 @@
       "file": "art/slow-cooking-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fslow-cooking.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fslow-cooking.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -546,7 +546,7 @@
       "file": "art/slow-cooking-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Forbit-weekly.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Forbit-weekly.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -554,7 +554,7 @@
       "file": "art/orbit-weekly-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Forbit-weekly.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Forbit-weekly.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -562,7 +562,7 @@
       "file": "art/orbit-weekly-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fquiet-desk.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fquiet-desk.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -570,7 +570,7 @@
       "file": "art/quiet-desk-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fquiet-desk.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fquiet-desk.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -578,7 +578,7 @@
       "file": "art/quiet-desk-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fmidnight-arcade.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fmidnight-arcade.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -586,7 +586,7 @@
       "file": "art/midnight-arcade-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fmidnight-arcade.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fmidnight-arcade.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -594,7 +594,7 @@
       "file": "art/midnight-arcade-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Ftrail-and-tarp.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Ftrail-and-tarp.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -602,7 +602,7 @@
       "file": "art/trail-and-tarp-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Ftrail-and-tarp.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Ftrail-and-tarp.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -610,7 +610,7 @@
       "file": "art/trail-and-tarp-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Funfinished-symphony.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Funfinished-symphony.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -618,7 +618,7 @@
       "file": "art/unfinished-symphony-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Funfinished-symphony.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Funfinished-symphony.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -626,7 +626,7 @@
       "file": "art/unfinished-symphony-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fkitchen-table-money.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fkitchen-table-money.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -634,7 +634,7 @@
       "file": "art/kitchen-table-money-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fkitchen-table-money.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fkitchen-table-money.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -642,7 +642,7 @@
       "file": "art/kitchen-table-money-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fdeep-water.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fdeep-water.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -650,7 +650,7 @@
       "file": "art/deep-water-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fdeep-water.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fdeep-water.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -658,7 +658,7 @@
       "file": "art/deep-water-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fcode-and-coffee.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fcode-and-coffee.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -666,7 +666,7 @@
       "file": "art/code-and-coffee-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fcode-and-coffee.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fcode-and-coffee.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -674,7 +674,7 @@
       "file": "art/code-and-coffee-256.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fbedtime-atlas.jpg&size=128",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fbedtime-atlas.jpg&w=128&h=128",
       "delay": 80,
       "headers": {
         "content-type": "application/x-pocket-img"
@@ -682,7 +682,7 @@
       "file": "art/bedtime-atlas-128.img"
     },
     {
-      "url": "https://companion.pocket/podcasts/art?url=*%2Fbedtime-atlas.jpg&size=256",
+      "url": "https://companion.pocket/images/fetch?url=*%2Fbedtime-atlas.jpg&w=256&h=256",
       "delay": 120,
       "headers": {
         "content-type": "application/x-pocket-img"

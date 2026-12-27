@@ -68,7 +68,6 @@ const ICONS: Record<string, number[]> = {
   podcasts: [24, 46, 64],
   maps: [24, 46, 64],
   github: [24, 46, 64],
-  homeassistant: [24, 46, 64],
   notes: [24, 46, 64],
   spotify: [24, 46, 64],
   appstore: [24, 46, 64],

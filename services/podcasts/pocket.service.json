@@ -1,0 +1,8 @@
+{
+  "service": 1,
+  "id": "dev.pocket-nexus.podcasts",
+  "version": "1.0.0",
+  "entry": "service.ts",
+  "http": "podcasts",
+  "idleSeconds": 21600
+}

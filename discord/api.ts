@@ -1,19 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// discord/api.ts — the companion's discord service
-// (https://companion.pocket/discord/…, PocketJS tools/companion/services/
-// discord.ts) over @pocketjs/framework/net.
+// discord/api.ts — the discord service (services/discord), where the owner's bot
+// and its token are, and pictures from the images service (services/images),
+// over ../lib/net.ts.
 //
-// The bot and its token live on the Mac; the console asks the companion for
-// servers, channels and messages and gets plain JSON, and for avatars and
-// server icons as IMG entries it uploads as textures. The NET module admits
-// two requests at a time: pages go first, pictures after them, and the live
-// poll of an open channel takes one slot for up to POLL_WAIT_S seconds.
+// Avatars and server icons arrive as IMG entries, round, and become textures.
+// The NET module admits two requests at a time: pages go first, pictures after
+// them, and the live poll of an open channel takes one slot for up to
+// POLL_WAIT_S seconds.
 
 import { companionService, fetch, NetError } from "../lib/net.ts";
-import { notLinked, serviceSetup, theComputer, yourComputer } from "../ui/companion.ts";
+import { notLinked, theComputer, yourComputer } from "../ui/companion.ts";
 
 export const MAX_INFLIGHT = 2;
-/** How long the companion holds a poll open waiting for a new message. */
+/** A picture's side in px, for the 28 points it is drawn at. */
+const PICTURE = 64;
+/** How long the service holds a poll open waiting for a new message. */
 export const POLL_WAIT_S = 8;
 
 export interface Guild {
@@ -42,7 +43,7 @@ export interface Message {
 }
 
 /** A failed request: the NET error code, "setup" when Discord is not set up
- *  on the Mac, or "http". */
+ *  on the computer (the message says how), or "http". */
 export class DiscordError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
@@ -120,10 +121,10 @@ export function createDiscordClient(): DiscordClient {
     }
   };
 
-  const request = <T,>(path: string, options: { method?: "GET" | "POST"; body?: unknown; urgent?: boolean; timeoutMs?: number; binary?: boolean } = {}): Promise<T> =>
+  const request = <T,>(url: string, options: { method?: "GET" | "POST"; body?: unknown; urgent?: boolean; timeoutMs?: number; binary?: boolean } = {}): Promise<T> =>
     new Promise<T>((resolve, reject) => {
       const task: Task = {
-        url: companionService("discord", path),
+        url,
         method: options.method ?? "GET",
         body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
         timeoutMs: options.timeoutMs ?? 20_000,
@@ -137,21 +138,23 @@ export function createDiscordClient(): DiscordClient {
       pump();
     });
 
+  const service = (path: string) => companionService("discord", path);
   return {
-    guilds: () => request<{ guilds: Guild[] }>("/guilds", { urgent: true }).then((answer) => answer.guilds ?? []),
-    channels: (guild) => request<{ channels: Channel[] }>(`/guilds/${guild}/channels`, { urgent: true }).then((answer) => answer.channels ?? []),
+    guilds: () => request<{ guilds: Guild[] }>(service("/guilds"), { urgent: true }).then((answer) => answer.guilds ?? []),
+    channels: (guild) => request<{ channels: Channel[] }>(service(`/guilds/${guild}/channels`), { urgent: true }).then((answer) => answer.channels ?? []),
     messages: (channel, before) =>
-      request<{ messages: Message[]; more: boolean }>(`/channels/${channel}/messages${before ? `?before=${before}` : ""}`, { urgent: true }).then((answer) => ({
+      request<{ messages: Message[]; more: boolean }>(service(`/channels/${channel}/messages${before ? `?before=${before}` : ""}`), { urgent: true }).then((answer) => ({
         messages: answer.messages ?? [],
         more: !!answer.more,
       })),
     poll: (channel, after) =>
-      request<{ messages: Message[] }>(`/channels/${channel}/messages?after=${after}&wait=${POLL_WAIT_S}`, { timeoutMs: (POLL_WAIT_S + 12) * 1000 }).then(
+      request<{ messages: Message[] }>(service(`/channels/${channel}/messages?after=${after}&wait=${POLL_WAIT_S}`), { timeoutMs: (POLL_WAIT_S + 12) * 1000 }).then(
         (answer) => answer.messages ?? [],
       ),
     send: (channel, content) =>
-      request<{ message: Message }>(`/channels/${channel}/messages`, { method: "POST", body: { content }, urgent: true }).then((answer) => answer.message),
-    picture: (kind, owner, hash) => request<Uint8Array>(`/${kind}/${owner}/${hash}`, { binary: true }),
+      request<{ message: Message }>(service(`/channels/${channel}/messages`), { method: "POST", body: { content }, urgent: true }).then((answer) => answer.message),
+    picture: (kind, owner, hash) =>
+      request<Uint8Array>(companionService("images", `/fetch?url=${encodeURIComponent(`https://cdn.discordapp.com/${kind}s/${owner}/${hash}.png?size=${PICTURE}`)}&w=${PICTURE}&h=${PICTURE}&round=1`), { binary: true }),
     inflight: () => running,
     peak: () => peak,
   };
@@ -160,12 +163,7 @@ export function createDiscordClient(): DiscordClient {
 /** The message a reader sees for a failed request. */
 export function errorText(error: unknown): { title: string; detail: string } {
   const code = error instanceof DiscordError ? error.code : "";
-  if (code === "setup") {
-    return {
-      title: `Set up Discord on ${yourComputer()}`,
-      detail: `Create a bot in the Discord developer portal, invite it to your servers, then ${serviceSetup("discord", "its token")}.`,
-    };
-  }
+  if (code === "setup") return { title: `Set up Discord on ${yourComputer()}`, detail: `${(error as Error).message}.` };
   if (code === "unavailable") {
     return notLinked("Discord", "runs");
   }

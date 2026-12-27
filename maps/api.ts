@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// maps/api.ts — the companion's maps and store services
-// (tools/companion/services/maps.ts and store.ts in PocketJS) over
-// ../lib/net.ts.
+// maps/api.ts — OpenStreetMap over ../lib/net.ts: its tiles as pictures from the
+// images service (services/images), place names from Nominatim, the device's
+// position from where GeoJS puts its public address, and the saved view in the
+// store service.
 //
-// Every request goes to https://companion.pocket/maps/... or /store/...,
-// which the device's companion answers (ui/companion.ts). The NET module admits two
-// requests at a time, so tiles, geocodes, the position and the saved view
-// share one queue; a geocode, a locate and the store go ahead of tiles, and
-// the tiles on screen go ahead of the ring around them. A tile arrives as an
-// IMG entry (256x256 RGB565) and becomes a texture here; the newest
-// TILE_TEXTURES stay uploaded and the least recently drawn are freed.
+// The NET module admits two requests at a time, so all of them share one queue;
+// a search, the position and the store go ahead of tiles, and the tiles on
+// screen go ahead of the ring around them. That is also OpenStreetMap's bound
+// on tile requests, and Nominatim is asked once a search, by the reader. A tile
+// arrives as an IMG entry (256x256 BGR565) and becomes a texture here; the
+// newest TILE_TEXTURES stay uploaded and the least recently drawn are freed.
 
 import { createSignal } from "solid-js";
 import { getOps } from "@pocketjs/framework/host";
@@ -19,7 +19,12 @@ import { notLinked, theComputer } from "../ui/companion.ts";
 export const MAX_INFLIGHT = 2;
 /** Tiles kept as textures: 128 KiB each, the least recently drawn go first. */
 export const TILE_TEXTURES = 40;
-/** A tile's side in px, and its IMG entry's size: the 8-byte header and RGB565. */
+/** Matches a search answers, and how many characters of a name are kept. */
+const RESULTS = 8;
+const NAME_MAX = 200;
+/** What Nominatim and OpenStreetMap ask a program to call itself. */
+const USER_AGENT = "pocket-maps/1.0 (+https://github.com/pocket-nexus/applets)";
+/** A tile's side in px, and its IMG entry's size: the 8-byte header and BGR565. */
 export const TILE = 256;
 const TILE_BYTES = 8 + TILE * TILE * 2;
 
@@ -42,7 +47,7 @@ export interface MapView {
   zoom: number;
 }
 
-/** A failed request: the NET code, or "service" for an error the daemon sent. */
+/** A failed request: the NET code, or "service" for an error a server sent. */
 export class MapsError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
@@ -103,7 +108,8 @@ export function createMapsClient(): MapsClient {
       fetch(task.url, {
         timeoutMs: task.timeoutMs,
         maxBytes: task.maxBytes,
-        ...(task.method ? { method: task.method, headers: { "content-type": "application/json" }, body: task.body ?? "" } : {}),
+        headers: { "user-agent": USER_AGENT, ...(task.method ? { "content-type": "application/json" } : {}) },
+        ...(task.method ? { method: task.method, body: task.body ?? "" } : {}),
       }).then(
         async (response) => {
           running--;
@@ -159,13 +165,16 @@ export function createMapsClient(): MapsClient {
 
   return {
     geocode: async (query) => {
-      const value = await json<{ items?: Place[] }>(companionService("maps", `/geocode?q=${encodeURIComponent(query)}`), { timeoutMs: 30_000 });
-      return Array.isArray(value.items) ? value.items.filter((item) => item && typeof item.name === "string" && Number.isFinite(item.lat) && Number.isFinite(item.lon)) : [];
+      const found = await json<{ display_name?: string; lat?: string; lon?: string }[]>(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=${RESULTS}`);
+      return (Array.isArray(found) ? found : [])
+        .map((item) => ({ name: String(item.display_name ?? "").slice(0, NAME_MAX), lat: Number(item.lat), lon: Number(item.lon) }))
+        .filter((place) => place.name && Number.isFinite(place.lat) && Number.isFinite(place.lon));
     },
     locate: async () => {
-      const value = await json<Partial<Location>>(companionService("maps", "/locate"), { timeoutMs: 20_000 });
-      if (!Number.isFinite(value.lat) || !Number.isFinite(value.lon)) throw new MapsError("service", "No position came back.");
-      return { lat: value.lat!, lon: value.lon!, city: typeof value.city === "string" ? value.city : "" };
+      const found = await json<{ latitude?: string; longitude?: string; city?: string }>("https://get.geojs.io/v1/ip/geo.json", { timeoutMs: 20_000 });
+      const lat = Number(found.latitude), lon = Number(found.longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new MapsError("service", "No position came back.");
+      return { lat, lon, city: found.city ?? "" };
     },
     load: async () => {
       const value = await json<{ value?: unknown }>(companionService("store", "/get?name=maps"), { timeoutMs: 10_000 });
@@ -178,7 +187,7 @@ export function createMapsClient(): MapsClient {
       const key = tileKey(z, x, y);
       if (asked.has(key) || textures.has(key)) return;
       asked.add(key);
-      request(companionService("maps", `/tile?z=${z}&x=${x}&y=${y}`), { rank: visible ? "visible" : "ring", tile: key, timeoutMs: 40_000, maxBytes: TILE_BYTES + 1024 }).then(
+      request(companionService("images", `/fetch?url=${encodeURIComponent(`https://tile.openstreetmap.org/${key}.png`)}&w=${TILE}&h=${TILE}`), { rank: visible ? "visible" : "ring", tile: key, timeoutMs: 40_000, maxBytes: TILE_BYTES + 1024 }).then(
         async (response) => {
           asked.delete(key);
           const handle = getOps().uploadImgEntry?.(await response.bytes()) ?? -1;

@@ -156,7 +156,6 @@ const zhCN: Wording = {
       images: "获取图片",
       x: "以你的 X 账号身份操作",
       discord: "以你的 Discord 账号身份操作",
-      homeassistant: "操作你的 Home Assistant",
       github: "以你的 GitHub 账号身份操作",
       youtube: "为你获取视频",
       podcasts: "为你获取订阅源和音频",

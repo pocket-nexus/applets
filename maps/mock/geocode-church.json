@@ -1,9 +1,7 @@
-{
- "items": [
+[
   {
-   "name": "Old Chapel Cemetery, Chapel Lane",
-   "lat": 44.05849,
-   "lon": -31.36558
+    "display_name": "Old Chapel Cemetery, Chapel Lane",
+    "lat": "44.05849",
+    "lon": "-31.36558"
   }
- ]
-}
+]

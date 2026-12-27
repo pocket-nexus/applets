@@ -3,13 +3,14 @@
   "pocket": 2,
   "id": "dev.pocket-nexus.podcasts",
   "title": "Podcasts",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "icon": "./icon.png",
   "applet": {
     "version": 1,
     "summary": "Search, subscribe and listen to podcasts.",
     "services": [
       "podcasts",
+      "images",
       "store"
     ]
   },

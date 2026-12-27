@@ -3,13 +3,17 @@
   "pocket": 2,
   "id": "dev.pocket-nexus.youtube",
   "title": "YouTube",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "icon": "./icon.png",
   "applet": {
     "version": 1,
     "summary": "YouTube: feeds, search and playback.",
     "services": [
-      "youtube"
+      "youtube",
+      "images"
+    ],
+    "hosts": [
+      "i.ytimg.com"
     ]
   },
   "engine": {

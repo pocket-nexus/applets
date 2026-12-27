@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// youtube/api.ts — the companion's youtube service
-// (tools/companion/services/youtube.ts in PocketJS) over @pocketjs/framework/net.
+// youtube/api.ts — the youtube service (services/youtube), which answers with
+// yt-dlp and ffmpeg on the computer, and thumbnails from the images service
+// (services/images), over ../lib/net.ts.
 //
-// Every request goes to https://companion.pocket/youtube/..., which the
-// linked Mac answers with yt-dlp and ffmpeg. The NET module admits two
-// requests at a time, so lists, playback and thumbnails share one queue;
-// lists and playback go ahead of thumbnails. A thumbnail arrives as an IMG
-// entry (128x64 RGB565) and becomes a texture here; the newest
+// The NET module admits two requests at a time, so lists, playback and
+// thumbnails share one queue; lists and playback go ahead of thumbnails. A
+// thumbnail arrives as an IMG entry (THUMB_W x THUMB_H, the 16:9 picture cut to
+// 2:1) and becomes a texture here; the newest
 // THUMB_TEXTURES stay uploaded and older ones are freed.
 
 import { createSignal } from "solid-js";
@@ -15,6 +15,8 @@ import { companionService, fetch, NetError, type NetResponse } from "../lib/net.
 import { theComputer } from "../ui/companion.ts";
 export const MAX_INFLIGHT = 2;
 export const THUMB_TEXTURES = 40;
+const THUMB_W = 128;
+const THUMB_H = 64;
 
 export interface Video {
   id: string;
@@ -47,7 +49,7 @@ export const TOPICS: readonly { id: Topic; label: string }[] = [
   { id: "news", label: "News" },
 ];
 
-/** A failed request: the NET code, or "service" for an error the Mac sent. */
+/** A failed request: the NET code, or "service" for an error a service sent. */
 export class YtError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
@@ -57,7 +59,7 @@ export class YtError extends Error {
 }
 
 interface Task {
-  path: string;
+  url: string;
   urgent: boolean;
   timeoutMs: number;
   maxBytes: number;
@@ -88,7 +90,7 @@ export function createYtClient(): YtClient {
     while (running < MAX_INFLIGHT && queue.length > 0) {
       const task = queue.shift()!;
       running++;
-      fetch(companionService("youtube", task.path), { timeoutMs: task.timeoutMs, maxBytes: task.maxBytes }).then(
+      fetch(task.url, { timeoutMs: task.timeoutMs, maxBytes: task.maxBytes }).then(
         async (response) => {
           running--;
           if (response.ok) task.resolve(response);
@@ -114,9 +116,9 @@ export function createYtClient(): YtClient {
     }
   };
 
-  const request = (path: string, urgent: boolean, timeoutMs: number, maxBytes: number) =>
+  const request = (url: string, urgent: boolean, timeoutMs: number, maxBytes: number) =>
     new Promise<NetResponse>((resolve, reject) => {
-      const task: Task = { path, urgent, timeoutMs, maxBytes, resolve, reject };
+      const task: Task = { url, urgent, timeoutMs, maxBytes, resolve, reject };
       if (urgent) {
         const at = queue.findIndex((queued) => !queued.urgent);
         queue.splice(at < 0 ? queue.length : at, 0, task);
@@ -125,7 +127,7 @@ export function createYtClient(): YtClient {
     });
 
   const json = async <T>(path: string, timeoutMs = 60_000): Promise<T> =>
-    JSON.parse(await (await request(path, true, timeoutMs, 128 * 1024)).text()) as T;
+    JSON.parse(await (await request(companionService("youtube", path), true, timeoutMs, 128 * 1024)).text()) as T;
 
   const items = (value: { items?: Video[] }) => (Array.isArray(value.items) ? value.items : []);
 
@@ -134,12 +136,12 @@ export function createYtClient(): YtClient {
     search: async (query) => items(await json<{ items?: Video[] }>(`/search?q=${encodeURIComponent(query)}`)),
     play: (id, codec, at) => json<PlayInfo>(`/play?id=${id}&codec=${codec}&at=${Math.max(0, Math.floor(at))}`, 90_000),
     stop() {
-      void request("/stop", true, 10_000, 1024).catch(() => undefined);
+      void request(companionService("youtube", "/stop"), true, 10_000, 1024).catch(() => undefined);
     },
     want(id) {
       if (asked.has(id)) return;
       asked.add(id);
-      request(`/thumb?id=${id}`, false, 30_000, 32 * 1024).then(
+      request(companionService("images", `/fetch?url=${encodeURIComponent(`https://i.ytimg.com/vi/${id}/mqdefault.jpg`)}&w=${THUMB_W}&h=${THUMB_H}`), false, 30_000, 32 * 1024).then(
         async (response) => {
           const handle = getOps().uploadImgEntry?.(await response.bytes()) ?? -1;
           if (handle < 0) return;

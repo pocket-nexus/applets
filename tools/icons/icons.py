@@ -540,20 +540,6 @@ def maps():
     prism("Pin dot", circle(0.1, cx, cy + 0.66), 0.24, 0.02, principled("Pin dot", "ffffff", 0.2, 0.0, 0.6), 0.008)
 
 
-def homeassistant():
-    # A house in white enamel on Home Assistant's blue, its roof a raised
-    # chevron that catches the light along the ridge and one window lit warm
-    # yellow: a home whose lights answer.
-    plate(gradient("HA blue lacquer", "6fd8ff", "1488d4", 0.24, coat=0.8))
-    enamel = principled("White enamel", "fbfbff", 0.2, 0.0, 0.6)
-    prism("House", [(-0.5, -0.66), (0.5, -0.66), (0.5, 0.06), (0.0, 0.5), (-0.5, 0.06)], 0.0, 0.1, enamel, 0.03)
-    roof = [(-0.78, 0.0), (0.0, 0.7), (0.78, 0.0), (0.66, -0.12), (0.0, 0.48), (-0.66, -0.12)]
-    prism("Roof", roof, 0.1, 0.06, enamel, 0.025)
-    prism("Chimney", rounded_rect(0.14, 0.28, 0.02, 0.38, 0.5), 0.0, 0.12, enamel, 0.02)
-    glow = emissive_gradient("Window light", "ffe066", "ffad1f", 1.2, lo=-0.4, hi=0.0)
-    prism("Window", rounded_rect(0.34, 0.34, 0.05, 0.0, -0.2), 0.1, 0.012, glow, 0.008)
-
-
 def notes():
     # A yellow ruled pad, after iOS 6's Notes: the sheet fills the tile below
     # a brown leather band stitched across the top; faint blue rules cross
@@ -691,7 +677,7 @@ def appstore():
 
 ICONS = {
     "settings": settings, "mac": mac, "hn": hn, "wifi": wifi, "apps": apps, "youtube": youtube, "x": x, "discord": discord, "camera": camera, "photos": photos,
-    "weather": weather, "podcasts": podcasts, "maps": maps, "homeassistant": homeassistant, "github": github, "notes": notes, "spotify": spotify, "appstore": appstore,
+    "weather": weather, "podcasts": podcasts, "maps": maps, "github": github, "notes": notes, "spotify": spotify, "appstore": appstore,
 }
 
 only = [name for name in options.only.split(",") if name]

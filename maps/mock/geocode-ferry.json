@@ -1,9 +1,7 @@
-{
- "items": [
+[
   {
-   "name": "Ferry Terminal, Pier Road, Port Lumen",
-   "lat": 44.04944,
-   "lon": -31.34245
+    "display_name": "Ferry Terminal, Pier Road, Port Lumen",
+    "lat": "44.04944",
+    "lon": "-31.34245"
   }
- ]
-}
+]
