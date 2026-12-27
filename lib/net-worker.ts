@@ -23,6 +23,11 @@ import { settle, sleep } from "@pocketjs/framework/worker";
 import { Answer, answerBytes, decodeRequest, encodeAnswer, encodeEnd, NODE_REQUESTS, requestId, text } from "./net-wire.ts";
 
 const RETRY_MICROS = 15_000;
+/** What open() throws ends in the host's status; this one says the node has
+ *  no place for another request now. */
+const BUSY = new RegExp(`: ${ResourceStatus.busy}$`);
+/** What a request without a timeout waits (lib/net.ts states one always). */
+const DEFAULT_TIMEOUT_MS = 30_000;
 
 const responses = io.channel("response");
 /** What one response record carries after its header. */
@@ -101,12 +106,26 @@ async function perform(record: Uint8Array): Promise<void> {
     end(id, status, status === ResourceStatus.ok ? "" : failure);
   };
   try {
-    let resource: HttpRequest;
-    try {
-      resource = io.http("http").open(decodeRequest(record).descriptor);
-    } catch (error) {
-      finish(ResourceStatus.invalid, `invalid_request: ${reason(error)}`);
-      return;
+    let resource: HttpRequest | null = null;
+    const { descriptor } = decodeRequest(record);
+    // The host frees an ended request's place in the node some milliseconds
+    // after this realm hears of the end, so the next request can find the node
+    // full. It waits for the place, at most as long as for an answer.
+    const until = Date.now() + (descriptor.timeoutMs ?? DEFAULT_TIMEOUT_MS);
+    while (!resource) {
+      try {
+        resource = io.http("http").open(descriptor);
+      } catch (error) {
+        if (!BUSY.test(reason(error))) {
+          finish(ResourceStatus.invalid, `invalid_request: ${reason(error)}`);
+          return;
+        }
+        if (Date.now() >= until) {
+          finish(ResourceStatus.busy, "busy: the device had no room for the request");
+          return;
+        }
+        await sleep(RETRY_MICROS);
+      }
     }
     const started = resource.submit();
     if (started < 0) {
