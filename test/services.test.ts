@@ -15,7 +15,7 @@ import { systemProxy } from "../services/images/proxy.ts";
 import { parseFeed } from "../services/podcasts/feed.ts";
 import * as media from "../services/podcasts/media.ts";
 import { createPodcasts } from "../services/podcasts/podcasts.ts";
-import { accessUnits, lookahead, mergeByTime, PAL8, pal8Packets, planeFit, quantize } from "../services/youtube/youtube.ts";
+import { accessUnits, lookahead, mergeByTime, PAL8, pal8Packets, planeFit, quantize, served } from "../services/youtube/youtube.ts";
 import * as reference from "../vendor/pocket-shell/link/media-stream.ts";
 import { encodeMediaAudio } from "../vendor/pocket-shell/runtime/spec/media-adpcm.ts";
 import { MEDIA } from "../vendor/pocket-shell/runtime/spec/media.ts";
@@ -174,6 +174,15 @@ describe("podcasts", () => {
 });
 
 describe("youtube", () => {
+  test("an address the video servers refuse is resolved again, a few times", async () => {
+    let looked = 0;
+    const look = async () => ({ videoUrl: `v${++looked}`, audioUrl: `a${looked}` });
+    expect(await served(look, async (url) => url !== "v1" && url !== "a2")).toEqual({ videoUrl: "v3", audioUrl: "a3" });
+    looked = 0;
+    await expect(served(look, async () => false)).rejects.toThrow("refused this video");
+    expect(looked).toBe(4);
+  });
+
   test("a source's place in the plane", () => {
     expect(planeFit(1920, 1080)).toEqual({ w: 512, h: 256 });
     expect(planeFit(1080, 1920)).toEqual({ w: 162, h: 256 });
