@@ -46,6 +46,8 @@ const RESULTS = 20;
 const CACHE_MS = 10 * 60_000;
 /** Lists and videos kept. */
 const KEPT = 200;
+const RESOLVE_ATTEMPTS = 4;
+const CHECK_TIMEOUT_MS = 10_000;
 const LIST_TIMEOUT_MS = 55_000;
 /** Under the 90 s the applet gives /play. */
 const RESOLVE_TIMEOUT_MS = 80_000;
@@ -121,6 +123,26 @@ async function resolve(id: string, signal: AbortSignal): Promise<Playable> {
   const base = toVideo(info);
   if (!video || !audio || !base) throw new Error("yt-dlp gave no video with sound");
   return { ...base, videoUrl: video.url as string, audioUrl: audio.url as string, width: Number(video.width) || 16, height: Number(video.height) || 9 };
+}
+
+/** Whether the video servers give out `url`. A refused address still gives out
+ *  its first few bytes, so this asks for a range like the ones ffmpeg reads. */
+async function answers(url: string, signal: AbortSignal): Promise<boolean> {
+  const proxy = proxyUrl();
+  const answer = await fetch(url, { headers: { range: "bytes=0-1048575" }, signal: AbortSignal.any([signal, AbortSignal.timeout(CHECK_TIMEOUT_MS)]), ...(proxy ? { proxy } : {}) });
+  await answer.body?.cancel();
+  return answer.ok;
+}
+
+/** What `look` finds, once the video servers give it out. Now and then YouTube
+ *  hands out an address they refuse for as long as it is valid; the next one
+ *  it hands out works. */
+export async function served<T extends { videoUrl: string; audioUrl: string }>(look: () => Promise<T>, check: (url: string) => Promise<boolean>): Promise<T> {
+  for (let attempt = 0; attempt < RESOLVE_ATTEMPTS; attempt++) {
+    const found = await look();
+    if ((await Promise.all([check(found.videoUrl), check(found.audioUrl)])).every(Boolean)) return found;
+  }
+  throw new Error("YouTube's video servers refused this video");
 }
 
 // ---- pictures --------------------------------------------------------------------
@@ -351,17 +373,18 @@ async function* videoPackets(ffmpeg: string, video: Playable, codec: MediaCodec,
 
 // ---- the service -----------------------------------------------------------------
 
-/** A lookup whose answers are kept for CACHE_MS. */
+/** A lookup whose answers are kept for CACHE_MS, or until `forget`. */
 function kept<T>(look: (key: string, signal: AbortSignal) => Promise<T>) {
-  const answers = new Map<string, { at: number; value: T }>();
-  return async (key: string, signal: AbortSignal): Promise<T> => {
-    const known = answers.get(key);
+  const found = new Map<string, { at: number; value: T }>();
+  const get = async (key: string, signal: AbortSignal): Promise<T> => {
+    const known = found.get(key);
     if (known && Date.now() - known.at < CACHE_MS) return known.value;
     const value = await look(key, signal);
-    if (answers.size >= KEPT) answers.clear();
-    answers.set(key, { at: Date.now(), value });
+    if (found.size >= KEPT) found.clear();
+    found.set(key, { at: Date.now(), value });
     return value;
   };
+  return Object.assign(get, { forget: (key: string) => void found.delete(key) });
 }
 
 /** `mediaHost`: the address the device's player reaches this computer at, when
@@ -369,7 +392,16 @@ function kept<T>(look: (key: string, signal: AbortSignal) => Promise<T>) {
 export function createYoutube(context: { log(line: string): void; mediaHost?: string }) {
   const streams = createStreams({ log: context.log, host: context.mediaHost });
   const lists = kept(list);
-  const videos = kept(resolve);
+  const videos = kept((id, signal) => served(() => resolve(id, signal), (url) => answers(url, signal)));
+  /** The video's packets. One that fails is resolved again at the next play. */
+  async function* packets(ffmpeg: string, id: string, video: Playable, codec: MediaCodec, at: number, signal: AbortSignal) {
+    try {
+      yield* videoPackets(ffmpeg, video, codec, at, signal);
+    } catch (error) {
+      videos.forget(id);
+      throw error;
+    }
+  }
 
   const answer = async (request: Request): Promise<Response> => {
     const { pathname, searchParams: query } = new URL(request.url);
@@ -393,7 +425,7 @@ export function createYoutube(context: { log(line: string): void; mediaHost?: st
         if (!ffmpeg) return refuse(503, "YouTube needs yt-dlp and ffmpeg, and this computer has no ffmpeg.");
         const video = await videos(id, request.signal);
         const at = Math.max(0, Math.min(Math.floor(Number(query.get("at")) || 0), Math.max(0, video.duration - 1)));
-        const source = await streams.publish(mediaHeader(at * 1000, video.duration * 1000, FPS[codec], codec), (signal) => videoPackets(ffmpeg, video, codec, at, signal));
+        const source = await streams.publish(mediaHeader(at * 1000, video.duration * 1000, FPS[codec], codec), (signal) => packets(ffmpeg, id, video, codec, at, signal));
         const frame = codec === "pal8" ? PAL8 : MEDIA;
         return Response.json({ source, codec, fps: FPS[codec], frameW: frame.width, frameH: frame.height, durationS: video.duration, position: at, title: video.title });
       }
