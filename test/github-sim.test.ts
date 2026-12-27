@@ -54,6 +54,7 @@ function routes(options: { signedIn: boolean; failing?: RegExp }): { net: NetRou
     if (path === "/user") return options.signedIn ? json(ME) : json({ message: "Bad credentials" }, 401);
     if (path === "/notifications") return json([NOTE]);
     if (path === "/search/issues") return json({ items: [ISSUE] });
+    if (path === "/search/repositories") return json({ items: [{ ...REPO, full_name: "fxsjy/jieba", description: "结巴中文分词" }] });
     if (path === "/user/repos") return json([REPO]);
     if (path === "/repos/ada/engine") return json(REPO);
     if (path === "/repos/ada/engine/readme") return { status: 200, headers: { "content-type": "text/plain" }, body: "# Engine\n\nIt computes.\n\n- a list\n- 日本語のテキスト\n" };
@@ -124,6 +125,26 @@ describe("GitHub on the Tab5", () => {
     expect(has(app, "Browse")).toBe(true);
     expect(asked).toContain("GET api.github.com/repos/ada/engine");
     shot(app, "repo");
+  });
+
+  test("a search is sent and cancelled with the sheet's buttons while the keyboard is open", async () => {
+    const { app, asked } = await boot({ signedIn: false });
+    await app.tapText("Search");
+    await app.run(40);
+    await app.tapText("Type");
+    await app.run(40);
+    await app.tapText("j");
+    await app.tap(592 - 30, 18);
+    await app.run(60);
+    expect(asked).toContain("GET api.github.com/search/repositories");
+    expect(has(app, "结巴中文分词")).toBe(true);
+    shot(app, "search");
+    await app.tapText("Type");
+    await app.run(40);
+    expect(texts(app)).toContain("Cancel");
+    await app.tapText("Cancel");
+    await app.run(40);
+    expect(texts(app)).not.toContain("Cancel");
   });
 
   test("a failed request says so and tries again", async () => {

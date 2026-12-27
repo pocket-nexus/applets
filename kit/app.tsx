@@ -14,6 +14,7 @@ import { ClassicSpinner } from "@pocketjs/framework/classic";
 import { after } from "@pocketjs/framework/clock";
 import { Image, Text, View } from "@pocketjs/framework/components";
 import { BTN } from "@pocketjs/framework/input";
+import { createGesture } from "@pocketjs/framework/gesture";
 import { onButtonPress } from "@pocketjs/framework/lifecycle";
 import { createOsk, Osk, oskHeight } from "@pocketjs/framework/osk";
 import { barButtonWidth, NAV_H, setFlatBackIcon, type NavButton } from "../ui/bar.tsx";
@@ -204,6 +205,26 @@ export function createApp(options: AppOptions): () => JSX.Element {
       },
       active: () => !stack.busy() && (keyboardElsewhere() || !osk.isOpen()),
       onTouch: () => setKeys(false),
+    });
+
+    // The open keyboard blocks the page's gestures. The sheet's bar belongs to
+    // the keyboard's session, so its two buttons take a gesture of their own.
+    let barTarget: Target | null = null;
+    const barTargetAt = (x: number) => sheetTargets().find((target) => target.y === 0 && x >= target.x && x < target.x + target.w) ?? null;
+    createGesture({
+      surface: appletSurfaceId(),
+      region: { rect: () => (sheet() && osk.isOpen() && !keyboardElsewhere() ? { x: 0, y: 0, w: SCREEN_W, h: NAV_H } : null) },
+      allowWhenBlocked: true,
+      onDown(contact) {
+        barTarget = barTargetAt(contact.x);
+        if (barTarget) press.down(barTarget.id);
+      },
+      onTap(contact) {
+        press.release();
+        if (barTarget && barTargetAt(contact.x)?.id === barTarget.id) barTarget.run?.();
+      },
+      onPanStart: () => press.clear(),
+      onCancel: () => press.clear(),
     });
 
     onButtonPress(0xffff, (pressed) => {
