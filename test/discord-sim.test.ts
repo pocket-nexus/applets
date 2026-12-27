@@ -17,7 +17,7 @@ import { bootWithNet, type NetConsole } from "./net-fake.ts";
 import { encodePNG } from "../vendor/pocket-shell/vendor/pocketjs/tools/png.ts";
 import { buildGuest } from "./build.ts";
 import { discordFixture, type DiscordFixture } from "./discord-fixture.ts";
-import { PORTRAIT, TAB5, tab5Shot } from "./tab5.ts";
+import { PORTRAIT, systemFont, TAB5, tab5Shot } from "./tab5.ts";
 
 const OUT = mkdtempSync(join(tmpdir(), "pocket-discord-"));
 let GUEST = join(OUT, "guest", "discord-main");
@@ -35,8 +35,8 @@ afterAll(() => {
   rmSync(OUT, { recursive: true, force: true });
 });
 
-async function boot(fixture: DiscordFixture, auxiliary?: [number, number]): Promise<NetConsole> {
-  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "discord-main", link: null, wifi: null, camera: false, auxiliary }, fixture.routes);
+async function boot(fixture: DiscordFixture, auxiliary?: [number, number], font?: Uint8Array): Promise<NetConsole> {
+  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "discord-main", link: null, wifi: null, camera: false, auxiliary, systemFont: font }, fixture.routes);
   await app.run(30);
   return app;
 }
@@ -63,11 +63,11 @@ async function openGeneral(fixture: DiscordFixture): Promise<NetConsole> {
 }
 
 describe("discord", () => {
-  test("without a bot on the Mac it says how to set one up", async () => {
+  test("without a bot on the computer it says how to set one up", async () => {
     const fixture = discordFixture({ setup: false });
     const app = await boot(fixture);
     const texts = app.texts("auxiliary").join(" ");
-    expect(texts).toContain("Set up Discord on your Mac");
+    expect(texts).toContain("Set up Discord on your computer");
     expect(texts).toContain("service discord token");
     shot(app, "setup");
     fixture.setup = true;
@@ -115,9 +115,9 @@ describe("discord", () => {
     shot(app, "chat");
   });
 
-  test("Chinese server, channel, author names and messages draw from the Mac's atlases", async () => {
+  test("Chinese server, channel, author names and messages are drawn from the host's font", async () => {
     const fixture = discordFixture();
-    const app = await boot(fixture);
+    const app = await boot(fixture, undefined, systemFont());
     await app.run(40);
     expect(app.texts("auxiliary")).toContain("中文 日本");
     await app.tapText("Pocket Lab");
@@ -128,8 +128,6 @@ describe("discord", () => {
     const texts = app.texts("auxiliary");
     expect(texts).toContain("中文 日本");
     expect(texts.some((text) => text.startsWith("你好世界"))).toBe(true);
-    expect(fixture.glyphs.some((call) => call.slot === 21 && call.text.includes("你"))).toBe(true);
-    expect(fixture.glyphs.some((call) => call.slot === 22 && call.text.includes("中"))).toBe(true);
     shot(app, "cjk");
   });
 

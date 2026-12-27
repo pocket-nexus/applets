@@ -26,7 +26,7 @@ import { barButtonWidth, NAV_H, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_H, SCREEN_W, appletSurfaceId, appletTouch } from "../ui/screen.ts";
 import { createSlotPool, paintText, type SlotPool } from "../ui/slots.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { SegmentFill } from "../ui/segments.tsx";
 import { SearchField } from "../ui/field.tsx";
@@ -139,8 +139,8 @@ function showRows(shows: readonly PodcastShow[], top: number): ShowRow[] {
     const row: ShowRow = {
       show,
       key: `show.${show.feedUrl}`,
-      title: wrap(toAscii(show.title), FONT.smBold, textW, 2).join("\n"),
-      meta: ellipsize(toAscii(show.author), FONT.xs, textW),
+      title: wrap(drawable(show.title), FONT.smBold, textW, 2).join("\n"),
+      meta: ellipsize(drawable(show.author), FONT.xs, textW),
       y,
       h: SHOW_ROW_H,
     };
@@ -170,7 +170,7 @@ function episodeRows(episodes: readonly Episode[], top: number, now: number): Ep
     const row: EpisodeRow = {
       episode,
       key: `episode.${episode.audioUrl}`,
-      title: wrap(toAscii(episode.title), FONT.smBold, textW, 2).join("\n"),
+      title: wrap(drawable(episode.title), FONT.smBold, textW, 2).join("\n"),
       meta: ellipsize([dateText(episode.published, now), lengthText(episode.durationS)].filter(Boolean).join("  "), FONT.xs, textW - MARK_W - 8),
       y,
       h: EPISODE_ROW_H,
@@ -469,8 +469,8 @@ export function showPage(env: PodcastEnv, stack: NavStack, layer: LayerContext):
   const lit = (key: string) => key === pressedKey() || key === focusedKey();
   const byKey = createMemo(() => new Map(rows().map((row) => [row.key, row])));
   const textW = W - HEAD_TEXT_X - 10;
-  const title = () => wrap(toAscii(feed()?.title || show?.title || "Podcast"), FONT.baseBold, textW, 2);
-  const author = () => ellipsize(toAscii(feed()?.author || show?.author || ""), FONT.xs, textW);
+  const title = () => wrap(drawable(feed()?.title || show?.title || "Podcast"), FONT.baseBold, textW, 2);
+  const author = () => ellipsize(drawable(feed()?.author || show?.author || ""), FONT.xs, textW);
   const count = () => {
     const n = feed()?.episodes.length ?? 0;
     return model.showState().status === "ready" ? `${n} ${n === 1 ? "episode" : "episodes"}` : "";
@@ -559,7 +559,7 @@ export function showPage(env: PodcastEnv, stack: NavStack, layer: LayerContext):
   };
 
   return {
-    title: () => ellipsize(toAscii(feed()?.title || show?.title || "Podcast"), FONT.baseBold, W - 150),
+    title: () => ellipsize(drawable(feed()?.title || show?.title || "Podcast"), FONT.baseBold, W - 150),
     backLabel: "Show",
     tint: "black",
     bare: "white",
@@ -636,10 +636,10 @@ export function playerPage(env: PodcastEnv, stack: NavStack): PageSpec {
   const fraction = () => (duration() > 0 ? Math.max(0, Math.min(1, shown() / duration())) : 0);
   const elapsed = () => clockText(shown());
   const remaining = () => (duration() > 0 ? `-${clockText(Math.max(0, duration() - shown()))}` : "--:--");
-  const titleLines = () => wrap(toAscii(playing?.episode.title ?? "Nothing Playing"), g.centered ? FONT.baseBold : FONT.smBold, g.titleW, 2);
-  const showLine = () => ellipsize(toAscii(playing?.show.title ?? ""), FONT.xs, g.titleW);
+  const titleLines = () => wrap(drawable(playing?.episode.title ?? "Nothing Playing"), g.centered ? FONT.baseBold : FONT.smBold, g.titleW, 2);
+  const showLine = () => ellipsize(drawable(playing?.show.title ?? ""), FONT.xs, g.titleW);
   const busy = () => playback.phase() === "starting" || playback.phase() === "buffering";
-  const errorLines = () => wrap(toAscii(playback.error()), FONT.xs, Math.min(280, W - 40), 3);
+  const errorLines = () => wrap(drawable(playback.error()), FONT.xs, Math.min(280, W - 40), 3);
   const scrubber = createMediaScrubber((seconds) => playback.seek(seconds));
   const nudgeVolume = (by: number) => {
     playback.nudgeVolume(by);
@@ -702,7 +702,7 @@ export function playerPage(env: PodcastEnv, stack: NavStack): PageSpec {
   const label = (button: { id: string; label: string }) => (button.id === "player.toggle" ? toggleLabel() : button.label);
 
   return {
-    title: () => ellipsize(toAscii(playing?.show.title ?? "Podcasts"), FONT.baseBold, W - 120),
+    title: () => ellipsize(drawable(playing?.show.title ?? "Podcasts"), FONT.baseBold, W - 120),
     tint: "black",
     bare: true,
     fixed: () => (

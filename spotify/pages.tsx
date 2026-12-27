@@ -15,7 +15,7 @@ import { Image, Text, View } from "@pocketjs/framework/components";
 import { BTN } from "@pocketjs/framework/input";
 import { viewHeight, type LayerContext, type PageSpec } from "../ui/nav.tsx";
 import { SCREEN_H, SCREEN_W } from "../ui/screen.ts";
-import { FONT, measure, wrap } from "../ui/text.ts";
+import { drawable, FONT, measure, wrap } from "../ui/text.ts";
 import { coverSide, type SearchType, type Shelf } from "./api.ts";
 import type { Device, Item } from "./contract.ts";
 import { facts, songs, span } from "./format.ts";
@@ -23,7 +23,7 @@ import { ICON } from "./icons.ts";
 import { itemRows, listContent, sectionRow, type Block, type Lead, type Row } from "./list.tsx";
 import type { Paged, Problem } from "./model.ts";
 import { Chip, CHIP_H, Cover, IconButton, Lines, litFor, Message, messageButtonY, messageHeight, Pill, PlayButton, type Control, type Env } from "./parts.tsx";
-import { barTitle, fit } from "./text.ts";
+import { fit } from "./text.ts";
 import { BAR, C, F, S } from "./theme.ts";
 
 /** Items opened from another page, by page id: shown while their page loads. */
@@ -171,9 +171,8 @@ function SearchField(props: { env: Env; x: number; y: number; w: number; lit: Ac
   const text = () => {
     const draft = props.env.draft("search");
     const words = props.env.model.words();
-    props.env.faces.revision();
-    if (draft !== null) return fit(props.env.faces, draft || "|", F.body, props.w - 44);
-    return fit(props.env.faces, words || "What do you want to listen to?", F.body, props.w - 44);
+    if (draft !== null) return fit(draft || "|", F.body, props.w - 44);
+    return fit(words || "What do you want to listen to?", F.body, props.w - 44);
   };
   const typed = () => props.env.draft("search") !== null || props.env.model.words() !== "";
   return (
@@ -264,15 +263,13 @@ function detailHead(env: Env, layer: LayerContext, read: Accessor<Head>, W: numb
   const textW = W - textX - S.pad;
   const side = coverSide(SIZE);
   const layout = createMemo(() => {
-    env.faces.revision();
     const value = head();
     // two title lines on a tall band; the bar shows the title whole
-    const title = fit(env.faces, value.title, band ? F.h1 : F.h3, textW, band && SCREEN_H >= 300 ? 2 : 1);
-    // a title from the glyph atlas is the atlas face's size, not the h1's
-    const leading = title.slot >= F.rich ? 18 : band ? 23 : 19;
+    const title = fit(value.title, band ? F.h1 : F.h3, textW, band && SCREEN_H >= 300 ? 2 : 1);
+    const leading = band ? 23 : 19;
     let y = TOP + title.lines.length * leading + 2;
     const lines = value.lines.filter((line) => line.text).slice(0, band ? undefined : 1).map((line, index) => {
-      const fitted = fit(env.faces, line.text, line.bold ? F.smallBold : F.small, textW, band ? line.max ?? 1 : 1);
+      const fitted = fit(line.text, line.bold ? F.smallBold : F.small, textW, band ? line.max ?? 1 : 1);
       const at = { ...line, fitted, y, id: `head.line.${index}` };
       y += fitted.lines.length * LEADING + 1;
       return at;
@@ -379,7 +376,7 @@ export function albumPage(env: Env, layer: LayerContext, page: string): PageSpec
     foot: pagedFoot(env, layer, () => detailList(album, tracks), W, () => null),
     onEnd: tracks.more,
   });
-  return spec(env, () => barTitle(item()?.title ?? "", "Album"), "Album", { content, legend: detailLegend, key: detailKeys(env, head) });
+  return spec(env, () => drawable(item()?.title ?? "") || "Album", "Album", { content, legend: detailLegend, key: detailKeys(env, head) });
 }
 
 /** A detail page's list: its query's failure first, then its tracks'. */
@@ -467,7 +464,7 @@ export function playlistPage(env: Env, layer: LayerContext, page: string): PageS
     },
     onEnd: tracks.more,
   });
-  return spec(env, () => barTitle(item()?.title ?? "", "Playlist"), "Playlist", { content, legend: detailLegend, key: detailKeys(env, head) });
+  return spec(env, () => drawable(item()?.title ?? "") || "Playlist", "Playlist", { content, legend: detailLegend, key: detailKeys(env, head) });
 }
 
 export function likedPage(env: Env, layer: LayerContext): PageSpec {
@@ -550,7 +547,7 @@ export function artistPage(env: Env, layer: LayerContext, page: string): PageSpe
     foot: pagedFoot(env, layer, () => detailList(artist, albums), W, () => (artist.data() ? { title: "No albums", detail: "Spotify lists no albums for this artist." } : null)),
     onEnd: albums.more,
   });
-  return spec(env, () => barTitle(item()?.title ?? "", "Artist"), "Artist", { content, legend: detailLegend, key: detailKeys(env, head) });
+  return spec(env, () => drawable(item()?.title ?? "") || "Artist", "Artist", { content, legend: detailLegend, key: detailKeys(env, head) });
 }
 
 // ---- the queue --------------------------------------------------------------------
@@ -643,8 +640,7 @@ export function devicesPage(env: Env, layer: LayerContext): PageSpec {
     ...(devices.problem() && !devices.data() ? [{ id: "devices.retry", x: (W - 150) / 2, y: top() + messageButtonY(24, devices.problem()!.detail, W), w: 150, h: 32, run: devices.reload }] : []),
   ];
   const names = createMemo(() => {
-    env.faces.revision();
-    return list().map((device) => fit(env.faces, device.name, F.bodyBold, W - 44 - S.pad - 30));
+    return list().map((device) => fit(device.name, F.bodyBold, W - 44 - S.pad - 30));
   });
   const content = listContent({
     env,
@@ -705,8 +701,7 @@ export function accountPage(env: Env, layer: LayerContext): PageSpec {
   const lit = litFor(env, layer.focus);
   const status = model.status;
   const name = createMemo(() => {
-    env.faces.revision();
-    return fit(env.faces, status()?.user?.name ?? "Spotify", F.h2, W - 92 - S.pad);
+    return fit(status()?.user?.name ?? "Spotify", F.h2, W - 92 - S.pad);
   });
   /** A fact's height: its line, and its note with a gap under it. */
   const factH = (fact: { note: string[] }) => 24 + (fact.note.length ? fact.note.length * 16 + 6 : 0);

@@ -262,22 +262,6 @@
    "method": "POST",
    "url": "https://companion.pocket/spotify/like",
    "file": "answers/like.json"
-  },
-  {
-   "method": "POST",
-   "url": "https://companion.pocket/glyphs/atlas?face=text",
-   "file": "glyphs/text.font",
-   "headers": {
-    "content-type": "application/x-pocket-font"
-   }
-  },
-  {
-   "method": "POST",
-   "url": "https://companion.pocket/glyphs/atlas?face=bold",
-   "file": "glyphs/bold.font",
-   "headers": {
-    "content-type": "application/x-pocket-font"
-   }
   }
  ],
  "images": {

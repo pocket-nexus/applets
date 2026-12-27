@@ -14,21 +14,19 @@ import { Image, Text, View } from "@pocketjs/framework/components";
 import { getOps } from "@pocketjs/framework/host";
 import type { NodeMirror } from "@pocketjs/framework/renderer";
 import type { NavStack } from "../ui/nav.tsx";
-import { barsFor } from "../ui/skeleton.tsx";
 import { FONT, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import type { Covers, SpotifyClient } from "./api.ts";
 import type { Item } from "./contract.ts";
 import { ICON } from "./icons.ts";
 import type { SpotifyModel } from "./model.ts";
-import type { Faces, Fitted } from "./text.ts";
+import type { Fitted } from "./text.ts";
 import { C } from "./theme.ts";
 
 export interface Env {
   model: SpotifyModel;
   client: SpotifyClient;
   covers: Covers;
-  faces: Faces;
   press: Press;
   keys: Accessor<boolean>;
   /** The d-pad took over: focus shows. */
@@ -73,27 +71,19 @@ export function controlTargets(controls: readonly Control[], top: number, offset
 /** Lit: pressed, or holding the d-pad's focus. */
 export const litFor = (env: Env, focus: Accessor<string>) => (id: string) => env.press.is(id) || (env.keys() && focus() === id);
 
-/** Fitted lines drawn from (x, y), `leading` apart; skeleton bars while
- *  their glyphs are on their way. */
-export function Lines(props: { fitted: Fitted; x: number; y: number; w: number; leading: number; color: string; align?: "left" | "center"; bold?: boolean }) {
-  const em = 13;
-  const bars = () => (props.fitted.skeleton ? barsFor(props.fitted.skeleton, props.align === "center" ? props.x + (props.w - Math.max(...props.fitted.skeleton)) / 2 : props.x, props.y, props.leading, em) : []);
+/** Fitted lines drawn from (x, y), `leading` apart. */
+export function Lines(props: { fitted: Fitted; x: number; y: number; w: number; leading: number; color: string; align?: "left" | "center" }) {
   return (
-    <>
-      <Show when={!props.fitted.skeleton}>
-        <For each={props.fitted.lines}>
-          {(line, index) => (
-            <Text
-              class={props.align === "center" ? "absolute text-sm text-center" : "absolute text-sm"}
-              style={{ insetL: props.x, insetT: props.y + index() * props.leading, width: props.w, textColor: props.color, fontSlot: props.fitted.slot }}
-            >
-              {line || " "}
-            </Text>
-          )}
-        </For>
-      </Show>
-      <For each={bars()}>{(bar) => <View class="absolute" style={{ insetL: bar.x, insetT: bar.y, width: bar.w, height: bar.h, radius: Math.floor(bar.h / 2), bgColor: C.skeleton }} />}</For>
-    </>
+    <For each={props.fitted.lines}>
+      {(line, index) => (
+        <Text
+          class={props.align === "center" ? "absolute text-sm text-center" : "absolute text-sm"}
+          style={{ insetL: props.x, insetT: props.y + index() * props.leading, width: props.w, textColor: props.color, fontSlot: props.fitted.slot }}
+        >
+          {line || " "}
+        </Text>
+      )}
+    </For>
   );
 }
 

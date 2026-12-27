@@ -30,7 +30,7 @@ export function qrTexture(text: string): number {
   entry[1] = side >> 8;
   entry[2] = side & 0xff;
   entry[3] = side >> 8;
-  entry[4] = 3; // PSM_8888
+  entry[4] = 0; // TEX_FORMAT.RGBA8
   entry[5] = 0; // nearest sampling
   for (let y = 0; y < code.size; y++) {
     for (let x = 0; x < code.size; x++) {

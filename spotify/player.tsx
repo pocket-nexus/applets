@@ -158,19 +158,17 @@ export function playerPage(env: Env): PageSpec {
   /** The device's name ends before the volume when they share a row. */
   const nameW = () => (volume() !== null ? g.quieterX : g.queueX) - (g.deviceX + 34) - 6;
   const texts = createMemo(() => {
-    env.faces.revision();
     const value = item();
     const context = player()?.context;
     return {
-      context: fit(env.faces, context?.title ? `Playing from ${context.title}` : "", F.small, g.textW, 1),
-      title: fit(env.faces, value?.title ?? "", g.titleSlot, g.textW - 34, g.titleLines),
-      artists: fit(env.faces, value?.artists?.map((artist) => artist.name).join(", ") || value?.subtitle || "", F.body, g.textW, 1),
-      device: fit(env.faces, player()?.device?.name ?? "", F.small, Math.max(40, nameW()), 1),
+      context: fit(context?.title ? `Playing from ${context.title}` : "", F.small, g.textW, 1),
+      title: fit(value?.title ?? "", g.titleSlot, g.textW - 34, g.titleLines),
+      artists: fit(value?.artists?.map((artist) => artist.name).join(", ") || value?.subtitle || "", F.body, g.textW, 1),
+      device: fit(player()?.device?.name ?? "", F.small, Math.max(40, nameW()), 1),
     };
   });
-  /** A title from the glyph atlas is the atlas face's size, not the h1's. */
-  const titleLeading = () => (texts().title.slot >= F.rich ? 19 : g.titleSlot === F.h2 ? 22 : 24);
-  const artistsY = () => g.titleY + texts().title.lines.length * titleLeading() + 2;
+  const titleLeading = g.titleSlot === F.h2 ? 22 : 24;
+  const artistsY = () => g.titleY + texts().title.lines.length * titleLeading + 2;
   // What comes next: the first few of the queue, asked for again as the track changes.
   const queue = model.answers.query("queue", () => env.client.queue());
   let queued = "";
@@ -182,11 +180,10 @@ export function playerPage(env: Env): PageSpec {
     }
   });
   const nextUp = createMemo(() => {
-    env.faces.revision();
     return (queue.data()?.next ?? []).slice(0, g.nextRows).map((entry) => ({
       entry,
-      title: fit(env.faces, entry.title, F.smallBold, g.nextW - NEXT_COVER - 10, 1),
-      artists: fit(env.faces, entry.artists?.map((artist) => artist.name).join(", ") || entry.subtitle, F.small, g.nextW - NEXT_COVER - 10, 1),
+      title: fit(entry.title, F.smallBold, g.nextW - NEXT_COVER - 10, 1),
+      artists: fit(entry.artists?.map((artist) => artist.name).join(", ") || entry.subtitle, F.small, g.nextW - NEXT_COVER - 10, 1),
     }));
   });
   const nextH = () => (nextUp().length ? 18 + nextUp().length * NEXT_ROW : 0);
@@ -274,7 +271,7 @@ export function playerPage(env: Env): PageSpec {
         <Show when={active()}>
           <Cover covers={env.covers} url={() => item()?.image ?? ""} x={g.coverX} y={g.coverY} size={g.cover} side={coverSide(g.cover)} />
           <Lines fitted={texts().context} x={g.textX} y={g.contextY} w={g.textW} leading={16} color={C.muted} />
-          <Lines fitted={texts().title} x={g.textX} y={g.titleY} w={g.textW - 34} leading={titleLeading()} color={C.text} />
+          <Lines fitted={texts().title} x={g.textX} y={g.titleY} w={g.textW - 34} leading={titleLeading} color={C.text} />
           <Lines fitted={texts().artists} x={g.textX} y={artistsY()} w={g.textW} leading={18} color={C.muted} />
           <IconButton x={likeTarget().x} y={likeTarget().y} w={34} h={32} size={20} icon={() => (liked() ? ICON["heart-fill"].green20 : ICON.heart.white20)} lit={() => lit("player.like")} />
           {/* the progress bar and its times */}
@@ -442,11 +439,10 @@ export function MiniPlayer(props: { env: Env }) {
   const art = h - 8;
   const textW = W - (art + 18) - 96;
   const texts = createMemo(() => {
-    env.faces.revision();
     const value = item();
     return {
-      title: fit(env.faces, value?.title ?? "", F.smallBold, textW, 1),
-      artists: fit(env.faces, value?.artists?.map((artist) => artist.name).join(", ") || value?.subtitle || "", F.small, textW, 1),
+      title: fit(value?.title ?? "", F.smallBold, textW, 1),
+      artists: fit(value?.artists?.map((artist) => artist.name).join(", ") || value?.subtitle || "", F.small, textW, 1),
     };
   });
   let fill!: NodeMirror;

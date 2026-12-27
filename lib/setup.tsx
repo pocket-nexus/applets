@@ -22,10 +22,8 @@
 // service's `/_setup` URL, its palette (as it passes ui/bar.tsx its
 // BarColors) and its keyboard.
 //
-// The words are drawn in the baked face (ui/text.ts), which holds the
-// bundle's literals and printable ASCII. What the service answers arrives at
-// run time and can hold any character, so each string goes through toAscii
-// before it reaches a <Text>.
+// What the service answers arrives at run time and can hold any character, so
+// each string goes through drawable (ui/text.ts) before it reaches a <Text>.
 
 import { createMemo, createSignal, For, Show, type Accessor } from "solid-js";
 import { Image, Text, View } from "@pocketjs/framework/components";
@@ -35,7 +33,7 @@ import type { BarColors } from "../ui/bar.tsx";
 import type { LayerContext, PageContent, PageSpec } from "../ui/nav.tsx";
 import { Qr } from "./qr.tsx";
 import { entryText, progressFraction, readSetup, shownUrl, stepsLeft, toolAction, toolStatus, type SetupChange, type SetupFieldState, type SetupState } from "../ui/setup-state.ts";
-import { ellipsize, FONT, measure, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, measure, drawable, wrap } from "../ui/text.ts";
 import { SCREEN_H } from "../ui/screen.ts";
 import type { Press, Target } from "../ui/touch.ts";
 
@@ -210,8 +208,8 @@ export function setupPage(options: SetupPageOptions): PageSpec {
           const top = y;
           const qr = value.prompt.kind === "code" && value.prompt.url ? (W >= 400 ? 96 : 0) : 0;
           const innerW = textW - 20 - (qr ? qr + 12 : 0);
-          const titleLines = wrap(toAscii(value.prompt.title), FONT.smBold, innerW, 3);
-          const detailLines = value.prompt.detail ? wrap(toAscii(value.prompt.detail), FONT.xs, innerW, 6) : [];
+          const titleLines = wrap(drawable(value.prompt.title), FONT.smBold, innerW, 3);
+          const detailLines = value.prompt.detail ? wrap(drawable(value.prompt.detail), FONT.xs, innerW, 6) : [];
           let h = 10 + titleLines.length * 18 + (detailLines.length ? 4 + detailLines.length * LINE : 0);
           const codeY = top + h + 6;
           if (value.prompt.kind === "code" && value.prompt.code) h += 6 + 26;
@@ -226,8 +224,8 @@ export function setupPage(options: SetupPageOptions): PageSpec {
       const top = y;
       const qr = field.link && QR ? QR : 0;
       const innerW = textW - (qr ? qr + 12 : 0);
-      const helpLines = field.help ? wrap(toAscii(field.help), FONT.xs, innerW, 4) : [];
-      const linkLines = field.link ? wrap(`Get it at ${toAscii(field.link.label)}`, FONT.xs, innerW, 2) : [];
+      const helpLines = field.help ? wrap(drawable(field.help), FONT.xs, innerW, 4) : [];
+      const linkLines = field.link ? wrap(`Get it at ${drawable(field.link.label)}`, FONT.xs, innerW, 2) : [];
       let at = top + 18;
       const helpY = at;
       at += helpLines.length * LINE;
@@ -241,14 +239,14 @@ export function setupPage(options: SetupPageOptions): PageSpec {
       if (field.set) controls.push({ id: `setup.clear.${field.id}`, x: PAD + entryW + 8, y: entryY, w: clearW, h: ENTRY_H, run: () => send(`setup.clear.${field.id}`, field.id, { field: field.id, clear: true }) });
       let bottom = entryY + ENTRY_H;
       const errorY = bottom + 4;
-      const errorLines = refused()?.id === field.id ? wrap(toAscii(refused()!.message), FONT.xs, textW, 3) : [];
+      const errorLines = refused()?.id === field.id ? wrap(drawable(refused()!.message), FONT.xs, textW, 3) : [];
       bottom += errorLines.length ? 4 + errorLines.length * LINE : 0;
       y = bottom + 16;
       return { field, top, qr, innerW, helpLines, linkLines, helpY, linkY, entryY, entryW, clearW, errorY, errorLines };
     });
     const tools = value.tools.map((tool) => {
       const top = y;
-      const noteLines = tool.note ? wrap(toAscii(tool.note), FONT.xs, textW, 4) : [];
+      const noteLines = tool.note ? wrap(drawable(tool.note), FONT.xs, textW, 4) : [];
       let at = top + 18;
       const vendorY = at;
       at += LINE;
@@ -257,7 +255,7 @@ export function setupPage(options: SetupPageOptions): PageSpec {
       const termsY = at;
       at += tool.terms ? LINE : 0;
       const statusY = at + 4;
-      const statusLines = wrap(toAscii(refused()?.id === tool.id ? refused()!.message : toolStatus(tool)), FONT.xs, textW, 3);
+      const statusLines = wrap(drawable(refused()?.id === tool.id ? refused()!.message : toolStatus(tool)), FONT.xs, textW, 3);
       at = statusY + statusLines.length * LINE;
       const barY = at + 4;
       if (tool.state === "fetching") at = barY + 4;
@@ -300,14 +298,14 @@ export function setupPage(options: SetupPageOptions): PageSpec {
         <Show when={!state()}>
           <Text class="absolute text-base font-bold text-center" style={{ insetL: 0, insetT: problemTop, width: W, textColor: P.text }}>{problem() ? "Setup is not answering" : "Loading"}</Text>
           <Show when={problem()}>
-            <Text class="absolute text-xs text-center leading-[16]" style={{ insetL: PAD, insetT: problemTop + 24, width: textW, textColor: P.muted }}>{lines(wrap(toAscii(problem()), FONT.xs, textW, 2))}</Text>
+            <Text class="absolute text-xs text-center leading-[16]" style={{ insetL: PAD, insetT: problemTop + 24, width: textW, textColor: P.muted }}>{lines(wrap(drawable(problem()), FONT.xs, textW, 2))}</Text>
             <Pill x={retry.x} y={retry.y} w={retry.w} label="Try Again" id={retry.id} />
           </Show>
         </Show>
         <Show when={state() && layout().blocks}>
           {(blocks) => (
             <>
-              <Text class="absolute text-lg font-bold" style={{ insetL: PAD, insetT: blocks().title, width: textW, textColor: P.text }}>{ellipsize(toAscii(state()!.title), FONT.lgBold, textW)}</Text>
+              <Text class="absolute text-lg font-bold" style={{ insetL: PAD, insetT: blocks().title, width: textW, textColor: P.text }}>{ellipsize(drawable(state()!.title), FONT.lgBold, textW)}</Text>
               <Text class="absolute text-xs" style={{ insetL: PAD, insetT: blocks().status, width: textW, textColor: state()!.ready ? P.ok : P.muted }}>
                 {state()!.ready ? "Set up" : stepsLeft(state()!) === 1 ? "1 step left" : `${stepsLeft(state()!)} steps left`}
               </Text>
@@ -321,7 +319,7 @@ export function setupPage(options: SetupPageOptions): PageSpec {
                       <Text class="absolute text-xs leading-[16]" style={{ insetL: PAD + 12, insetT: prompt().top + 14 + prompt().titleLines.length * 18, width: prompt().innerW, textColor: P.muted }}>{lines(prompt().detailLines)}</Text>
                     </Show>
                     <Show when={state()!.prompt?.kind === "code" && state()!.prompt?.code}>
-                      <Text class="absolute text-xl font-bold" style={{ insetL: PAD + 12, insetT: prompt().codeY, width: prompt().innerW, textColor: P.text }}>{toAscii(state()!.prompt!.code!)}</Text>
+                      <Text class="absolute text-xl font-bold" style={{ insetL: PAD + 12, insetT: prompt().codeY, width: prompt().innerW, textColor: P.text }}>{drawable(state()!.prompt!.code!)}</Text>
                     </Show>
                     <Show when={state()!.prompt?.kind === "code" && state()!.prompt?.url}>
                       <Text class="absolute text-xs" style={{ insetL: PAD + 12, insetT: prompt().urlY, width: prompt().innerW, textColor: P.link }}>{ellipsize(shownUrl(state()!.prompt!.url!), FONT.xs, prompt().innerW)}</Text>
@@ -335,7 +333,7 @@ export function setupPage(options: SetupPageOptions): PageSpec {
               <For each={blocks().fields}>
                 {(block) => (
                   <>
-                    <Text class="absolute text-sm font-bold" style={{ insetL: PAD, insetT: block.top, width: block.innerW - 70, textColor: P.text }}>{ellipsize(toAscii(block.field.label), FONT.smBold, block.innerW - 70)}</Text>
+                    <Text class="absolute text-sm font-bold" style={{ insetL: PAD, insetT: block.top, width: block.innerW - 70, textColor: P.text }}>{ellipsize(drawable(block.field.label), FONT.smBold, block.innerW - 70)}</Text>
                     <Show
                       when={block.field.set}
                       fallback={<Text class="absolute text-xs text-right" style={{ insetL: PAD + block.innerW - 70, insetT: block.top + 1, width: 70, textColor: P.muted }}>{block.field.optional ? "Optional" : "Not set"}</Text>}
@@ -355,7 +353,7 @@ export function setupPage(options: SetupPageOptions): PageSpec {
                       style={{ insetL: PAD, insetT: block.entryY, width: block.entryW, height: ENTRY_H, radius: 6, bgColor: lit(`setup.field.${block.field.id}`) ? P.lit : P.surface, borderColor: options.draft(block.field.id) !== null ? P.link : P.line }}
                     />
                     <Text class="absolute text-sm" style={{ insetL: PAD + 10, insetT: block.entryY + (ENTRY_H - 17) / 2, width: block.entryW - 20, textColor: entryText(block.field, options.draft(block.field.id)) ? P.text : P.muted }}>
-                      {ellipsize(entryText(block.field, options.draft(block.field.id)) || (block.field.set ? "" : `Type the ${toAscii(block.field.label)}`), FONT.sm, block.entryW - 20)}
+                      {ellipsize(entryText(block.field, options.draft(block.field.id)) || (block.field.set ? "" : `Type the ${drawable(block.field.label)}`), FONT.sm, block.entryW - 20)}
                     </Text>
                     <Show when={block.clearW}>
                       <Pill x={PAD + block.entryW + 8} y={block.entryY} w={block.clearW} label="Clear" id={`setup.clear.${block.field.id}`} />
@@ -369,8 +367,8 @@ export function setupPage(options: SetupPageOptions): PageSpec {
               <For each={blocks().tools}>
                 {(block) => (
                   <>
-                    <Text class="absolute text-sm font-bold" style={{ insetL: PAD, insetT: block.top, width: textW, textColor: P.text }}>{ellipsize(toAscii(block.tool.title), FONT.smBold, textW)}</Text>
-                    <Text class="absolute text-xs" style={{ insetL: PAD, insetT: block.vendorY, width: textW, textColor: P.muted }}>{block.tool.vendor ? `From ${toAscii(block.tool.vendor)}` : " "}</Text>
+                    <Text class="absolute text-sm font-bold" style={{ insetL: PAD, insetT: block.top, width: textW, textColor: P.text }}>{ellipsize(drawable(block.tool.title), FONT.smBold, textW)}</Text>
+                    <Text class="absolute text-xs" style={{ insetL: PAD, insetT: block.vendorY, width: textW, textColor: P.muted }}>{block.tool.vendor ? `From ${drawable(block.tool.vendor)}` : " "}</Text>
                     <Show when={block.noteLines.length}>
                       <Text class="absolute text-xs leading-[16]" style={{ insetL: PAD, insetT: block.noteY, width: textW, textColor: P.muted }}>{lines(block.noteLines)}</Text>
                     </Show>
@@ -417,7 +415,7 @@ export function setupPage(options: SetupPageOptions): PageSpec {
   };
 
   return {
-    title: () => options.title ?? toAscii(state()?.title ?? "Setup"),
+    title: () => options.title ?? drawable(state()?.title ?? "Setup"),
     backLabel: "Setup",
     tint: "flat",
     ...(options.barColors ? { barColors: options.barColors } : {}),

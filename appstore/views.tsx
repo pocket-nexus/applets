@@ -12,7 +12,7 @@ import type { NodeMirror } from "@pocketjs/framework/renderer";
 import type { Alerts } from "../ui/alert.tsx";
 import type { NavStack, PageSpec } from "../ui/nav.tsx";
 import { SCREEN_W } from "../ui/screen.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { actionOf, sizeText, type StoreApp, type StoreClient } from "./api.ts";
 import type { StoreModel } from "./model.ts";
@@ -84,8 +84,8 @@ function act(env: StoreEnv, app: StoreApp): void {
   if (app.official) return env.model.install(app);
   const reaches = app.hosts.length ? `It can reach ${app.hosts.join(", ")}.` : "It reaches nothing on the internet.";
   env.alerts.show({
-    title: `${action === "update" ? "Update" : "Install"} ${toAscii(app.title)}?`,
-    message: `By ${toAscii(app.author)}. ${reaches} It cannot see your accounts or other apps' data.`,
+    title: `${action === "update" ? "Update" : "Install"} ${drawable(app.title)}?`,
+    message: `By ${drawable(app.author)}. ${reaches} It cannot see your accounts or other apps' data.`,
     action: action === "update" ? "Update" : "Install",
     run: () => env.model.install(app),
   });
@@ -97,15 +97,15 @@ function Row(props: { env: StoreEnv; app: Accessor<StoreApp>; index: number; lit
   const textW = () => width() - 66 - BUTTON_W - 14;
   const meta = () => {
     const failed = props.env.model.failure(app().id);
-    return failed ? ellipsize(failed, FONT.xs, textW()) : ellipsize(`${toAscii(app().author)}  ${sizeText(app().bytes)}`, FONT.xs, textW());
+    return failed ? ellipsize(failed, FONT.xs, textW()) : ellipsize(`${drawable(app().author)}  ${sizeText(app().bytes)}`, FONT.xs, textW());
   };
   return (
     <>
       <View class={props.lit() ? "absolute bg-gradient-to-b from-[#058cf5] to-[#015ee6]" : "hidden"} style={{ insetL: 0, insetT: y, width: width(), height: ROW }} />
       <View class="absolute h-[1] bg-[#d9dce0]" style={{ insetL: 66, insetT: y + ROW - 1, width: width() - 66 }} />
       <AppIcon client={props.env.client} sha={app().icon} x={8} y={y + 8} size={ICON} />
-      <Text class={props.lit() ? "absolute text-sm text-white font-bold" : "absolute text-sm text-black font-bold"} style={{ insetL: 66, insetT: y + 7 }}>{ellipsize(toAscii(app().title), FONT.smBold, textW())}</Text>
-      <Text class={props.lit() ? "absolute text-xs text-[#e6f0ff]" : "absolute text-xs text-[#4f5663]"} style={{ insetL: 66, insetT: y + 25 }}>{ellipsize(toAscii(app().summary), FONT.xs, textW())}</Text>
+      <Text class={props.lit() ? "absolute text-sm text-white font-bold" : "absolute text-sm text-black font-bold"} style={{ insetL: 66, insetT: y + 7 }}>{ellipsize(drawable(app().title), FONT.smBold, textW())}</Text>
+      <Text class={props.lit() ? "absolute text-xs text-[#e6f0ff]" : "absolute text-xs text-[#4f5663]"} style={{ insetL: 66, insetT: y + 25 }}>{ellipsize(drawable(app().summary), FONT.xs, textW())}</Text>
       <Text class={props.env.model.failure(app().id) ? "absolute text-xs text-[#c4241b]" : props.lit() ? "absolute text-xs text-[#d8e8ff]" : "absolute text-xs text-[#8a9099]"} style={{ insetL: 66, insetT: y + 42 }}>{meta()}</Text>
       <ActionButton env={props.env} app={app} id={`store.act.${app().id}`} x={width() - BUTTON_W - 8} y={y + (ROW - BUTTON_H) / 2} />
     </>
@@ -187,7 +187,7 @@ export function appPage(env: StoreEnv, id: string, stack: NavStack): PageSpec {
   const lines = createMemo(() => {
     const current = app();
     if (!current) return [] as string[];
-    const out = wrap(toAscii(current.summary), FONT.sm, width() - 24);
+    const out = wrap(drawable(current.summary), FONT.sm, width() - 24);
     const reach = current.official ? "From Pocket Nexus." : current.hosts.length ? `Reaches ${current.hosts.join(", ")}.` : "Reaches nothing on the internet.";
     return [...out, "", ...wrap(reach, FONT.sm, width() - 24), `Version ${current.version}, ${sizeText(current.bytes)}`];
   });
@@ -201,7 +201,7 @@ export function appPage(env: StoreEnv, id: string, stack: NavStack): PageSpec {
     const current = app();
     if (!current) return;
     env.alerts.show({
-      title: `Remove ${toAscii(current.title)}?`,
+      title: `Remove ${drawable(current.title)}?`,
       message: "The app leaves this device. What it saved stays until you install it again.",
       action: "Remove",
       run: () => {
@@ -212,7 +212,7 @@ export function appPage(env: StoreEnv, id: string, stack: NavStack): PageSpec {
   };
   const buttonId = `store.act.${id}`;
   return {
-    title: () => toAscii(app()?.title ?? "App"),
+    title: () => drawable(app()?.title ?? "App"),
     backLabel: "Store",
     content: {
       view: () => (
@@ -220,8 +220,8 @@ export function appPage(env: StoreEnv, id: string, stack: NavStack): PageSpec {
           {(current) => (
             <>
               <AppIcon client={env.client} sha={current().icon} x={12} y={12} size={64} />
-              <Text class="absolute text-lg text-black font-bold" style={{ insetL: TEXT_X, insetT: 12 }}>{ellipsize(toAscii(current().title), FONT.lgBold, SCREEN_W - TEXT_X - 10)}</Text>
-              <Text class="absolute text-xs text-[#4f5663]" style={{ insetL: TEXT_X, insetT: 36 }}>{ellipsize(toAscii(current().author), FONT.xs, SCREEN_W - TEXT_X - 10)}</Text>
+              <Text class="absolute text-lg text-black font-bold" style={{ insetL: TEXT_X, insetT: 12 }}>{ellipsize(drawable(current().title), FONT.lgBold, SCREEN_W - TEXT_X - 10)}</Text>
+              <Text class="absolute text-xs text-[#4f5663]" style={{ insetL: TEXT_X, insetT: 36 }}>{ellipsize(drawable(current().author), FONT.xs, SCREEN_W - TEXT_X - 10)}</Text>
               <ActionButton env={env} app={current} id={buttonId} x={TEXT_X} y={54} />
               <Show when={model.failure(id)}>
                 <Text class="absolute text-xs text-[#c4241b]" style={{ insetL: TEXT_X + BUTTON_W + 8, insetT: 60 }}>{ellipsize(model.failure(id), FONT.xs, SCREEN_W - TEXT_X - BUTTON_W - 18)}</Text>

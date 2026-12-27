@@ -212,10 +212,10 @@ describe("comments", () => {
 });
 
 describe("errors", () => {
-  test("a feed that fails with `unavailable` says the Mac is not linked, and A retries", async () => {
+  test("a feed that fails with `unavailable` says no computer is linked, and A retries", async () => {
     const hn = await boot({ net: hnRoutes({ failFeeds: "unavailable" }) });
     await hn.run(20);
-    expect(hn.texts("auxiliary")).toContain("Not linked to a Mac");
+    expect(hn.texts("auxiliary")).toContain("Not linked to a computer");
     shot(hn, "unlinked");
     const before = started(hn).length;
     await hn.press(BTN.CIRCLE);
@@ -226,7 +226,7 @@ describe("errors", () => {
   test("a console whose host runs no worker reports it the same way", async () => {
     const hn = await boot({ net: undefined });
     await hn.run(10);
-    expect(hn.texts("auxiliary")).toContain("Not linked to a Mac");
+    expect(hn.texts("auxiliary")).toContain("Not linked to a computer");
   });
 });
 

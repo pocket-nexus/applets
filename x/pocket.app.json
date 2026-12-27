@@ -9,8 +9,7 @@
     "version": 1,
     "summary": "Your timeline, threads and photos on X.",
     "services": [
-      "x",
-      "glyphs"
+      "x"
     ]
   },
   "engine": {

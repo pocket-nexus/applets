@@ -16,12 +16,11 @@ import { Text, View } from "@pocketjs/framework/components";
 import { createGesture } from "@pocketjs/framework/gesture";
 import { onButtonPress } from "@pocketjs/framework/lifecycle";
 import { createOsk, Osk, oskHeight } from "@pocketjs/framework/osk";
-import { createGlyphs, GLYPH_BOLD, GLYPH_TEXT } from "../lib/glyphs.ts";
 import { keep } from "../ui/keep.ts";
 import { createNavStack } from "../ui/nav.tsx";
 import { SCREEN_H, SCREEN_W, appletTouch, appletSurfaceId } from "../ui/screen.ts";
 import { createPress, createTouchRouter } from "../ui/touch.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { drawable, ellipsize, FONT, wrap } from "../ui/text.ts";
 import { createDiscordModel } from "./model.ts";
 import { channelsPage, chatPage, serversPage, type DiscordEnv } from "./views.tsx";
 import { Legend, legendWhileTyping } from "../ui/legend.tsx";
@@ -71,7 +70,7 @@ export default function Discord() {
     osk.open();
   };
 
-  const env: DiscordEnv = { model, press, keys, compose, text: createGlyphs(GLYPH_TEXT, model.client.atlas), bold: createGlyphs(GLYPH_BOLD, model.client.atlas) };
+  const env: DiscordEnv = { model, press, keys, compose };
   const stack = createNavStack({
     restore: "discord",
     press,
@@ -137,7 +136,7 @@ export default function Discord() {
 
   const draftLines = () => {
     const text = osk.display("|");
-    if (!text) return ["Message #" + toAscii(model.chat()?.channel.name ?? "")];
+    if (!text) return ["Message #" + drawable(model.chat()?.channel.name ?? "")];
     const lines = wrap(text.replace(/[^\x20-\x7e\n|]/g, "?"), FONT.sm, W - 24);
     return lines.length > DRAFT_LINES ? lines.slice(lines.length - DRAFT_LINES) : lines;
   };
@@ -151,7 +150,7 @@ export default function Discord() {
           <View class="absolute left-0 top-0 h-[32] bg-[#202225]" style={{ width: W }} />
           <Text class={press.is("compose.cancel") ? "absolute left-[10] top-[9] text-sm text-[#ffffff]" : "absolute left-[10] top-[9] text-sm text-[#b9bbbe]"}>Cancel</Text>
           <Text class="absolute left-[80] top-[9] text-sm text-white font-bold text-center" style={{ width: W - 160 }}>
-            {ellipsize(`#${toAscii(model.chat()?.channel.name ?? "")}`, FONT.smBold, W - 160)}
+            {ellipsize(`#${drawable(model.chat()?.channel.name ?? "")}`, FONT.smBold, W - 160)}
           </Text>
           <View class={draft().trim() && !sending() ? "absolute top-[4] w-[58] h-[24] rounded-[5] bg-[#5865f2]" : "absolute top-[4] w-[58] h-[24] rounded-[5] bg-[#4e5058]"} style={{ insetL: W - 66 }} />
           <Text class="absolute top-[9] w-[58] text-xs text-white font-bold text-center" style={{ insetL: W - 66 }}>{sending() ? "..." : "Send"}</Text>

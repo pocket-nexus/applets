@@ -26,7 +26,7 @@ import { barButtonWidth, NAV_H, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_H, SCREEN_W, appletSurfaceId, appletTouch } from "../ui/screen.ts";
 import { createSlotPool, paintText, type SlotPool } from "../ui/slots.ts";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { SegmentFill } from "../ui/segments.tsx";
 import { SearchField } from "../ui/field.tsx";
@@ -131,8 +131,8 @@ function videoRows(videos: readonly Video[], top: number): VideoRow[] {
     const row: VideoRow = {
       video,
       key: `video.${video.id}`,
-      title: wrap(toAscii(video.title), FONT.smBold, TEXT_W, 2).join("\n"),
-      meta: ellipsize(toAscii([video.channel, video.views ? viewsText(video.views) : ""].filter(Boolean).join("  ")), FONT.xs, TEXT_W),
+      title: wrap(drawable(video.title), FONT.smBold, TEXT_W, 2).join("\n"),
+      meta: ellipsize(drawable([video.channel, video.views ? viewsText(video.views) : ""].filter(Boolean).join("  ")), FONT.xs, TEXT_W),
       duration: durationText(video.duration),
       y,
       h: ROW_H,
@@ -535,7 +535,7 @@ export function playerPage(env: YtEnv, stack: NavStack): PageSpec {
   });
 
   return {
-    title: () => ellipsize(toAscii(video?.title ?? "YouTube"), FONT.baseBold, SCREEN_W - 120),
+    title: () => ellipsize(drawable(video?.title ?? "YouTube"), FONT.baseBold, SCREEN_W - 120),
     tint: "black",
     bare: true,
     fixed: () => (
@@ -551,7 +551,7 @@ export function playerPage(env: YtEnv, stack: NavStack): PageSpec {
         </Show>
         <Show when={phase() === "error"}>
           <Text class="absolute text-sm text-white font-bold text-center" style={{ insetL: VIDEO_X, insetT: VIDEO_Y + VIDEO_H / 2 - 28, width: VIDEO_W }}>Can't play this video</Text>
-          <For each={wrap(toAscii(error()), FONT.xs, 280, 3)}>
+          <For each={wrap(drawable(error()), FONT.xs, 280, 3)}>
             {(line, index) => <Text class="absolute w-[280] text-xs text-[#b0b0b0] text-center" style={{ insetL: VIDEO_X + (VIDEO_W - 280) / 2, insetT: VIDEO_Y + VIDEO_H / 2 - 6 + index() * 15 }}>{line}</Text>}
           </For>
           <Text class="absolute text-xs text-[#e52d27] font-bold text-center" style={{ insetL: VIDEO_X, insetT: VIDEO_Y + VIDEO_H / 2 + 46, width: VIDEO_W }}>{retry("try again")}</Text>

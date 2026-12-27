@@ -10,8 +10,7 @@
     "summary": "Your notifications, pull requests, issues and code on GitHub.",
     "services": [
       "store",
-      "images",
-      "glyphs"
+      "images"
     ],
     "hosts": [
       "api.github.com",

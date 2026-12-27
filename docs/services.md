@@ -10,7 +10,7 @@ This standard says how a service is written, built, published and run, so that o
 
 | Kind | Names | Who implements it | How it reaches a host |
 |---|---|---|---|
-| **Host service** | `store`, `glyphs`, `images`, `maps`, `appstore` | each service host, for itself: it depends on the host (glyphs at the device's density, the device's image format) and acts for no account | it is part of the host |
+| **Host service** | `store`, `images`, `maps`, `appstore` | each service host, for itself: it depends on the host (the device's image format) and acts for no account | it is part of the host |
 | **App service** | `x`, `discord`, `youtube`, `podcasts`, `homeassistant`, `spotify` | the app it belongs to, once, in this repository | a **service file**, built here and published with the app |
 
 **This standard is about app services.** A host service's name is reserved: no app service takes one.
@@ -52,7 +52,7 @@ An app's applet and its service are built into two files, and a device takes onl
 `contract.ts` is the wire between the two halves: a header comment with one line per route (method, path, request, answer) and the types of every request and answer. `spotify/contract.ts` is the model.
 
 - **Types only, and it imports nothing**, so either half, the mock and a host can `import type` it from anywhere.
-- A request and an answer are JSON, unless the route says bytes (a picture, a glyph atlas). A failure answers 4xx or 5xx with `{"error": "…"}`; a contract may add a `reason` the applet acts on.
+- A request and an answer are JSON, unless the route says bytes (a picture). A failure answers 4xx or 5xx with `{"error": "…"}`; a contract may add a `reason` the applet acts on.
 - A path that starts with `/_` is the host's (`/_setup`, below). A service defines none.
 - The applet's `api.ts` and the app's `service.ts` both take their types from it; neither declares a wire type of its own.
 
@@ -64,7 +64,7 @@ The service is the `service` section of `pocket.app.json`, beside `applet` (the 
 {
   "id": "dev.pocket-nexus.spotify",
   "version": "0.1.1",
-  "applet": { "version": 1, "services": ["spotify", "images", "glyphs"] },
+  "applet": { "version": 1, "services": ["spotify", "images"] },
   "service": {
     "version": 1,
     "name": "spotify",
@@ -210,7 +210,7 @@ An applet's own request for a path under `/_` never reaches the service: `/_setu
 | The file | `GET /v1/services/<sha256>`, immutable, for a listed version |
 | The listing | an app's entry gains `service` (the manifest's `service.sha256`, or `""`), and its details gain the service's name, what its setup asks for and the commands it runs, all read from the manifest |
 
-**Only the official key publishes a service.** A service runs as the host's user on the owner's computer, with no sandbox. The store refuses a package with a `service` section from any other key, and a host refuses to install one that the official key did not sign. An app from anyone else reaches `store`, `glyphs`, `maps` and `images`, as today.
+**Only the official key publishes a service.** A service runs as the host's user on the owner's computer, with no sandbox. The store refuses a package with a `service` section from any other key, and a host refuses to install one that the official key did not sign. An app from anyone else reaches `store`, `maps` and `images`, as today.
 
 ## What a host does
 

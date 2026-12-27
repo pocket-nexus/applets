@@ -17,7 +17,6 @@ import { getOps } from "@pocketjs/framework/host";
 import { onFrame } from "@pocketjs/framework/lifecycle";
 import type { NodeMirror } from "@pocketjs/framework/renderer";
 import type { LayerContext, PageContent } from "../ui/nav.tsx";
-import { barsFor, lazyBars, SkeletonBars, type Bar } from "../ui/skeleton.tsx";
 import { createSlotPool, paintText, type PlacedRow, type SlotPool } from "../ui/slots.ts";
 import { FONT, measure } from "../ui/text.ts";
 import type { Target } from "../ui/touch.ts";
@@ -82,8 +81,7 @@ export interface RowOptions {
   prefix: string;
 }
 
-/** Rows for `items` from content y `top`, laid out in `width`. Read inside
- *  a memo that reads `faces.revision()`. */
+/** Rows for `items` from content y `top`, laid out in `width`. */
 export function itemRows(env: Env, items: readonly Item[], top: number, width: number, options: RowOptions): Row[] {
   const lead = options.lead;
   const h = ROW_H[lead];
@@ -102,8 +100,8 @@ export function itemRows(env: Env, items: readonly Item[], top: number, width: n
       item,
       lead: item.kind === "liked" ? "liked" : lead,
       number: options.numbered ? String(item.trackNumber ?? index + 1) : "",
-      title: fit(env.faces, item.title, F.body, textW),
-      subtitle: fit(env.faces, subtitle, F.small, textW - (explicit ? BADGE_W : 0)),
+      title: fit(item.title, F.body, textW),
+      subtitle: fit(subtitle, F.small, textW - (explicit ? BADGE_W : 0)),
       explicit,
       trailing,
       dim: item.playable === false,
@@ -118,10 +116,9 @@ export function itemRows(env: Env, items: readonly Item[], top: number, width: n
 }
 
 /** What a slot paints for a row, as one string: a row with the same one is
- *  only moved (ui/slots.ts), and one whose glyphs arrived is painted again. */
+ *  only moved (ui/slots.ts). */
 function painted(row: Row): string {
-  const text = (fitted: Fitted) => `${fitted.slot}:${fitted.skeleton ? fitted.skeleton.join(",") : fitted.lines.join("\n")}`;
-  return `${row.key}|${row.number}|${text(row.title)}|${text(row.subtitle)}|${row.trailing}|${row.explicit}|${row.dim}|${row.lead}|${row.item?.image ?? ""}`;
+  return `${row.key}|${row.number}|${row.title.lines[0]}|${row.subtitle.lines[0]}|${row.trailing}|${row.explicit}|${row.dim}|${row.lead}|${row.item?.image ?? ""}`;
 }
 
 /** A section's heading as a row. */
@@ -132,7 +129,7 @@ export function sectionRow(env: Env, key: string, text: string, top: number, wid
     item: null,
     lead: "none",
     number: "",
-    title: fit(env.faces, text, F.h3, width - S.pad * 2),
+    title: fit(text, F.h3, width - S.pad * 2),
     subtitle: { lines: [""], slot: F.small },
     explicit: false,
     trailing: "",
@@ -145,15 +142,6 @@ export function sectionRow(env: Env, key: string, text: string, top: number, wid
   };
   row.content = painted(row);
   return row;
-}
-
-/** A row's skeleton bars: the title's and the subtitle's. */
-function rowBars(row: Row): Bar[] {
-  const subX = row.textX + (row.explicit ? BADGE_W : 0);
-  return [
-    ...(row.title.skeleton ? barsFor(row.title.skeleton, row.textX, row.titleY, TITLE_LEADING, 13) : []),
-    ...(row.subtitle.skeleton ? barsFor(row.subtitle.skeleton, subX, row.titleY + TITLE_LEADING, SUBTITLE_LEADING, 13) : []),
-  ];
 }
 
 function Slot(props: { env: Env; pool: SlotPool<Row>; slot: number; width: number; lit: (key: string) => boolean }) {
@@ -170,9 +158,7 @@ function Slot(props: { env: Env; pool: SlotPool<Row>; slot: number; width: numbe
   const [key, setKey] = createSignal("");
   const [uri, setUri] = createSignal("");
   const [art, setArt] = createSignal<{ url: string; round: boolean } | null>(null);
-  const [hasBars, setHasBars] = createSignal(false);
   const [liked, setLiked] = createSignal(false);
-  const bars = lazyBars(() => setHasBars(true));
   let y = -1;
   let h = -1;
   let dim = false;
@@ -202,7 +188,6 @@ function Slot(props: { env: Env; pool: SlotPool<Row>; slot: number; width: numbe
         setKey("");
         setUri("");
         setArt(null);
-        bars.paint([]);
         return;
       }
       if (y < 0) jump(box, "opacity", 1);
@@ -215,7 +200,6 @@ function Slot(props: { env: Env; pool: SlotPool<Row>; slot: number; width: numbe
       if (moved) return;
       section = row.kind === "section";
       dim = row.dim;
-      bars.paint(rowBars(row));
       setUri(row.item && !section ? row.item.uri : "");
       // title
       jump(title, "insetL", row.textX);
@@ -273,9 +257,6 @@ function Slot(props: { env: Env; pool: SlotPool<Row>; slot: number; width: numbe
       </View>
       <Text ref={subtitle} class="absolute text-xs" style={{ textColor: C.muted }}>{" "}</Text>
       <Text ref={trailing} class="absolute text-xs" style={{ textColor: C.muted }}>{" "}</Text>
-      <Show when={hasBars()}>
-        <SkeletonBars color={C.skeleton} ready={bars.ready} />
-      </Show>
     </View>
   );
 }
@@ -308,7 +289,6 @@ export function listContent(options: ListOptions): PageContent {
   ROW_SIDE = coverSide(44);
   const headH = () => options.head?.height() ?? 0;
   const rows = createMemo(() => {
-    env.faces.revision();
     return options.rows(headH());
   });
   const rowsEnd = () => {

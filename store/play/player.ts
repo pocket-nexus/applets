@@ -53,7 +53,7 @@ async function picture(source: Uint8Array, type: string, w: number, h: number, r
     const view = new DataView(entry.buffer);
     view.setUint16(0, w, true);
     view.setUint16(2, h, true);
-    entry[4] = 3; // PSM_8888: RGBA bytes
+    entry[4] = 0; // TEX_FORMAT.RGBA8
     entry[5] = 1; // IMG_FLAG_LINEAR
     entry.set(rgba, 8);
     return entry;
@@ -106,8 +106,10 @@ async function boot(message: Boot) {
     sourceName: `${manifest.id ?? "applet"}.js`,
     host: message.target ?? "rg-ds-plus",
     renderScale: 2,
-    beforeEvaluate(ops: Record<string, unknown> & { uploadTexture(data: Uint8Array, w: number, h: number, psm: number): number }) {
+    beforeEvaluate(ops: Record<string, unknown> & { uploadTexture(data: Uint8Array, w: number, h: number, format: number): number }) {
       glyphs = installRuntimeGlyphs(ops, { rasterize: canvasRasterizer({}) });
+      // The browser's fonts draw every script, as a device's system font does.
+      ops.hasSystemFont = () => true;
       // the images service's pictures, as the device host uploads them
       ops.uploadImgEntry = (blob: Uint8Array) => {
         const view = new DataView(blob.buffer, blob.byteOffset, blob.byteLength);

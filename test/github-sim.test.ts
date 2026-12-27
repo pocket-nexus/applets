@@ -14,7 +14,7 @@ import type { Console3ds } from "../vendor/pocket-shell/runtime/sim/console-3ds.
 import { encodePNG } from "../vendor/pocket-shell/vendor/pocketjs/tools/png.ts";
 import { buildGuest } from "./build.ts";
 import { bootWithNet, type NetConsole, type NetRequest, type NetRoutes } from "./net-fake.ts";
-import { TAB5 } from "./tab5.ts";
+import { systemFont, TAB5 } from "./tab5.ts";
 
 const OUT = mkdtempSync(join(tmpdir(), "pocket-github-"));
 const SHOTS = process.env.POCKET_GITHUB_SHOTS;
@@ -70,7 +70,7 @@ function routes(options: { signedIn: boolean; failing?: RegExp }): { net: NetRou
 
 async function boot(options: { signedIn: boolean; failing?: RegExp }): Promise<{ app: NetConsole; asked: string[] }> {
   const { net, asked } = routes(options);
-  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "github-main", link: null, wifi: null, camera: false, auxiliary: TAB5 }, net);
+  const app = await bootWithNet({ js: `${GUEST}.js`, pak: `${GUEST}.pak`, current: "github-main", link: null, wifi: null, camera: false, auxiliary: TAB5, systemFont: systemFont() }, net);
   await app.run(60);
   return { app, asked };
 }

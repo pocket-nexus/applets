@@ -101,7 +101,7 @@ The compiler bakes the images a bundle names, so use `ICONS.x.y` itself, not a n
 
 ## What the kit does that you do not write
 
-- **Any script:** CJK, emoji and accents are drawn through the `glyphs` service. Do not `toAscii` anything.
+- **Any script:** the device draws CJK, emoji and accents from its own font, in the frame that shows them. The kit passes every string through `drawable` (`ui/text.ts`), which folds it to ASCII on a host without such a font. Do not fold or filter text yourself.
 - **Long lists:** rows off screen are not drawn, so 10,000 rows cost what 20 do. Do not paginate for drawing.
 - **Input:** touch, the pointer, two-finger scroll and the d-pad all work on every row and strip item.
 - **A resize:** the app remounts; pages, scroll positions and queries are kept. State of your own goes in `keep("name", () => value)` from `../ui/keep.ts`.

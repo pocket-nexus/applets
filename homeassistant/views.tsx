@@ -19,7 +19,7 @@ import { barButtonWidth, type NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { SCREEN_H, SCREEN_W } from "../ui/screen.ts";
 import { tableContent, type Cell, type Section } from "../ui/table.tsx";
-import { ellipsize, FONT, toAscii, wrap } from "../ui/text.ts";
+import { ellipsize, FONT, drawable, wrap } from "../ui/text.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { SegmentFill } from "../ui/segments.tsx";
 import { TABS, type Entity, type TabId } from "./api.ts";
@@ -106,7 +106,7 @@ export function brightnessPercent(entity: Entity): number {
 /** The cell for an entity: its label, value and the control its domain takes. */
 export function entityCell(model: HaModel, entity: Entity, open: (entity: Entity) => void): Cell {
   const id = `entity.${entity.id}`;
-  const label = toAscii(entity.name);
+  const label = drawable(entity.name);
   const busy = model.busy(entity.id);
   const on = entity.state === "on";
   switch (entity.domain) {
@@ -144,13 +144,13 @@ export function entityCell(model: HaModel, entity: Entity, open: (entity: Entity
     }
     case "sensor":
     case "binary_sensor":
-      return { id, label, value: toAscii(stateText(entity)), tone: "muted" };
+      return { id, label, value: drawable(stateText(entity)), tone: "muted" };
     case "media_player": {
       const title = [entity.attributes.media_title, entity.attributes.media_artist].filter((part) => typeof part === "string" && part).join(" - ");
       return {
         id,
         label,
-        detail: title ? toAscii(title) : capital(entity.state),
+        detail: title ? drawable(title) : capital(entity.state),
         value: title ? capital(entity.state) : "",
         accessory: busy ? "spinner" : undefined,
         button: { id: `next.${entity.id}`, label: "Next", tone: "grey", run: () => model.act(entity, "media_next_track") },
@@ -166,7 +166,7 @@ export function entityCell(model: HaModel, entity: Entity, open: (entity: Entity
       return {
         id,
         label,
-        value: toAscii(stateText(entity)),
+        value: drawable(stateText(entity)),
         accessory: busy ? "spinner" : "chevron",
         run: () => model.act(entity, open ? "close_cover" : "open_cover", undefined, { state: open ? "closing" : "opening" }),
       };
@@ -176,13 +176,13 @@ export function entityCell(model: HaModel, entity: Entity, open: (entity: Entity
       return {
         id,
         label,
-        value: toAscii(stateText(entity)),
+        value: drawable(stateText(entity)),
         accessory: busy ? "spinner" : "chevron",
         run: () => model.act(entity, locked ? "unlock" : "lock", undefined, { state: locked ? "unlocked" : "locked" }),
       };
     }
     default:
-      return { id, label, value: toAscii(stateText(entity)), tone: "muted" };
+      return { id, label, value: drawable(stateText(entity)), tone: "muted" };
   }
 }
 
@@ -264,7 +264,7 @@ function Notice(props: { model: HaModel }) {
   return (
     <Show when={props.model.notice()}>
       <View class="absolute w-[280] h-[28] rounded-[14] bg-[#1f2937e8]" style={{ insetL: (W - 280) / 2, insetT: SCREEN_H - 40 }} />
-      <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 33 }}>{ellipsize(toAscii(props.model.notice()), FONT.xs, 260)}</Text>
+      <Text class="absolute w-[260] text-xs text-white text-center" style={{ insetL: (W - 260) / 2, insetT: SCREEN_H - 33 }}>{ellipsize(drawable(props.model.notice()), FONT.xs, 260)}</Text>
     </Show>
   );
 }
@@ -393,8 +393,8 @@ export function setupPage(env: HaEnv, stack: NavStack, layer: LayerContext): Pag
       {
         header: "Home Assistant",
         cells: [
-          { id: "setup.url", label: "URL", value: ellipsize(toAscii(setup.url || DEFAULT_URL), FONT.sm, W - 120), run: () => setup.editUrl() },
-          { id: "setup.token", label: "Token", value: token ? `...${toAscii(token.slice(-6))}` : "Long-lived access token", run: () => setup.editToken() },
+          { id: "setup.url", label: "URL", value: ellipsize(drawable(setup.url || DEFAULT_URL), FONT.sm, W - 120), run: () => setup.editUrl() },
+          { id: "setup.token", label: "Token", value: token ? `...${drawable(token.slice(-6))}` : "Long-lived access token", run: () => setup.editToken() },
         ],
         footer: "The token comes from the Home Assistant profile page, Security, Long-lived access tokens. It stays on this device.",
       },
@@ -406,7 +406,7 @@ export function setupPage(env: HaEnv, stack: NavStack, layer: LayerContext): Pag
     if (model.setupUrl()) {
       out.push({
         cells: [{ id: "setup.forget", label: "Forget This Home", tone: "danger", run: forget }],
-        footer: `Connected to ${toAscii(model.setupUrl())}.`,
+        footer: `Connected to ${drawable(model.setupUrl())}.`,
       });
     }
     return out;
@@ -454,7 +454,7 @@ export function lightPage(env: HaEnv, _stack: NavStack, layer: LayerContext): Pa
     const on = entity.state === "on";
     return [
       {
-        header: toAscii(entity.name),
+        header: drawable(entity.name),
         cells: [{ id: "light.power", label: "Power", accessory: model.busy(entity.id) ? "spinner" : "switch", on, run: () => model.toggle(entity) }],
       },
       {
@@ -471,7 +471,7 @@ export function lightPage(env: HaEnv, _stack: NavStack, layer: LayerContext): Pa
   const table = tableContent({ sections, width: W, press, focus: layer.focus, keys: env.keys });
   onFrame(() => model.tickNotice());
   return {
-    title: () => toAscii(light()?.name ?? "Light"),
+    title: () => drawable(light()?.name ?? "Light"),
     backLabel: "Light",
     content: {
       view: table.view,

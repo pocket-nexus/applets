@@ -93,7 +93,7 @@ On Omarchy Pocket the device's own applets hold the owner's X, Discord and Home 
 
 | Reach | System apps, official apps, apps built on this device | Apps from the store |
 |---|---|---|
-| Services | what `applet.services` lists | only `store`, `glyphs`, `maps`, `images`, of what it lists |
+| Services | what `applet.services` lists | only `store`, `maps`, `images`, of what it lists (and `glyphs`, for packages built before devices had a system font) |
 | `store` names | shared | its own: names get a prefix from its id, and `/list` is refused |
 | The internet, and pictures through `images` | any public address | only the hosts in `applet.hosts`, shown before the install |
 | Media streams | 127.0.0.1 | 127.0.0.1 |

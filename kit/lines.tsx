@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // kit/lines.tsx — thousands of lines of code or diff in monospace, a
 // fixed pool of three-node slots. A long line wraps to a following row.
-import { createEffect, createMemo, createSignal, For, onMount, Show, untrack, type Accessor } from "solid-js";
+import { createMemo, For, onMount, Show, untrack, type Accessor } from "solid-js";
 import { jump } from "@pocketjs/framework/animation";
 import { Text, View } from "@pocketjs/framework/components";
-import { getOps } from "@pocketjs/framework/host";
 import type { NodeMirror } from "@pocketjs/framework/renderer";
 import type { LayerContext, PageContent } from "../ui/nav.tsx";
 import { createSlotPool, paintText, type SlotPool } from "../ui/slots.ts";
-import { toAscii } from "../ui/text.ts";
-import { isPlain, type Faces } from "./text.ts";
-import { F, T } from "./theme.ts";
+import { drawable } from "../ui/text.ts";
+import { T } from "./theme.ts";
 
 export type LineTone = "plain" | "add" | "del" | "hunk" | "file";
 export interface SourceLine {
@@ -29,24 +27,23 @@ interface LineRow {
 
 const LINE_H = 17;
 const CHAR_W = 7.2;
+/** An ideograph, kana or hangul: one em of the 12 px face. */
+const WIDE_W = 12;
 const GUTTER_W = 38;
 const OVERSCAN = 170;
 const BG: Record<LineTone, string> = { plain: T.bg, add: T.addBg, del: T.delBg, hunk: T.hunkBg, file: T.surface };
 const INK: Record<LineTone, string> = { plain: T.text, add: "#aff5b4", del: "#ffc0ba", hunk: T.accent, file: T.text };
-const PROP_FONT_SLOT = 97;
 
-function LineSlot(props: { pool: SlotPool<LineRow>; slot: number; width: number; faces: Faces }) {
+function LineSlot(props: { pool: SlotPool<LineRow>; slot: number; width: number }) {
   let box!: NodeMirror;
   let gutter!: NodeMirror;
   let text!: NodeMirror;
-  const [row, setRow] = createSignal<LineRow | null>(null);
   let y = -1;
   onMount(() => {
     props.pool.attach(props.slot, (next) => {
       if (!next) {
         if (y >= 0) jump(box, "opacity", 0);
         y = -1;
-        setRow(null);
         return;
       }
       if (y < 0) jump(box, "opacity", 1);
@@ -54,18 +51,7 @@ function LineSlot(props: { pool: SlotPool<LineRow>; slot: number; width: number;
       jump(box, "bgColor", BG[next.tone]);
       paintText(gutter, next.gutter);
       jump(text, "textColor", INK[next.tone]);
-      setRow(next);
-    });
-    // A line outside ASCII draws from the glyph atlas once it has its characters.
-    createEffect(() => {
-      const shown = row();
-      if (!shown) return;
-      props.faces.revision();
-      const plain = isPlain(shown.text);
-      if (!plain) props.faces.text.want([shown.text]);
-      const rich = !plain && props.faces.text.covers(shown.text);
-      getOps().setProp(text.id, PROP_FONT_SLOT, rich ? F.richBody : F.mono);
-      paintText(text, rich || plain ? shown.text : toAscii(shown.text));
+      paintText(text, next.text);
     });
   });
   return (
@@ -79,30 +65,43 @@ function LineSlot(props: { pool: SlotPool<LineRow>; slot: number; width: number;
 export interface LinesOptions {
   lines: Accessor<SourceLine[]>;
   layer: LayerContext;
-  faces: Faces;
   width: number;
   view: number;
 }
 
+/** The end of the row that starts at `at`: as many characters as fit `width`. */
+function rowEnd(text: string, at: number, width: number): number {
+  let end = at;
+  let used = 0;
+  while (end < text.length) {
+    const cp = text.codePointAt(end)!;
+    used += cp >= 0x2e80 ? WIDE_W : CHAR_W;
+    if (used > width && end > at) break;
+    end += cp > 0xffff ? 2 : 1;
+  }
+  return end;
+}
+
 export function linesContent(options: LinesOptions): PageContent {
-  const perRow = Math.max(20, Math.floor((options.width - GUTTER_W - 6) / CHAR_W));
+  const room = options.width - GUTTER_W - 6;
   const rows = createMemo(() => {
     const out: LineRow[] = [];
     let y = 0;
     for (const line of options.lines()) {
-      const text = line.text.replace(/\t/g, "  ").replace(/\r/g, "");
+      const text = drawable(line.text.replace(/\t/g, "  "), true);
       let at = 0;
       do {
-        out.push({ y, h: LINE_H, gutter: at === 0 ? line.gutter : "", text: text.slice(at, at + perRow), tone: line.tone });
+        const end = rowEnd(text, at, room);
+        out.push({ y, h: LINE_H, gutter: at === 0 ? line.gutter : "", text: text.slice(at, end), tone: line.tone });
         y += LINE_H;
-        at += perRow;
+        at = end;
       } while (at < text.length);
     }
     return out;
   });
   const slots = () => {
     const pool = createSlotPool<LineRow>(rows, options.layer.offset, { view: options.view, overscan: OVERSCAN, minRowH: LINE_H });
-    return <For each={pool.slots}>{(slot) => <LineSlot pool={pool} slot={slot} width={options.width} faces={options.faces} />}</For>;
+    return <For each={pool.slots}>{(slot) => <LineSlot pool={pool} slot={slot} width={options.width} />}</For>;
   };
   return {
     view: () => <Show when={options.layer.near()}>{untrack(slots)}</Show>,

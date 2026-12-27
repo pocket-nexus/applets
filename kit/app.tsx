@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // kit/app.tsx — an applet in the design system. `createApp` gives you the
-// page stack, touch and keys, alerts, a compose sheet, faces for any script,
-// avatars and cached queries; `listPage` and `linesPage` are the two kinds of
+// page stack, touch and keys, alerts, a compose sheet, avatars and cached
+// queries; `listPage` and `linesPage` are the two kinds of
 // page. An app is a table of page builders:
 //
 //   export default createApp({
@@ -30,7 +30,6 @@ import { linesContent, type SourceLine } from "./lines.tsx";
 import { listContent } from "./list.tsx";
 import { createQueries, type Queries } from "./query.ts";
 import { createRows, type Row, type Rows } from "./rows.ts";
-import { createFaces, type Faces } from "./text.ts";
 import { S, T } from "./theme.ts";
 
 export interface Confirm {
@@ -61,7 +60,6 @@ export interface App {
   stack: NavStack;
   press: Press;
   keys: Accessor<boolean>;
-  faces: Faces;
   images: Images;
   queries: Queries;
   rows: Rows;
@@ -89,7 +87,6 @@ export function createApp(options: AppOptions): () => JSX.Element {
     const press = createPress();
     const [keys, setKeys] = createSignal(!appletTouch());
     const kept = keep<Kept>("kit", () => ({ images: createImages(), queries: createQueries(QUERIES_KEPT) }));
-    const faces = createFaces();
     const [confirmation, setConfirmation] = createSignal<Confirm | null>(null);
     const [sheet, setSheet] = createSignal<Compose | null>(null);
     const [draft, setDraft] = createSignal("");
@@ -138,10 +135,9 @@ export function createApp(options: AppOptions): () => JSX.Element {
       stack: null as unknown as NavStack,
       press,
       keys,
-      faces,
       images: kept.images,
       queries: kept.queries,
-      rows: createRows(faces, SCREEN_W),
+      rows: createRows(SCREEN_W),
       confirm: (alert) => setConfirmation(alert),
       compose(next) {
         setDraft(next.initial ?? "");
@@ -317,10 +313,7 @@ const asTitle = (title: Accessor<string> | string): Accessor<string> => (typeof 
 /** A page that is one scrolling list of rows, under the kit's bar and over its tabs. */
 export function listPage(app: App, layer: LayerContext, options: ListPageOptions): PageSpec {
   const inset = options.tabs ? S.tabH : 0;
-  const rows = createMemo(() => {
-    app.faces.revision();
-    return options.rows(app.rows);
-  });
+  const rows = createMemo(() => options.rows(app.rows));
   const tabs = options.tabs;
   const tabW = tabs ? SCREEN_W / tabs.items.length : 0;
   return {
@@ -361,7 +354,7 @@ export function linesPage(app: App, layer: LayerContext, options: { title: Acces
     tint: "flat",
     right: options.right,
     activateLabel: () => "",
-    content: linesContent({ lines: options.lines, layer, faces: app.faces, width: SCREEN_W, view: viewHeight() }),
+    content: linesContent({ lines: options.lines, layer, width: SCREEN_W, view: viewHeight() }),
   };
 }
 

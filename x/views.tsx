@@ -5,16 +5,11 @@
 // are placed by offset; a fixed pool of slots draws the ones near the visible
 // band (ui/slots.ts), as in Hacker News.
 //
-// Names and text in any script draw from font atlases the Mac renders
-// (lib/glyphs.ts): a row whose text the loaded atlases cover draws from them,
-// one that is not covered yet draws folded to ASCII in the baked face and
-// is laid out again when its glyphs arrive. Each row ends in reply, repost
-// and like buttons with their counts.
+// Each row ends in reply, repost and like buttons with their counts.
 
 import { batch, createEffect, createMemo, createSignal, For, onMount, Show, type Accessor } from "solid-js";
 import { jump } from "@pocketjs/framework/animation";
 import { onFrame } from "@pocketjs/framework/lifecycle";
-import { getOps } from "@pocketjs/framework/host";
 import { Image, Text, View } from "@pocketjs/framework/components";
 import { ClassicSpinner } from "@pocketjs/framework/classic";
 import type { NodeMirror } from "@pocketjs/framework/renderer";
@@ -22,9 +17,7 @@ import { BTN } from "@pocketjs/framework/input";
 import type { NavButton } from "../ui/bar.tsx";
 import { viewHeight, type LayerContext, type NavStack, type PageContent, type PageSpec } from "../ui/nav.tsx";
 import { COMPACT, SCREEN_W } from "../ui/screen.ts";
-import { ellipsize, FONT, measure, toAscii, wrap } from "../ui/text.ts";
-import { richText, type Glyphs } from "../lib/glyphs.ts";
-import { barsFor, lazyBars, skeletonLines, SkeletonBars, type Bar } from "../ui/skeleton.tsx";
+import { drawable, ellipsize, FONT, measure, wrap } from "../ui/text.ts";
 import { createSlotPool, paintText, type SlotPool } from "../ui/slots.ts";
 import type { Press, Target } from "../ui/touch.ts";
 import { KINDS, MEDIA_W, type Post } from "./api.ts";
@@ -70,7 +63,6 @@ const ACT_W = 64;
 const ACTS = ["reply", "repost", "like"] as const;
 type Act = (typeof ACTS)[number];
 /** fontSlot (contracts/spec/spec.ts PROP.fontSlot). */
-const PROP_FONT_SLOT = 97;
 const MORE_H = 44;
 /** Body lines a timeline row shows; the post's page shows them all. */
 const ROW_LINES = 7;
@@ -84,9 +76,6 @@ export interface XEnv {
   now: Accessor<number>;
   /** The post the next pushed page shows. */
   opening: { id: string };
-  /** Runtime text in any script: regular and bold atlases from the Mac. */
-  text: Glyphs;
-  bold: Glyphs;
   /** Open the reply composer for a post. */
   reply(post: Post): void;
   /** A list scrolled this frame. */
@@ -121,17 +110,11 @@ function extras(post: Post, full: boolean): string {
 
 const countText = (n: number) => (n > 0 ? shortCount(n) : "");
 
-function initials(post: Post, rich: boolean): string {
-  const source = toAscii(post.name || post.handle).replace(/[^A-Za-z0-9 ]/g, "").trim();
-  const words = source.split(/\s+/).filter(Boolean);
-  if (words.length === 0) {
-    // A name with no Latin letters: its first character when the atlas
-    // draws it, else the handle's first letter.
-    const first = [...richText(post.name).trim()][0];
-    return rich && first ? first : (post.handle[0] ?? "?").toUpperCase();
-  }
-  const letters = words.length > 1 ? words[0]![0]! + words[1]![0]! : words[0]!.slice(0, 2);
-  return letters.toUpperCase();
+function initials(post: Post): string {
+  const words = post.name.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean);
+  // A name with no Latin letters: its first character.
+  if (words.length === 0) return ([...drawable(post.name)][0] ?? post.handle[0] ?? "?").toUpperCase();
+  return (words.length > 1 ? words[0]![0]! + words[1]![0]! : words[0]!.slice(0, 2)).toUpperCase();
 }
 
 const FACE_COLORS = ["#1d9bf0", "#7856ff", "#f91880", "#00ba7c", "#ff7a00", "#536471"];
@@ -170,10 +153,6 @@ export interface PostRow {
   liked: boolean;
   reposted: boolean;
   extra: string;
-  /** Names and text draw from the glyph atlases (else the baked face). */
-  rich: boolean;
-  /** Skeleton bars for the name and texts whose glyphs are on their way. */
-  bars: Bar[];
   initials: string;
   color: string;
   /** Kept while everything but the place stays: the slot pool only moves a
@@ -181,68 +160,7 @@ export interface PostRow {
   content: object;
 }
 
-/** The texts of a post that may hold any script. */
-export function postTexts(post: Post): string[] {
-  const out = [post.name, post.text];
-  if (post.repostedBy) out.push(post.repostedBy);
-  if (post.quote) out.push(post.quote.name, post.quote.text);
-  return out;
-}
-
-interface GlyphPair {
-  text: Glyphs;
-  bold: Glyphs;
-}
-
-/** Posts whose texts went to the atlases (wantGlyphs), by id: the atlases
- *  follow the reader, so a post never asked for is not looked at. */
-const wantedPosts = new Set<string>();
-
-/** Whether a post draws rich, by post object. A covered post stays covered
- *  until an atlas starts over (epoch); an uncovered one stays uncovered
- *  while its atlas still lacks the codepoint that was missing. */
-const coverage = new WeakMap<Post, { textEpoch: number; boldEpoch: number; face: Glyphs | null; cp: number }>();
-
-/** A row draws rich when both atlases hold every glyph its texts use. */
-function richRow(post: Post, glyphs: GlyphPair | null): boolean {
-  if (!glyphs || !glyphs.text.ready() || !glyphs.bold.ready() || !wantedPosts.has(post.id)) return false;
-  const known = coverage.get(post);
-  if (known) {
-    if (!known.face) {
-      if (known.textEpoch === glyphs.text.epoch() && known.boldEpoch === glyphs.bold.epoch()) return true;
-    } else if (!known.face.holds(known.cp)) {
-      return false;
-    }
-  }
-  let face: Glyphs | null = glyphs.text;
-  let cp = -1;
-  for (const text of postTexts(post)) if ((cp = glyphs.text.missing(text)) >= 0) break;
-  if (cp < 0) {
-    face = glyphs.bold;
-    cp = glyphs.bold.missing(post.name);
-    if (cp < 0 && post.repostedBy) cp = glyphs.bold.missing(post.repostedBy);
-  }
-  if (cp < 0) face = null;
-  coverage.set(post, { textEpoch: glyphs.text.epoch(), boldEpoch: glyphs.bold.epoch(), face, cp });
-  return face === null;
-}
-
-/** The face a row draws in: rich when the atlases cover it, waiting while
- *  the glyphs it needs are on their way, else baked. */
-function rowFace(post: Post, glyphs: GlyphPair | null): Face {
-  if (richRow(post, glyphs)) return "rich";
-  if (!glyphs) return "baked";
-  for (const text of postTexts(post)) if (glyphs.text.pending(text)) return "waiting";
-  if (glyphs.bold.pending(post.name) || (post.repostedBy && glyphs.bold.pending(post.repostedBy))) return "waiting";
-  return "baked";
-}
-
-/** The glyph faces' em (lib/glyphs.ts GLYPH_TEXT and GLYPH_BOLD px). */
-const GLYPH_EM = 13;
-
-/** Tell the app when the list scrolls: glyph atlases wait for it to rest
- *  (lib/glyphs.ts when). A post that changes face changes height and
- *  moves every row below it, which under a moving list reads as a jump. */
+/** Tell the app when the list scrolls: posts are shaped while it rests. */
 function reportMotion(env: XEnv, offset: () => number) {
   let last = Number.NaN;
   onFrame(() => {
@@ -253,13 +171,10 @@ function reportMotion(env: XEnv, offset: () => number) {
 }
 
 /** A post's row apart from its place in the list: wrapped texts, heights,
- *  counts. It depends on the post object, focus and face alone: a glyph's
- *  advance is the same in every atlas, so an atlas that loads leaves a rich
- *  shape as it is. The meta line is kept for the clock it was made at, and
- *  the shape keeps the row it last made. */
+ *  counts. It depends on the post object and focus alone. The meta line is
+ *  kept for the clock it was made at, and the shape keeps the row it last
+ *  made. */
 interface RowShape {
-  rich: boolean;
-  bars: Bar[];
   h: number;
   footY: number;
   /** the first photo's url, drawn MEDIA_H tall under the body */
@@ -283,78 +198,31 @@ interface RowShape {
   row: PostRow | null;
 }
 
-/** A post's shapes in each face, by post object: model.view keeps a post's
- *  object while its marks stay, so these lookups hash no strings. */
-interface Faces {
-  baked?: RowShape;
-  rich?: RowShape;
-  /** While the row's glyphs are on their way: skeleton bars. */
-  waiting?: RowShape;
-}
+/** Shapes by post object: model.view keeps a post's object while its marks
+ *  stay, so these lookups hash no strings. */
+const shapes = new WeakMap<Post, RowShape>();
+const focalShapes = new WeakMap<Post, RowShape>();
 
-/** Which shape a row takes: drawn from the atlases, waiting for them, or
- *  folded to ASCII in the baked faces when the glyphs service failed. */
-type Face = "rich" | "waiting" | "baked";
-const shapes = new WeakMap<Post, Faces>();
-const focalShapes = new WeakMap<Post, Faces>();
-
-function facesOf(post: Post, focal: boolean): Faces {
+function rowShape(post: Post, focal: boolean): RowShape {
   const cache = focal ? focalShapes : shapes;
-  let faces = cache.get(post);
-  if (!faces) cache.set(post, (faces = {}));
-  return faces;
-}
-
-function rowShape(post: Post, focal: boolean, glyphs: GlyphPair | null, face: Face): RowShape {
-  const faces = facesOf(post, focal);
-  const rich = face === "rich";
-  const known = faces[face];
+  const known = cache.get(post);
   if (known) return known;
-  let lines: string[];
-  let quote: string[];
-  /** Line widths standing in for the body, the quote and the name. */
-  let waiting: { body: number[]; quote: number[]; head: number } | null = null;
-  if (face === "waiting") {
-    const reply = post.replyTo ? `Replying to @${post.replyTo}\n` : "";
-    const body = skeletonLines(reply + richText(post.text || " "), FONT.sm, GLYPH_EM, TEXT_W, focal ? Infinity : ROW_LINES);
-    const quoted = post.quote ? skeletonLines(richText(`${post.quote.name} @${post.quote.handle}: ${post.quote.text}`), FONT.xs, GLYPH_EM, TEXT_W - 14, focal ? 6 : 2) : [];
-    waiting = { body, quote: quoted, head: skeletonLines(richText(post.name || post.handle), FONT.smBold, GLYPH_EM, 150, 1)[0]! };
-    lines = body.map(() => "");
-    quote = quoted.map(() => "");
-  } else if (rich && glyphs) {
-    const reply = post.replyTo ? `Replying to @${post.replyTo}\n` : "";
-    lines = glyphs.text.wrap(reply + richText(post.text || " "), TEXT_W, focal ? Infinity : ROW_LINES);
-    quote = post.quote ? glyphs.text.wrap(richText(`${post.quote.name} @${post.quote.handle}: ${post.quote.text}`), TEXT_W - 14, focal ? 6 : 2) : [];
-  } else {
-    const reply = post.replyTo ? `Replying to @${toAscii(post.replyTo)}\n` : "";
-    lines = wrap(reply + toAscii(post.text || " "), FONT.sm, TEXT_W, focal ? Infinity : ROW_LINES);
-    quote = post.quote ? wrap(`${toAscii(post.quote.name)} @${toAscii(post.quote.handle)}: ${toAscii(post.quote.text)}`, FONT.xs, TEXT_W - 14, focal ? 6 : 2) : [];
-  }
-  const repost = post.repostedBy ? `${rich ? richText(post.repostedBy) : toAscii(post.repostedBy)} reposted` : "";
+  const reply = post.replyTo ? `Replying to @${post.replyTo}\n` : "";
+  const lines = wrap(reply + drawable(post.text || " "), FONT.sm, TEXT_W, focal ? Infinity : ROW_LINES);
+  const quote = post.quote ? wrap(drawable(`${post.quote.name} @${post.quote.handle}: ${post.quote.text}`), FONT.xs, TEXT_W - 14, focal ? 6 : 2) : [];
+  const repost = post.repostedBy ? `${drawable(post.repostedBy)} reposted` : "";
   const photo = post.media?.kind === "photo" ? (post.media.urls?.[0] ?? "") : "";
   const photoH = photo ? 4 + photoH_() : 0;
   const quoteH = quote.length ? 4 + 12 + quote.length * QUOTE_LINE : 0;
   const footY = PAD + (repost ? REPOST_H : 0) + HEAD_H + lines.length * BODY_LINE + photoH + quoteH + 4;
-  // A waiting name is spaces as wide as its bar, so the meta line starts
-  // where it will.
-  const head = waiting ? " ".repeat(Math.max(1, Math.round(waiting.head / measure(" ", FONT.smBold)))) : rich && glyphs ? glyphs.bold.ellipsize(richText(post.name || post.handle), 150) : ellipsize(toAscii(post.name || post.handle), FONT.smBold, 150);
-  const top = PAD + (repost ? REPOST_H : 0);
-  const bars = waiting
-    ? [
-        ...barsFor([waiting.head], TEXT_X, top, HEAD_H, GLYPH_EM),
-        ...barsFor(waiting.body, TEXT_X, top + HEAD_H, BODY_LINE, GLYPH_EM),
-        ...barsFor(waiting.quote, TEXT_X + 7, top + HEAD_H + lines.length * BODY_LINE + 4 + (photo ? photoH_() + 4 : 0) + 5, QUOTE_LINE, GLYPH_EM),
-      ]
-    : [];
+  const head = ellipsize(drawable(post.name) || post.handle, FONT.smBold, 150);
   const shape: RowShape = {
-    rich,
-    bars,
     h: footY + FOOT_H + PAD,
     footY,
     photo,
     repost,
     head,
-    nameW: waiting ? waiting.head : rich && glyphs ? glyphs.bold.measure(head) : measure(head, FONT.smBold),
+    nameW: measure(head, FONT.smBold),
     body: lines.join("\n"),
     bodyLines: lines.length,
     quote: quote.join("\n"),
@@ -363,21 +231,22 @@ function rowShape(post: Post, focal: boolean, glyphs: GlyphPair | null, face: Fa
     reposts: countText(post.reposts),
     likes: countText(post.likes),
     extra: extras(post, focal),
-    initials: initials(post, rich),
+    initials: initials(post),
     color: faceColor(post.handle),
     ageAt: Number.NaN,
     age: "",
     meta: "",
     row: null,
   };
-  faces[face] = shape;
+  cache.set(post, shape);
   return shape;
 }
 
 /** Posts a layout left to be shaped later: shaping one costs QuickJS 6-30 ms
  *  on an Old 3DS, and a timeline brings a hundred at once. */
 export interface ShapeQueue {
-  waiting: Map<Post, { focal: boolean; face: Face }>;
+  /** Each post, and whether it is a page's own. */
+  waiting: Map<Post, boolean>;
 }
 
 const SHAPE_BUDGET_MS = 6;
@@ -385,12 +254,12 @@ const SHAPED_EVERY = 6;
 
 /** Shape queued posts for about SHAPE_BUDGET_MS, in the order they were
  *  queued; true when any were. */
-function shapeQueued(queue: ShapeQueue, glyphs: GlyphPair): boolean {
+function shapeQueued(queue: ShapeQueue): boolean {
   if (queue.waiting.size === 0) return false;
   const deadline = Date.now() + SHAPE_BUDGET_MS;
-  for (const [post, want] of queue.waiting) {
+  for (const [post, focal] of queue.waiting) {
     queue.waiting.delete(post);
-    rowShape(post, want.focal, glyphs, want.face);
+    rowShape(post, focal);
     if (Date.now() >= deadline) break;
   }
   return true;
@@ -399,18 +268,15 @@ function shapeQueued(queue: ShapeQueue, glyphs: GlyphPair): boolean {
 /** Lay out `posts` from `top`. Each post's shape is made once (rowShape);
  *  a layout places the shapes and renews the meta lines whose age changed.
  *  A row stays the same object while its shape, key and place do, so the
- *  slot pool repaints nothing for it; one that only moved keeps its content. With `glyphs`, rows their
- *  atlases cover draw rich.
+ *  slot pool repaints nothing for it; one that only moved keeps its content.
  *
  *  With a `queue`, only rows that start above `top + shapeAbove` px are
- *  shaped on the spot. Below, a post whose shape for its face is missing
- *  goes to the queue: it keeps its other face's shape meanwhile, and a post
- *  with neither ends the list there (`complete` false). */
+ *  shaped on the spot. The first post below without a shape ends the list
+ *  there (`complete` false); it and those after it go to the queue. */
 export function layoutPosts(
   posts: readonly { post: Post; focal: boolean }[],
   top = 0,
   scope = "",
-  glyphs: GlyphPair | null = null,
   queue: ShapeQueue | null = null,
   shapeAbove = Infinity,
 ): { rows: PostRow[]; height: number; complete: boolean } {
@@ -419,27 +285,14 @@ export function layoutPosts(
   const rows: PostRow[] = [];
   let complete = true;
   for (const { post, focal } of posts) {
-    const face = rowFace(post, glyphs);
-    const faces = facesOf(post, focal);
-    let shape = faces[face];
-    if (!complete) {
-      // Past the end of the list: queue what still needs shaping.
-      if (!shape && queue) queue.waiting.set(post, { focal, face });
-      continue;
+    let shape = (focal ? focalShapes : shapes).get(post);
+    if (!shape && queue && (!complete || y >= top + shapeAbove)) {
+      queue.waiting.set(post, focal);
+      complete = false;
     }
-    if (!shape) {
-      const other = faces.rich ?? faces.waiting ?? faces.baked;
-      if (queue && (other || y >= top + shapeAbove)) {
-        queue.waiting.set(post, { focal, face });
-        if (!other) {
-          complete = false;
-          continue;
-        }
-        shape = other;
-      } else {
-        shape = rowShape(post, focal, glyphs, face);
-      }
-    }
+    // Past the end of the list only what still needs shaping matters.
+    if (!complete) continue;
+    shape ??= rowShape(post, focal);
     const n = seen.get(post.id) ?? 0;
     seen.set(post.id, n + 1);
     const rowY = y;
@@ -471,8 +324,6 @@ export function layoutPosts(
       liked: !!post.liked,
       reposted: !!post.reposted,
       extra: shape.extra,
-      rich: shape.rich,
-      bars: shape.bars,
       initials: shape.initials,
       color: shape.color,
       content: before && before.key === key && before.post === post && before.focal === focal ? before.content : {},
@@ -491,15 +342,10 @@ function metaLine(post: Post, shape: RowShape, now: number): string {
   const age = post.time ? ageText(post.time, now) : "";
   if (shape.age !== age || shape.meta === "") {
     shape.age = age;
-    shape.meta = ellipsize(`@${toAscii(post.handle)}  ${age}`, FONT.xs, TEXT_W - shape.nameW - 6);
+    shape.meta = ellipsize(`@${post.handle}  ${age}`, FONT.xs, TEXT_W - shape.nameW - 6);
   }
   return shape.meta;
 }
-
-/** The font slots a row's texts draw from: the baked faces, or the glyph
- *  atlases (lib/glyphs.ts GLYPH_TEXT 21, GLYPH_BOLD 22). */
-const BAKED_SLOTS = { head: FONT.smBold, body: FONT.sm, quote: FONT.xs, repost: FONT.xsBold, letters: FONT.xsBold };
-const RICH_SLOTS = { head: 22, body: 21, quote: 21, repost: 22, letters: 22 };
 
 /** One slot of a post list's pool (ui/slots.ts): its nodes mount once, and
  *  the painter moves them and rewrites their texts for each new row. */
@@ -539,17 +385,6 @@ function PostSlot(props: { pool: SlotPool<PostRow>; slot: number; lit: (key: str
   let y = -1;
   let h = -1;
   let focal = false;
-  let rich: boolean | null = null;
-  const [hasBars, setHasBars] = createSignal(false);
-  const bars = lazyBars(() => setHasBars(true));
-  const setSlots = (slots: Record<keyof typeof BAKED_SLOTS, number>) => {
-    const ops = getOps();
-    ops.setProp(head.id, PROP_FONT_SLOT, slots.head);
-    ops.setProp(body.id, PROP_FONT_SLOT, slots.body);
-    ops.setProp(quote.id, PROP_FONT_SLOT, slots.quote);
-    ops.setProp(repost.id, PROP_FONT_SLOT, slots.repost);
-    ops.setProp(letters.id, PROP_FONT_SLOT, slots.letters);
-  };
   onMount(() => {
     createEffect(() => jump(wash, "opacity", lit() ? 1 : focal ? 0.5 : 0));
     // A new minute rewrites the meta line of the row on show, not the list.
@@ -565,7 +400,6 @@ function PostSlot(props: { pool: SlotPool<PostRow>; slot: number; lit: (key: str
         setKey("");
         setAvatarUrl(undefined);
         setPhotoUrl(undefined);
-        bars.paint([]);
         shown = null;
         return;
       }
@@ -575,7 +409,6 @@ function PostSlot(props: { pool: SlotPool<PostRow>; slot: number; lit: (key: str
       shown = row;
       if (moved) return;
       focal = row.focal;
-      if (row.rich !== rich) setSlots((rich = row.rich) ? RICH_SLOTS : BAKED_SLOTS);
       const top = PAD + (row.repost ? REPOST_H : 0);
       jump(face, "insetT", top);
       jump(headRow, "insetT", top);
@@ -601,7 +434,6 @@ function PostSlot(props: { pool: SlotPool<PostRow>; slot: number; lit: (key: str
       paintText(counts.repost!, row.reposts);
       paintText(counts.like!, row.likes);
       paintText(extra, row.extra);
-      bars.paint(row.bars);
       setLiked(row.liked);
       setReposted(row.reposted);
       setAvatarUrl(row.post.avatar);
@@ -642,9 +474,6 @@ function PostSlot(props: { pool: SlotPool<PostRow>; slot: number; lit: (key: str
       <View ref={quoteBox} class="absolute left-[50] h-0 opacity-0 rounded-[8] border border-[#cfd9de] bg-white" style={{ width: TEXT_W }}>
         <Text ref={quote} class="absolute left-[7] top-[5] text-xs text-[#0f1419] leading-[15]">{" "}</Text>
       </View>
-      <Show when={hasBars()}>
-        <SkeletonBars color="#eff3f4" ready={bars.ready} />
-      </Show>
       <View ref={bar} class="absolute left-0 top-0 h-[18]" style={{ width: W }}>
         <For each={ACTS}>
           {(act, index) => (
@@ -718,7 +547,7 @@ function Centered(props: { title: string; detail: string; spinner?: boolean; but
   );
 }
 
-// ---- actions and glyphs -----------------------------------------------------------
+// ---- actions ----------------------------------------------------------------------
 
 /** Each row's reply, repost and like buttons: 64 px wide, from 6 px above
  *  the bar to 6 px below it, over the row's own target. */
@@ -732,47 +561,6 @@ function actionTargets(env: XEnv, row: PostRow, rowY: number, out: Target[]) {
       h: FOOT_H + 12,
       run: () => (act === "reply" ? env.reply(row.post) : env.model.toggle(row.post, act)),
     });
-  });
-}
-
-/** Ask the glyph atlases for the texts of the rows around the visible band
- *  (two screens above and below), again whenever the list changes or the
- *  band moves by GLYPH_STEP: an atlas holds what one response carries, so
- *  it follows the reader rather than the whole list. */
-const GLYPH_STEP = 120;
-
-function wantGlyphs(env: XEnv, rows: () => readonly PostRow[], offset: () => number) {
-  // Posts already asked for, by both faces' wants() at the time: a band
-  // move asks only for the posts that came near.
-  const asked = new WeakMap<Post, number>();
-  const wants = () => env.text.wants() * 65536 + env.bold.wants();
-  let doneRows: readonly PostRow[] | null = null;
-  let doneBand = Number.NaN;
-  let doneWants = -1;
-  // Asked for while the lists rest, when the requests go out too (lib/glyphs.ts
-  // when): in motion the band moves every few frames, and the scan and the
-  // codepoints of new posts cost a frame.
-  onFrame(() => {
-    if (!env.resting()) return;
-    const band = Math.floor(offset() / GLYPH_STEP);
-    const list = rows();
-    const now = wants();
-    if (list === doneRows && band === doneBand && now === doneWants) return;
-    doneRows = list;
-    doneBand = band;
-    const top = band * GLYPH_STEP - 2 * VIEW_H;
-    const bottom = band * GLYPH_STEP + 3 * VIEW_H;
-    const fresh: Post[] = [];
-    for (const row of list) if (row.y + row.h > top && row.y < bottom && asked.get(row.post) !== now) fresh.push(row.post);
-    if (fresh.length > 0) {
-      env.text.want(fresh.flatMap(postTexts));
-      env.bold.want(fresh.flatMap((post) => (post.repostedBy ? [post.name, post.repostedBy] : [post.name])));
-    }
-    doneWants = wants();
-    for (const post of fresh) {
-      asked.set(post, doneWants);
-      wantedPosts.add(post.id);
-    }
   });
 }
 
@@ -837,15 +625,15 @@ export function timelinePage(env: XEnv, stack: NavStack, layer: LayerContext): P
   reportMotion(env, layer.offset);
   // A page of posts is shaped a few at a time: the first screen at once,
   // the rest in frames where the list rests or its end comes near, and the
-  // list grows by what was shaped every SHAPED_EVERY frames (a layout and
-  // the glyph wants follow each growth), or at once when the end is near.
+  // list grows by what was shaped every SHAPED_EVERY frames (a layout follows
+  // each growth), or at once when the end is near.
   const queue: ShapeQueue = { waiting: new Map() };
   const [shaped, setShaped] = createSignal(0);
   let unlisted = 0;
   onFrame(() => {
     const endNear = layer.offset() + 3 * VIEW_H > layout().height;
     if (!endNear && !env.resting()) return;
-    if (shapeQueued(queue, env)) unlisted += 1;
+    if (shapeQueued(queue)) unlisted += 1;
     if (unlisted > 0 && (endNear || unlisted >= SHAPED_EVERY || queue.waiting.size === 0)) {
       unlisted = 0;
       setShaped(shaped() + 1);
@@ -854,14 +642,11 @@ export function timelinePage(env: XEnv, stack: NavStack, layer: LayerContext): P
   const layout = createMemo(() => {
     const state = model.state();
     model.marks();
-    env.text.revision();
-    env.bold.revision();
     shaped();
     const posts = state.posts.map((post) => ({ post: model.view(post), focal: false }));
-    const { rows, height, complete } = layoutPosts(posts, 0, `${model.kind()}:`, env, queue, VIEW_H + OVERSCAN);
+    const { rows, height, complete } = layoutPosts(posts, 0, `${model.kind()}:`, queue, VIEW_H + OVERSCAN);
     return { rows, height: height + (state.cursor || !complete ? MORE_H : 8), complete };
   });
-  wantGlyphs(env, () => layout().rows, layer.offset);
   const listed = () => model.state().status === "ready" && model.state().posts.length > 0;
   const pool = createSlotPool(() => (listed() ? layout().rows : NO_ROWS), layer.offset, { view: VIEW_H, overscan: OVERSCAN, minRowH: ROW_MIN_H });
   const lit = highlight(env, layer, "post.");
@@ -959,20 +744,17 @@ export function postPage(env: XEnv, stack: NavStack, layer: LayerContext): PageS
   const layout = createMemo(() => {
     const thread = state();
     model.marks();
-    env.text.revision();
-    env.bold.revision();
     if (!thread || thread.status !== "ready" || !thread.post) return { rows: [] as PostRow[], height: VIEW_H, footer: "" };
     const posts = [
       ...thread.before.map((post) => ({ post: model.view(post), focal: false })),
       { post: model.view(thread.post), focal: true },
       ...thread.replies.map((post) => ({ post: model.view(post), focal: false })),
     ];
-    const { rows, height } = layoutPosts(posts, 0, `${id}:`, env);
+    const { rows, height } = layoutPosts(posts, 0, `${id}:`);
     const footer = thread.cursor ? "Loading more replies..." : thread.replies.length === 0 ? "No replies yet." : "";
     return { rows, height: height + (footer ? MORE_H : 8), footer };
   });
   const ready = () => state()?.status === "ready" && !!state()?.post;
-  wantGlyphs(env, () => layout().rows, layer.offset);
   const pool = createSlotPool(() => (ready() ? layout().rows : NO_ROWS), layer.offset, { view: VIEW_H, overscan: OVERSCAN, minRowH: ROW_MIN_H });
   const lit = highlight(env, layer, "reply.");
   const keys = keyIndex(() => layout().rows, "reply.");

@@ -48,8 +48,6 @@ export const F = {
   h2: 10, // 18 px bold
   h1: 11, // 20 px bold
   mono: 16, // 12 px monospace
-  richBody: 21,
-  richBold: 22,
 } as const;
 
 /** A GitHub label's colour as a pill: its hue on a dark tint, its text lightened enough to read. */

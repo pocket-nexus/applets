@@ -8,8 +8,7 @@
 // it. Requests share one queue of at most
 // MAX_INFLIGHT, the NET module's limit; avatars wait behind pages.
 
-import { companionService, fetch, NET_MAX_RESPONSE_BYTES, NetError } from "../lib/net.ts";
-import { GLYPH_ATLAS_URL } from "../lib/glyphs.ts";
+import { companionService, fetch, NetError } from "../lib/net.ts";
 import { notLinked, theComputer, yourComputer } from "../ui/companion.ts";
 
 export const MAX_INFLIGHT = 2;
@@ -72,8 +71,6 @@ export type Action = "like" | "unlike" | "repost" | "unrepost";
 
 interface Task {
   path: string;
-  /** A full URL instead of an x service path (the glyphs service). */
-  url?: string;
   method?: "POST";
   body?: string;
   timeoutMs: number;
@@ -91,8 +88,6 @@ export interface XClient {
   /** A photo's IMG entry bytes, MEDIA_W x MEDIA_H, cropped to fill. */
   media(url: string): Promise<Uint8Array>;
   act(action: Action, id: string): Promise<void>;
-  /** A glyph atlas from the companion's glyphs service, in this queue. */
-  atlas(body: string): Promise<Uint8Array>;
   /** Reply to post `id`; the new post when X returned it. */
   reply(id: string, text: string): Promise<Post | null>;
   inflight(): number;
@@ -109,7 +104,7 @@ export function createXClient(): XClient {
       const task = queue.shift()!;
       running++;
       peak = Math.max(peak, running);
-      fetch(task.url ?? companionService("x", task.path), {
+      fetch(companionService("x", task.path), {
         timeoutMs: task.timeoutMs,
         maxBytes: task.maxBytes,
         ...(task.method ? { method: task.method, headers: { "content-type": "application/json" }, body: task.body ?? "" } : {}),
@@ -142,11 +137,10 @@ export function createXClient(): XClient {
     }
   };
 
-  const request = <T,>(path: string, options: { urgent?: boolean; binary?: boolean; timeoutMs?: number; maxBytes?: number; body?: string; url?: string } = {}): Promise<T> =>
+  const request = <T,>(path: string, options: { urgent?: boolean; binary?: boolean; timeoutMs?: number; maxBytes?: number; body?: string } = {}): Promise<T> =>
     new Promise<T>((resolve, reject) => {
       const task: Task = {
         path,
-        ...(options.url ? { url: options.url } : {}),
         ...(options.body !== undefined ? { method: "POST" as const, body: options.body } : {}),
         timeoutMs: options.timeoutMs ?? PAGE_TIMEOUT_MS,
         maxBytes: options.maxBytes ?? 256 * 1024,
@@ -166,7 +160,6 @@ export function createXClient(): XClient {
     thread: (id, cursor) => request<Thread>(withCursor(`/post/${id}`, cursor), { urgent: true }),
     avatar: (url) => request<Uint8Array>(`/avatar?u=${encodeURIComponent(url)}`, { binary: true, timeoutMs: 20_000, maxBytes: 8 * 1024 }),
     media: (url) => request<Uint8Array>(`/media?u=${encodeURIComponent(url)}&w=${MEDIA_W}&h=${MEDIA_H}`, { binary: true, timeoutMs: 30_000, maxBytes: 8 + MEDIA_W * MEDIA_H * 2 }),
-    atlas: (body) => request<Uint8Array>("", { url: GLYPH_ATLAS_URL, body, binary: true, timeoutMs: 30_000, maxBytes: NET_MAX_RESPONSE_BYTES }),
     act: (action, id) => request<unknown>(`/${action}?id=${id}`, { urgent: true, body: "", timeoutMs: 30_000 }).then(() => undefined),
     reply: (id, text) =>
       request<{ post?: Post }>("/reply", { urgent: true, body: JSON.stringify({ id, text }), timeoutMs: 30_000 }).then((answer) => answer.post ?? null),
