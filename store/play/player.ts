@@ -106,15 +106,10 @@ async function boot(message: Boot) {
     sourceName: `${manifest.id ?? "applet"}.js`,
     host: message.target ?? "rg-ds-plus",
     renderScale: 2,
-    beforeEvaluate(ops: Record<string, unknown> & { uploadTexture(data: Uint8Array, w: number, h: number, format: number): number }) {
+    beforeEvaluate(ops: Record<string, unknown>) {
       glyphs = installRuntimeGlyphs(ops, { rasterize: canvasRasterizer({}) });
       // The browser's fonts draw every script, as a device's system font does.
       ops.hasSystemFont = () => true;
-      // the images service's pictures, as the device host uploads them
-      ops.uploadImgEntry = (blob: Uint8Array) => {
-        const view = new DataView(blob.buffer, blob.byteOffset, blob.byteLength);
-        return ops.uploadTexture(blob.subarray(8), view.getUint16(0, true), view.getUint16(2, true), blob[4]!);
-      };
     },
     afterFrame() {
       glyphs?.flush();
